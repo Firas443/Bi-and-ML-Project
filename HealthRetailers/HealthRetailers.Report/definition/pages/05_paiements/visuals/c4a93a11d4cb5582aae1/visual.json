@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "c4a93a11d4cb5582aae1",
   "position": {
-    "x": 834,
-    "y": 308,
-    "z": 0,
-    "height": 468,
+    "x": 1053.9887187751813,
+    "y": 311.8452860596293,
+    "z": 4000,
+    "height": 330,
     "width": 422,
-    "tabOrder": 0
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "donutChart",
@@ -23,10 +23,10 @@
                       "Entity": "dim_paiement"
                     }
                   },
-                  "Property": "PaymentModeName"
+                  "Property": "ModeAffichage"
                 }
               },
-              "queryRef": "dim_paiement.PaymentModeName",
+              "queryRef": "dim_paiement.ModeAffichage",
               "nativeQueryRef": "PaymentModeName",
               "active": true
             }
@@ -82,7 +82,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#627780'"
+                      "Value": "'#625D52'"
                     }
                   }
                 }
@@ -106,7 +106,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#087F8C'"
+                      "Value": "'#65683F'"
                     }
                   }
                 }
@@ -126,12 +126,12 @@
                             "Entity": "dim_paiement"
                           }
                         },
-                        "Property": "PaymentModeName"
+                        "Property": "ModeAffichage"
                       }
                     },
                     "Right": {
                       "Literal": {
-                        "Value": "'Non renseigné'"
+                        "Value": "'Mode non renseigné'"
                       }
                     }
                   }
@@ -147,7 +147,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D59A39'"
+                      "Value": "'#AD4E32'"
                     }
                   }
                 }
@@ -167,7 +167,7 @@
                             "Entity": "dim_paiement"
                           }
                         },
-                        "Property": "PaymentModeName"
+                        "Property": "ModeAffichage"
                       }
                     },
                     "Right": {
@@ -188,7 +188,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#557B99'"
+                      "Value": "'#3D5677'"
                     }
                   }
                 }
@@ -208,7 +208,7 @@
                             "Entity": "dim_paiement"
                           }
                         },
-                        "Property": "PaymentModeName"
+                        "Property": "ModeAffichage"
                       }
                     },
                     "Right": {
@@ -229,7 +229,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#91B8AA'"
+                      "Value": "'#92956A'"
                     }
                   }
                 }
@@ -249,7 +249,7 @@
                             "Entity": "dim_paiement"
                           }
                         },
-                        "Property": "PaymentModeName"
+                        "Property": "ModeAffichage"
                       }
                     },
                     "Right": {
@@ -270,7 +270,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#183644'"
+                      "Value": "'#17263D'"
                     }
                   }
                 }
@@ -290,7 +290,7 @@
                             "Entity": "dim_paiement"
                           }
                         },
-                        "Property": "PaymentModeName"
+                        "Property": "ModeAffichage"
                       }
                     },
                     "Right": {
@@ -311,7 +311,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#778D94'"
+                      "Value": "'#4B4B49'"
                     }
                   }
                 }
@@ -331,7 +331,7 @@
                             "Entity": "dim_paiement"
                           }
                         },
-                        "Property": "PaymentModeName"
+                        "Property": "ModeAffichage"
                       }
                     },
                     "Right": {
@@ -370,7 +370,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#203F4D'"
+                      "Value": "'#303132'"
                     }
                   }
                 }
@@ -408,7 +408,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#FFFCF7'"
                     }
                   }
                 }
@@ -439,7 +439,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#DBE6E3'"
+                      "Value": "'#D4C5B2'"
                     }
                   }
                 }
@@ -457,37 +457,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "506c6304a3e8d13cec2e",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_paiement"
-              }
-            },
-            "Property": "PaymentModeName"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "074fd673e69f2453279d",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Mesures"
-              }
-            },
-            "Property": "Montant encaisse"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

@@ -1,10 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "04_stock",
   "displayName": "04 · Stock",
-  "displayOption": "FitToPage",
-  "width": 1280,
-  "height": 800,
+  "displayOption": "FitToWidth",
+  "height": 1144,
+  "width": 1500,
   "objects": {
     "background": [
       {
@@ -14,7 +14,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#F3F6F5'"
+                    "Value": "'#EFE6DA'"
                   }
                 }
               }
@@ -30,5 +30,207 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "3ea397dea39d5eb49a18",
+      "target": "e245b88946d25c84afa6",
+      "type": "DataFilter"
+    },
+    {
+      "source": "3ea397dea39d5eb49a18",
+      "target": "1868cddd6ef3560197a7",
+      "type": "DataFilter"
+    },
+    {
+      "source": "3ea397dea39d5eb49a18",
+      "target": "5ceae9266a22525ea0e3",
+      "type": "DataFilter"
+    },
+    {
+      "source": "3ea397dea39d5eb49a18",
+      "target": "63ddf3dfcb375a23b2af",
+      "type": "DataFilter"
+    },
+    {
+      "source": "3ea397dea39d5eb49a18",
+      "target": "9159e403b1a15ef98e13",
+      "type": "DataFilter"
+    },
+    {
+      "source": "3ea397dea39d5eb49a18",
+      "target": "9a059d7bb5ab5ce6af74",
+      "type": "DataFilter"
+    },
+    {
+      "source": "3ea397dea39d5eb49a18",
+      "target": "b6e70b3e37b353d69b04",
+      "type": "DataFilter"
+    },
+    {
+      "source": "3ea397dea39d5eb49a18",
+      "target": "d60ae9a606e95cd883ef",
+      "type": "DataFilter"
+    },
+    {
+      "source": "e245b88946d25c84afa6",
+      "target": "3ea397dea39d5eb49a18",
+      "type": "DataFilter"
+    },
+    {
+      "source": "e245b88946d25c84afa6",
+      "target": "1868cddd6ef3560197a7",
+      "type": "DataFilter"
+    },
+    {
+      "source": "e245b88946d25c84afa6",
+      "target": "5ceae9266a22525ea0e3",
+      "type": "DataFilter"
+    },
+    {
+      "source": "e245b88946d25c84afa6",
+      "target": "63ddf3dfcb375a23b2af",
+      "type": "DataFilter"
+    },
+    {
+      "source": "e245b88946d25c84afa6",
+      "target": "9159e403b1a15ef98e13",
+      "type": "DataFilter"
+    },
+    {
+      "source": "e245b88946d25c84afa6",
+      "target": "9a059d7bb5ab5ce6af74",
+      "type": "DataFilter"
+    },
+    {
+      "source": "e245b88946d25c84afa6",
+      "target": "b6e70b3e37b353d69b04",
+      "type": "DataFilter"
+    },
+    {
+      "source": "e245b88946d25c84afa6",
+      "target": "d60ae9a606e95cd883ef",
+      "type": "DataFilter"
+    },
+    {
+      "source": "63ddf3dfcb375a23b2af",
+      "target": "3ea397dea39d5eb49a18",
+      "type": "NoFilter"
+    },
+    {
+      "source": "63ddf3dfcb375a23b2af",
+      "target": "e245b88946d25c84afa6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "63ddf3dfcb375a23b2af",
+      "target": "1868cddd6ef3560197a7",
+      "type": "DataFilter"
+    },
+    {
+      "source": "63ddf3dfcb375a23b2af",
+      "target": "5ceae9266a22525ea0e3",
+      "type": "DataFilter"
+    },
+    {
+      "source": "63ddf3dfcb375a23b2af",
+      "target": "9159e403b1a15ef98e13",
+      "type": "DataFilter"
+    },
+    {
+      "source": "63ddf3dfcb375a23b2af",
+      "target": "9a059d7bb5ab5ce6af74",
+      "type": "DataFilter"
+    },
+    {
+      "source": "63ddf3dfcb375a23b2af",
+      "target": "b6e70b3e37b353d69b04",
+      "type": "DataFilter"
+    },
+    {
+      "source": "63ddf3dfcb375a23b2af",
+      "target": "d60ae9a606e95cd883ef",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b6e70b3e37b353d69b04",
+      "target": "3ea397dea39d5eb49a18",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b6e70b3e37b353d69b04",
+      "target": "e245b88946d25c84afa6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b6e70b3e37b353d69b04",
+      "target": "1868cddd6ef3560197a7",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b6e70b3e37b353d69b04",
+      "target": "5ceae9266a22525ea0e3",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b6e70b3e37b353d69b04",
+      "target": "63ddf3dfcb375a23b2af",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b6e70b3e37b353d69b04",
+      "target": "9159e403b1a15ef98e13",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b6e70b3e37b353d69b04",
+      "target": "9a059d7bb5ab5ce6af74",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b6e70b3e37b353d69b04",
+      "target": "d60ae9a606e95cd883ef",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d60ae9a606e95cd883ef",
+      "target": "3ea397dea39d5eb49a18",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d60ae9a606e95cd883ef",
+      "target": "e245b88946d25c84afa6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d60ae9a606e95cd883ef",
+      "target": "1868cddd6ef3560197a7",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d60ae9a606e95cd883ef",
+      "target": "5ceae9266a22525ea0e3",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d60ae9a606e95cd883ef",
+      "target": "63ddf3dfcb375a23b2af",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d60ae9a606e95cd883ef",
+      "target": "9159e403b1a15ef98e13",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d60ae9a606e95cd883ef",
+      "target": "9a059d7bb5ab5ce6af74",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d60ae9a606e95cd883ef",
+      "target": "b6e70b3e37b353d69b04",
+      "type": "DataFilter"
+    }
+  ]
 }

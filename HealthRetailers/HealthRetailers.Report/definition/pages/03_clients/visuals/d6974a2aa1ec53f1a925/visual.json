@@ -1,190 +1,191 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "d6974a2aa1ec53f1a925",
   "position": {
-    "x": 510,
-    "y": 308,
-    "z": 0,
-    "width": 746,
-    "height": 468,
-    "tabOrder": 0
+    "x": 659.95165189363411,
+    "y": 308.21917808219177,
+    "z": 6000,
+    "height": 330,
+    "width": 816,
+    "tabOrder": 10000
   },
   "visual": {
-    "visualType": "tableEx",
-    "drillFilterOtherVisuals": true,
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Valeur et activité client'"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#203F4D'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "background": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "border": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#DBE6E3'"
-                    }
-                  }
-                }
-              }
-            },
-            "radius": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
+    "visualType": "pivotTable",
     "query": {
       "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_client"
+                        }
+                      },
+                      "Hierarchy": "Type client - Client"
+                    }
+                  },
+                  "Level": "TypeClient"
+                }
+              },
+              "queryRef": "dim_client.Type client - Client.TypeClient",
+              "nativeQueryRef": "Type de client / Client",
+              "active": true,
+              "displayName": "Type de client / Client"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_client"
+                        }
+                      },
+                      "Hierarchy": "Type client - Client"
+                    }
+                  },
+                  "Level": "Client"
+                }
+              },
+              "queryRef": "dim_client.Type client - Client.Client",
+              "nativeQueryRef": "Client [ID]",
+              "active": true,
+              "displayName": "Client [ID]"
+            }
+          ]
+        },
         "Values": {
           "projections": [
             {
               "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "CA HT"
+                }
+              },
+              "queryRef": "Mesures.CA HT",
+              "nativeQueryRef": "CA HT"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Nombre de ventes"
+                }
+              },
+              "queryRef": "Mesures.Nombre de ventes",
+              "nativeQueryRef": "Ventes",
+              "displayName": "Ventes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Panier moyen"
+                }
+              },
+              "queryRef": "Mesures.Panier moyen",
+              "nativeQueryRef": "Panier moyen"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Mesures"
+                  }
+                },
+                "Property": "CA HT"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "dim_client.Type client - Client.TypeClient"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "dim_client"
                     }
                   },
-                  "Property": "Nom"
+                  "Property": "TypeClientAffichage"
                 }
-              },
-              "queryRef": "dim_client.Nom",
-              "nativeQueryRef": "Nom"
-            },
-            {
-              "field": {
-                "Measure": {
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "dim_client.Type client - Client.Client"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Mesures"
+                      "Entity": "dim_client"
                     }
                   },
-                  "Property": "CA clients identifies"
+                  "Property": "ClientAffichage"
                 }
-              },
-              "queryRef": "Mesures.CA clients identifies",
-              "nativeQueryRef": "CA clients identifies"
-            },
+              }
+            ],
+            "isPinned": true
+          }
+        ],
+        "root": {
+          "children": [
             {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Mesures"
-                    }
-                  },
-                  "Property": "Ventes clients identifies"
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'Type non renseigné'"
+                  }
                 }
-              },
-              "queryRef": "Mesures.Ventes clients identifies",
-              "nativeQueryRef": "Ventes clients identifies"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Mesures"
-                    }
-                  },
-                  "Property": "Panier clients identifies"
-                }
-              },
-              "queryRef": "Mesures.Panier clients identifies",
-              "nativeQueryRef": "Panier clients identifies"
+              ],
+              "isToggled": true
             }
           ]
         }
       }
-    },
+    ],
     "objects": {
       "grid": [
         {
@@ -208,7 +209,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#EDF1EF'"
+                      "Value": "'#E6DDD0'"
                     }
                   }
                 }
@@ -239,7 +240,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#627780'"
+                      "Value": "'#625D52'"
                     }
                   }
                 }
@@ -250,16 +251,9 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F5F8F6'"
+                      "Value": "'#F4EFE6'"
                     }
                   }
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold'"
                 }
               }
             },
@@ -280,7 +274,7 @@
             "autoSizeColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }
@@ -295,7 +289,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#203F4D'"
+                      "Value": "'#303132'"
                     }
                   }
                 }
@@ -306,7 +300,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#FFFCF7'"
                     }
                   }
                 }
@@ -317,7 +311,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F5F8F6'"
+                      "Value": "'#F4EFE6'"
                     }
                   }
                 }
@@ -355,7 +349,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#183644'"
+                      "Value": "'#17263D'"
                     }
                   }
                 }
@@ -366,7 +360,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E9F3EF'"
+                      "Value": "'#E7E5D5'"
                     }
                   }
                 }
@@ -389,19 +383,70 @@
           }
         }
       ],
+      "rowHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#303132'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTotals": [
+        {
+          "properties": {
+            "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "columnSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
       "columnWidth": [
         {
           "properties": {
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "241.4D"
+                  "Value": "310D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "dim_client.Nom"
+            "metadata": "dim_client.Type client - Client.TypeClient"
           }
         },
         {
@@ -409,13 +454,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "156.2D"
+                  "Value": "140D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Mesures.CA clients identifies"
+            "metadata": "Mesures.CA HT"
           }
         },
         {
@@ -423,13 +468,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "156.2D"
+                  "Value": "100D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Mesures.Ventes clients identifies"
+            "metadata": "Mesures.Nombre de ventes"
           }
         },
         {
@@ -437,16 +482,126 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "156.2D"
+                  "Value": "140D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Mesures.Panier clients identifies"
+            "metadata": "Mesures.Panier moyen"
           }
         }
       ]
-    }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Clients : type → compte client'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#303132'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFCF7'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D4C5B2'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
   }
 }

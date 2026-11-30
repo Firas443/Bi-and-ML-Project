@@ -1,29 +1,39 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
   "themeCollection": {
     "baseTheme": {
       "name": "CY24SU10",
       "reportVersionAtImport": {
-        "visual": "1.8.0",
-        "page": "2.0.0",
-        "report": "3.0.0"
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
       },
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "HealthRetailers_Navy_Teal",
+      "name": "HealthRetailers_Navy_Teal.json",
       "reportVersionAtImport": {
-        "visual": "2.7.0",
-        "page": "2.0.0",
-        "report": "3.0.0"
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
       },
       "type": "RegisteredResources"
     }
   },
-  "settings": {
-    "useStylableVisualContainerHeader": true,
-    "exportDataMode": "AllowSummarized",
-    "defaultDrillFilterOtherVisuals": true
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
   },
   "resourcePackages": [
     {
@@ -31,13 +41,31 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "HealthRetailers_Navy_Teal",
+          "name": "HealthRetailers_Navy_Teal.json",
           "path": "HealthRetailers_Navy_Teal.json",
           "type": "CustomTheme"
         }
       ]
+    },
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY24SU10",
+          "path": "BaseThemes/CY24SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
     }
   ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "useEnhancedTooltips": false
+  },
+  "linguisticSchemaSyncVersion": 2,
   "annotations": [
     {
       "name": "HealthRetailersTemplate",
@@ -46,6 +74,10 @@
     {
       "name": "HealthRetailersCleanLayout",
       "value": "Seven business pages; explanatory text removed at user request."
+    },
+    {
+      "name": "HealthRetailersUX20261126",
+      "value": "Individual slicer resets, EUR, navigation rail, tabular comparisons and explicit filter interactions."
     }
   ]
 }

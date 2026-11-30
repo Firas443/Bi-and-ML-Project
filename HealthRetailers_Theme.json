@@ -1,41 +1,41 @@
 {
   "name": "HealthRetailers — Navy & Teal",
   "dataColors": [
-    "#087F8C",
-    "#D59A39",
-    "#557B99",
-    "#91B8AA",
-    "#C56D58",
-    "#7B7593",
-    "#B5C9C0",
-    "#778D94"
+    "#65683F",
+    "#AD4E32",
+    "#3D5677",
+    "#92956A",
+    "#8D3D27",
+    "#6B6B68",
+    "#C5AA86",
+    "#4B4B49"
   ],
-  "background": "#FFFFFF",
-  "foreground": "#203F4D",
-  "tableAccent": "#087F8C",
-  "good": "#288365",
-  "neutral": "#D59A39",
-  "bad": "#B95A48",
+  "background": "#FFFCF7",
+  "foreground": "#303132",
+  "tableAccent": "#65683F",
+  "good": "#65683F",
+  "neutral": "#AD4E32",
+  "bad": "#AD4E32",
   "textClasses": {
     "title": {
       "fontFace": "Segoe UI Semibold",
       "fontSize": 12,
-      "color": "#203F4D"
+      "color": "#303132"
     },
     "header": {
       "fontFace": "Segoe UI Semibold",
       "fontSize": 11,
-      "color": "#203F4D"
+      "color": "#303132"
     },
     "label": {
       "fontFace": "Segoe UI",
       "fontSize": 11,
-      "color": "#627780"
+      "color": "#625D52"
     },
     "callout": {
       "fontFace": "Segoe UI Semibold",
       "fontSize": 28,
-      "color": "#203F4D"
+      "color": "#303132"
     }
   },
   "visualStyles": {
@@ -46,7 +46,7 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#FFFFFF"
+                "color": "#FFFCF7"
               }
             },
             "transparency": 0
@@ -57,7 +57,7 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#DBE6E3"
+                "color": "#D4C5B2"
               }
             },
             "radius": 10
@@ -69,7 +69,7 @@
             "fontSize": 12,
             "fontColor": {
               "solid": {
-                "color": "#203F4D"
+                "color": "#303132"
               }
             }
           }

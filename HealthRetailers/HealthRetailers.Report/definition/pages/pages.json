@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
   "pageOrder": [
     "01_synthese",
     "02_commercial",
@@ -9,5 +9,5 @@
     "06_achats",
     "07_documents"
   ],
-  "activePageName": "01_synthese"
+  "activePageName": "02_commercial"
 }

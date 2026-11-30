@@ -4,7 +4,7 @@
     "description": "Cahier §6/12 : CA net HT chargé par SSIS, retours inclus, sans double comptage.",
     "displayFolder": "01 Ventes",
     "expression": "SUM(fait_ventes[CA_HT])",
-    "formatString": "#,0.00",
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
     "lineageTag": "1ebb42f0-bbd6-4e38-879e-a18108b1abf7"
   },
   {
@@ -25,14 +25,14 @@
     "name": "Panier moyen",
     "displayFolder": "01 Ventes",
     "expression": "DIVIDE([CA HT], [Nombre de ventes])",
-    "formatString": "#,0.00",
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
     "lineageTag": "1ce0d977-2367-4a52-b69b-ff98454ce6e6"
   },
   {
     "name": "CA mois precedent",
     "displayFolder": "01 Ventes",
     "expression": "IF(HASONEVALUE(dim_temps[AnneeMois]), CALCULATE([CA HT], DATEADD(dim_temps[Date], -1, MONTH)))",
-    "formatString": "#,0.00",
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
     "lineageTag": "924cd3b7-abee-4397-b08f-904eedd700d9"
   },
   {
@@ -47,7 +47,7 @@
     "name": "CA annee precedente",
     "displayFolder": "01 Ventes",
     "expression": "IF(HASONEVALUE(dim_temps[AnneeMois]), CALCULATE([CA HT], DATEADD(dim_temps[Date], -1, YEAR)))",
-    "formatString": "#,0.00",
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
     "lineageTag": "f978e0f7-16d9-4cbc-935f-739b630fc146"
   },
   {
@@ -61,14 +61,14 @@
     "name": "Cout HT connu",
     "displayFolder": "01 Ventes",
     "expression": "SUM(fait_ventes[Cout_HT])",
-    "formatString": "#,0.00",
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
     "lineageTag": "a13999d6-572e-4853-9c5f-56699d850ca5"
   },
   {
     "name": "CA avec cout connu",
     "displayFolder": "01 Ventes",
     "expression": "CALCULATE([CA HT], KEEPFILTERS(NOT ISBLANK(fait_ventes[Cout_HT])))",
-    "formatString": "#,0.00",
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
     "lineageTag": "f19a1574-4b4c-4c2b-a667-8e5d360b2454"
   },
   {
@@ -76,7 +76,7 @@
     "description": "Cahier §12 : seules les lignes dont le coût est connu entrent dans les deux termes de la marge.",
     "displayFolder": "01 Ventes",
     "expression": "SUMX(FILTER(fait_ventes, NOT ISBLANK(fait_ventes[Cout_HT])), fait_ventes[CA_HT]-fait_ventes[Cout_HT])",
-    "formatString": "#,0.00",
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
     "lineageTag": "da4ff0a7-10e3-4fb2-9287-591b74105cd7"
   },
   {
@@ -105,7 +105,7 @@
     "name": "CA clients identifies",
     "displayFolder": "02 Clients",
     "expression": "CALCULATE([CA HT], KEEPFILTERS(dim_client[EstClientIdentifie] = TRUE()))",
-    "formatString": "#,0.00",
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
     "lineageTag": "5ab1d2c8-c058-47c7-a220-2758c0fa7956"
   },
   {
@@ -119,7 +119,7 @@
     "name": "Panier clients identifies",
     "displayFolder": "02 Clients",
     "expression": "DIVIDE([CA clients identifies], [Ventes clients identifies])",
-    "formatString": "#,0.00",
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
     "lineageTag": "6b37ca31-a68a-4d7a-9846-8b024c7c25f6"
   },
   {
@@ -162,21 +162,21 @@
     "name": "Montant encaisse",
     "displayFolder": "04 Paiements",
     "expression": "SUM(fait_encaissements[Amount])",
-    "formatString": "#,0.00",
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
     "lineageTag": "37434f13-7d00-4dc4-94d2-b3eb21064903"
   },
   {
     "name": "Montant paye aux fournisseurs",
     "displayFolder": "04 Paiements",
     "expression": "SUM(fait_decaissements[Amount])",
-    "formatString": "#,0.00",
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
     "lineageTag": "276697a2-3abe-4dc0-9cc7-e2032f045b4e"
   },
   {
     "name": "Tresorerie nette",
     "displayFolder": "04 Paiements",
     "expression": "[Montant encaisse] - [Montant paye aux fournisseurs]",
-    "formatString": "#,0.00",
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
     "lineageTag": "e56df48d-0d17-410a-96dc-4fe021d95f9f"
   },
   {
@@ -206,35 +206,35 @@
     "description": "Imputations des documents de vente visibles ; ne pas sommer après répétition par ligne produit. La période filtre la date de paiement et de vente.",
     "displayFolder": "05 Reglements documents",
     "expression": "CALCULATE([Montant encaisse], KEEPFILTERS(TREATAS(VALUES(fait_ventes[Document_Id]), fait_encaissements[Document_Id])))",
-    "formatString": "#,0.00",
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
     "lineageTag": "143f56fe-9591-4ef8-8ea8-b69905e7a79c"
   },
   {
     "name": "Montant regle facture fournisseur",
     "displayFolder": "05 Reglements documents",
     "expression": "CALCULATE([Montant paye aux fournisseurs], KEEPFILTERS(TREATAS(VALUES(fait_achats[Document_Id]), fait_decaissements[Document_Id])))",
-    "formatString": "#,0.00",
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
     "lineageTag": "bb375bb6-e459-46de-abd3-5480704d2a83"
   },
   {
     "name": "Encaissements non affectes",
     "displayFolder": "07 Qualite",
     "expression": "CALCULATE([Montant encaisse], KEEPFILTERS(ISBLANK(fait_encaissements[Document_Id])))",
-    "formatString": "#,0.00",
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
     "lineageTag": "3e31a0ef-a1d5-4eab-a18a-c1ee08d903ed"
   },
   {
     "name": "Decaissements non affectes",
     "displayFolder": "07 Qualite",
     "expression": "CALCULATE([Montant paye aux fournisseurs], KEEPFILTERS(ISBLANK(fait_decaissements[Document_Id])))",
-    "formatString": "#,0.00",
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
     "lineageTag": "31dc0bd7-c092-4ab6-add5-c13dcd300beb"
   },
   {
     "name": "Achats HT",
     "displayFolder": "06 Achats",
     "expression": "SUM(fait_achats[MontantAchat_HT])",
-    "formatString": "#,0.00",
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
     "lineageTag": "5b7d780d-9aa0-4606-8b5f-7e2ce3e072db"
   },
   {
@@ -260,22 +260,605 @@
   },
   {
     "name": "Encaissements - tendance",
-    "expression": "VAR DatesSelectionnees = ALLSELECTED(dim_temps)\nVAR NombreMois = COUNTROWS(SUMMARIZE(DatesSelectionnees, dim_temps[AnneeMois]))\nVAR DateAxe = MAX(dim_temps[Date])\nVAR MoisAxe = MAX(dim_temps[AnneeMois])\nVAR DatesDuMois = FILTER(DatesSelectionnees, dim_temps[AnneeMois] = MoisAxe)\nVAR FinDuMoisSelectionne = MAXX(DatesDuMois, dim_temps[Date])\nRETURN\n    IF(\n        NombreMois = 1,\n        [Montant encaisse],\n        IF(\n            DateAxe = FinDuMoisSelectionne,\n            CALCULATE([Montant encaisse], REMOVEFILTERS(dim_temps), DatesDuMois)\n        )\n    )",
-    "formatString": "#,0.00;-#,0.00;0.00",
+    "description": "Daily points for one selected month; otherwise one monthly total at the last selected calendar date of each month. Existing business filters and missing values are preserved.",
     "displayFolder": "08 Tendances adaptatives",
-    "description": "Daily points for one selected month; otherwise one monthly total at the last selected calendar date of each month. Existing business filters and missing values are preserved."
+    "expression": [
+      "VAR DatesSelectionnees = ALLSELECTED(dim_temps)",
+      "VAR NombreMois = COUNTROWS(SUMMARIZE(DatesSelectionnees, dim_temps[AnneeMois]))",
+      "VAR DateAxe = MAX(dim_temps[Date])",
+      "VAR MoisAxe = MAX(dim_temps[AnneeMois])",
+      "VAR DatesDuMois = FILTER(DatesSelectionnees, dim_temps[AnneeMois] = MoisAxe)",
+      "VAR FinDuMoisSelectionne = MAXX(DatesDuMois, dim_temps[Date])",
+      "RETURN",
+      "    IF(",
+      "        NombreMois = 1,",
+      "        [Montant encaisse],",
+      "        IF(",
+      "            DateAxe = FinDuMoisSelectionne,",
+      "            CALCULATE([Montant encaisse], REMOVEFILTERS(dim_temps), DatesDuMois)",
+      "        )",
+      "    )"
+    ],
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
+    "lineageTag": "7b4d372e-ac12-4b23-ae60-232d08b9b910"
   },
   {
     "name": "Decaissements - tendance",
-    "expression": "VAR DatesSelectionnees = ALLSELECTED(dim_temps)\nVAR NombreMois = COUNTROWS(SUMMARIZE(DatesSelectionnees, dim_temps[AnneeMois]))\nVAR DateAxe = MAX(dim_temps[Date])\nVAR MoisAxe = MAX(dim_temps[AnneeMois])\nVAR DatesDuMois = FILTER(DatesSelectionnees, dim_temps[AnneeMois] = MoisAxe)\nVAR FinDuMoisSelectionne = MAXX(DatesDuMois, dim_temps[Date])\nRETURN\n    IF(\n        NombreMois = 1,\n        [Montant paye aux fournisseurs],\n        IF(\n            DateAxe = FinDuMoisSelectionne,\n            CALCULATE([Montant paye aux fournisseurs], REMOVEFILTERS(dim_temps), DatesDuMois)\n        )\n    )",
-    "formatString": "#,0.00;-#,0.00;0.00",
+    "description": "Daily points for one selected month; otherwise one monthly total at the last selected calendar date of each month. Existing business filters and missing values are preserved.",
     "displayFolder": "08 Tendances adaptatives",
-    "description": "Daily points for one selected month; otherwise one monthly total at the last selected calendar date of each month. Existing business filters and missing values are preserved."
+    "expression": [
+      "VAR DatesSelectionnees = ALLSELECTED(dim_temps)",
+      "VAR NombreMois = COUNTROWS(SUMMARIZE(DatesSelectionnees, dim_temps[AnneeMois]))",
+      "VAR DateAxe = MAX(dim_temps[Date])",
+      "VAR MoisAxe = MAX(dim_temps[AnneeMois])",
+      "VAR DatesDuMois = FILTER(DatesSelectionnees, dim_temps[AnneeMois] = MoisAxe)",
+      "VAR FinDuMoisSelectionne = MAXX(DatesDuMois, dim_temps[Date])",
+      "RETURN",
+      "    IF(",
+      "        NombreMois = 1,",
+      "        [Montant paye aux fournisseurs],",
+      "        IF(",
+      "            DateAxe = FinDuMoisSelectionne,",
+      "            CALCULATE([Montant paye aux fournisseurs], REMOVEFILTERS(dim_temps), DatesDuMois)",
+      "        )",
+      "    )"
+    ],
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
+    "lineageTag": "ff0df4ce-1ec3-4f45-b79c-acd6db6cab80"
   },
   {
     "name": "Titre tendance paiements",
-    "expression": "\"Flux de trésorerie\" & IF(HASONEVALUE(dim_temps[AnneeMois]), \" par jour\", \" par mois\")",
     "displayFolder": "08 Tendances adaptatives",
-    "isHidden": true
+    "expression": "\"Flux de trésorerie\" & IF(HASONEVALUE(dim_temps[AnneeMois]), \" par jour\", \" par mois\")",
+    "isHidden": true,
+    "lineageTag": "6be0cf1d-245e-4ba0-8a43-4184f7395ae9"
+  },
+  {
+    "name": "Filtre - ventes",
+    "displayFolder": "09 Navigation et filtres",
+    "expression": "COUNTROWS(fait_ventes)",
+    "formatString": "#,0",
+    "isHidden": true,
+    "lineageTag": "9b1d9eea-0822-484d-ac5e-fbd6449ceb27"
+  },
+  {
+    "name": "Filtre - achats",
+    "displayFolder": "09 Navigation et filtres",
+    "expression": "COUNTROWS(fait_achats)",
+    "formatString": "#,0",
+    "isHidden": true,
+    "lineageTag": "d3d270ff-67b0-4345-b041-c91fe5c5fdae"
+  },
+  {
+    "name": "Filtre - stock",
+    "displayFolder": "09 Navigation et filtres",
+    "expression": "COUNTROWS(fait_stock_actuel)",
+    "formatString": "#,0",
+    "isHidden": true,
+    "lineageTag": "bdd2dacf-46eb-4318-9ce7-c6c671551349"
+  },
+  {
+    "name": "Filtre - encaissements",
+    "displayFolder": "09 Navigation et filtres",
+    "expression": "COUNTROWS(fait_encaissements)",
+    "formatString": "#,0",
+    "isHidden": true,
+    "lineageTag": "bc6ba422-1b25-407e-962e-c5ab0051bbc9"
+  },
+  {
+    "name": "Filtre - decaissements",
+    "displayFolder": "09 Navigation et filtres",
+    "expression": "COUNTROWS(fait_decaissements)",
+    "formatString": "#,0",
+    "isHidden": true,
+    "lineageTag": "4c898ebb-eda6-455f-9444-93bfee03f954"
+  },
+  {
+    "name": "Filtre - paiements",
+    "displayFolder": "09 Navigation et filtres",
+    "expression": "COALESCE(COUNTROWS(fait_encaissements), 0) + COALESCE(COUNTROWS(fait_decaissements), 0)",
+    "formatString": "#,0",
+    "isHidden": true,
+    "lineageTag": "f0570c92-5e38-43eb-8040-73339271c605"
+  },
+  {
+    "name": "Filtre - documents",
+    "displayFolder": "09 Navigation et filtres",
+    "expression": "COALESCE(COUNTROWS(fait_ventes), 0) + COALESCE(COUNTROWS(fait_achats), 0) + COALESCE(COUNTROWS(fait_encaissements), 0) + COALESCE(COUNTROWS(fait_decaissements), 0)",
+    "formatString": "#,0",
+    "isHidden": true,
+    "lineageTag": "16401370-0caf-49a8-a9c2-9be5cca91b00"
+  },
+  {
+    "name": "Comptes clients actifs",
+    "displayFolder": "09 Navigation et filtres",
+    "expression": "COALESCE(DISTINCTCOUNT(fait_ventes[Client_SK]), 0)",
+    "formatString": "#,0",
+    "lineageTag": "bd5c76a7-ee4d-4db1-b18e-e5f1e4610df0"
+  },
+  {
+    "name": "Frequence par compte client",
+    "displayFolder": "09 Navigation et filtres",
+    "expression": "DIVIDE([Nombre de ventes], [Comptes clients actifs])",
+    "formatString": "#,0.00",
+    "lineageTag": "302a804c-8d28-42e8-ac6a-dd7a55f669a8"
+  },
+  {
+    "name": "Stock - quantite affichee",
+    "displayFolder": "03 Stock - Affichage",
+    "expression": [
+      "VAR Lignes = COUNTROWS(fait_stock_actuel)",
+      "VAR Connues = COUNT(fait_stock_actuel[QuantiteActuelle])",
+      "RETURN IF(COALESCE(Lignes, 0) = 0 || Connues <> Lignes, \"Inconnu\", FORMAT(COALESCE([Stock disponible], 0), \"#,0.00\"))"
+    ],
+    "lineageTag": "b5694968-c781-4a24-916e-3758d47d062b"
+  },
+  {
+    "name": "Stock - seuil affiche",
+    "displayFolder": "03 Stock - Affichage",
+    "expression": [
+      "IF(NOT ISINSCOPE(dim_produit[Produit]), \"Par produit\",",
+      "VAR Seuil = MAX(fait_stock_actuel[QuantiteAlerte])",
+      "RETURN IF(ISBLANK(Seuil), \"Inconnu\", FORMAT(Seuil, \"#,0.00\")))"
+    ],
+    "lineageTag": "4db01d58-7cf5-4214-b5cb-0b013c331423"
+  },
+  {
+    "name": "Stock - rupture affichee",
+    "displayFolder": "03 Stock - Affichage",
+    "expression": [
+      "VAR Lignes = COUNTROWS(fait_stock_actuel)",
+      "RETURN IF(COALESCE(Lignes, 0) = 0 || COUNT(fait_stock_actuel[QuantiteActuelle]) <> Lignes,",
+      "    \"Inconnu\", FORMAT(COALESCE([Produits en rupture], 0), \"#,0\"))"
+    ],
+    "lineageTag": "1bf27af0-cab2-4fc1-9486-1489b83c2748"
+  },
+  {
+    "name": "Stock - statuts inconnus",
+    "displayFolder": "03 Stock - Affichage",
+    "expression": [
+      "COALESCE(COUNTROWS(FILTER(fait_stock_actuel,",
+      "    ISBLANK(fait_stock_actuel[QuantiteActuelle]) ||",
+      "    (fait_stock_actuel[QuantiteActuelle] > 0 && ISBLANK(fait_stock_actuel[QuantiteAlerte])))), 0)"
+    ],
+    "formatString": "#,0",
+    "isHidden": true,
+    "lineageTag": "589caa79-e21d-4235-ab1f-b405dd276888"
+  },
+  {
+    "name": "Stock - faible affiche",
+    "displayFolder": "03 Stock - Affichage",
+    "expression": [
+      "VAR Lignes = COUNTROWS(fait_stock_actuel)",
+      "VAR Inconnus = [Stock - statuts inconnus]",
+      "VAR Confirmes = COALESCE([Produits en stock faible], 0)",
+      "RETURN IF(COALESCE(Lignes, 0) = 0, \"Inconnu\",",
+      "    IF(Inconnus > 0,",
+      "        IF(ISINSCOPE(dim_produit[Produit]), \"Inconnu\", FORMAT(Confirmes, \"#,0\") & \" connus / \" & FORMAT(Inconnus, \"#,0\") & \" inconnus\"),",
+      "        FORMAT(Confirmes, \"#,0\")))"
+    ],
+    "lineageTag": "52b98dcb-e4a2-42a0-a887-629f788608be"
+  },
+  {
+    "name": "Stock - faible carte",
+    "displayFolder": "03 Stock - Affichage",
+    "expression": [
+      "VAR Inconnus = [Stock - statuts inconnus]",
+      "VAR Confirmes = COALESCE([Produits en stock faible], 0)",
+      "RETURN IF(COALESCE(COUNTROWS(fait_stock_actuel), 0) = 0 || (Inconnus > 0 && Confirmes = 0), \"Inconnu\",",
+      "    FORMAT(Confirmes, \"#,0\") & IF(Inconnus > 0, \" connus\", \"\"))"
+    ],
+    "lineageTag": "2eefead1-6acc-4bb8-9fce-96f5fb1c66dc"
+  },
+  {
+    "name": "Stock - seuils manquants affiches",
+    "displayFolder": "03 Stock - Affichage",
+    "expression": "FORMAT(COALESCE([Produits sans seuil], 0), \"#,0\")",
+    "lineageTag": "15676565-fa19-4b00-a736-877acb9e22ee"
+  },
+  {
+    "name": "Reglements factures - date paiement",
+    "description": "Allocated supplier payments by actual payment date. Eligible purchase documents retain business filters without restricting their invoice dates.",
+    "displayFolder": "08 Tendances adaptatives",
+    "expression": [
+      "VAR Documents =",
+      "    CALCULATETABLE(VALUES(fait_achats[Document_Id]), REMOVEFILTERS(dim_temps))",
+      "RETURN CALCULATE([Montant paye aux fournisseurs],",
+      "    KEEPFILTERS(TREATAS(Documents, fait_decaissements[Document_Id])))"
+    ],
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
+    "lineageTag": "5db5a321-360e-47ca-92ea-1a8081ab80e5"
+  },
+  {
+    "name": "Achats - tendance reglements",
+    "displayFolder": "08 Tendances adaptatives",
+    "expression": [
+      "VAR DatesSelectionnees = ALLSELECTED(dim_temps)",
+      "VAR NombreMois = COUNTROWS(SUMMARIZE(DatesSelectionnees, dim_temps[AnneeMois]))",
+      "VAR DateAxe = MAX(dim_temps[Date])",
+      "VAR MoisAxe = MAX(dim_temps[AnneeMois])",
+      "VAR DatesDuMois = FILTER(DatesSelectionnees, dim_temps[AnneeMois] = MoisAxe)",
+      "VAR FinDuMoisSelectionne = MAXX(DatesDuMois, dim_temps[Date])",
+      "RETURN",
+      "    IF(",
+      "        NombreMois = 1,",
+      "        [Achats HT],",
+      "        IF(",
+      "            DateAxe = FinDuMoisSelectionne,",
+      "            CALCULATE([Achats HT], REMOVEFILTERS(dim_temps), DatesDuMois)",
+      "        )",
+      "    )"
+    ],
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
+    "lineageTag": "670032ea-aa3f-4fc8-8bd5-dbac8d04db1d"
+  },
+  {
+    "name": "Reglements fournisseurs - tendance",
+    "displayFolder": "08 Tendances adaptatives",
+    "expression": [
+      "VAR DatesSelectionnees = ALLSELECTED(dim_temps)",
+      "VAR NombreMois = COUNTROWS(SUMMARIZE(DatesSelectionnees, dim_temps[AnneeMois]))",
+      "VAR DateAxe = MAX(dim_temps[Date])",
+      "VAR MoisAxe = MAX(dim_temps[AnneeMois])",
+      "VAR DatesDuMois = FILTER(DatesSelectionnees, dim_temps[AnneeMois] = MoisAxe)",
+      "VAR FinDuMoisSelectionne = MAXX(DatesDuMois, dim_temps[Date])",
+      "RETURN",
+      "    IF(",
+      "        NombreMois = 1,",
+      "        [Reglements factures - date paiement],",
+      "        IF(",
+      "            DateAxe = FinDuMoisSelectionne,",
+      "            CALCULATE([Reglements factures - date paiement], REMOVEFILTERS(dim_temps), DatesDuMois)",
+      "        )",
+      "    )"
+    ],
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
+    "lineageTag": "176972ed-e42e-4c6e-a0ea-69a0e0cb23a1"
+  },
+  {
+    "name": "Titre tendance reglements",
+    "displayFolder": "08 Tendances adaptatives",
+    "expression": "\"Achats et règlements fournisseurs\" & IF(HASONEVALUE(dim_temps[AnneeMois]), \" par jour\", \" par mois\")",
+    "isHidden": true,
+    "lineageTag": "3755c429-7b67-43cd-a8fa-0fb30ff844df"
+  },
+  {
+    "name": "Part des ventes famille",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": "DIVIDE([CA HT], CALCULATE([CA HT], ALLSELECTED(dim_produit[FamilleAffichage])))",
+    "formatString": "0.0%",
+    "lineageTag": "e8a632e8-d883-4e83-bd3d-f2d1dac8d9f6"
+  },
+  {
+    "name": "Taux de marge connue",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": "DIVIDE([Marge HT], [CA avec cout connu])",
+    "formatString": "0.0%",
+    "lineageTag": "c79e828b-5a0e-4040-9fd4-e439157a77d3"
+  },
+  {
+    "name": "Produits vendus",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": "DISTINCTCOUNT(fait_ventes[Produit_SK])",
+    "formatString": "#,0",
+    "lineageTag": "145476b2-165a-4283-9037-07e4d16b38f8"
+  },
+  {
+    "name": "Fournisseurs actifs achats",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": "DISTINCTCOUNT(fait_achats[Fournisseur_SK])",
+    "formatString": "#,0",
+    "lineageTag": "6cad0879-05ab-4928-a517-6f8221af5d00"
+  },
+  {
+    "name": "Part des achats fournisseur",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": "DIVIDE([Achats HT], CALCULATE([Achats HT], ALLSELECTED(dim_fournisseur[FournisseurAffichage])))",
+    "formatString": "0.0%",
+    "lineageTag": "70e11b26-011f-46f2-9333-462188b8bc1a"
+  },
+  {
+    "name": "Rang marque ventes lecture",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": "RANKX(ALLSELECTED(dim_produit[MarqueAffichage]), [CA HT], , DESC, DENSE)",
+    "formatString": "#,0",
+    "lineageTag": "ac41a77a-d27f-4c00-b7b1-54bb57d2f37f"
+  },
+  {
+    "name": "Rang fournisseur achats lecture",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": "RANKX(ALLSELECTED(dim_fournisseur[FournisseurAffichage]), [Achats HT], , DESC, DENSE)",
+    "formatString": "#,0",
+    "lineageTag": "9bd49289-3050-48e2-99e4-3282a9deff8a"
+  },
+  {
+    "name": "Ventes moyennes par jour",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": [
+      "VAR Debut = MINX(ALL(fait_ventes), RELATED(dim_temps[Date]))",
+      "VAR Fin = MAXX(ALL(fait_ventes), RELATED(dim_temps[Date]))",
+      "VAR Jours = COUNTROWS(FILTER(VALUES(dim_temps[Date]), dim_temps[Date] >= Debut && dim_temps[Date] <= Fin))",
+      "RETURN IF(Jours>0, DIVIDE(COALESCE([CA HT],0), Jours))"
+    ],
+    "formatString": "#,0 \"€\"",
+    "lineageTag": "a9067d6e-bf41-44f1-a658-fb2bccda3c41"
+  },
+  {
+    "name": "Couleur calendrier ventes",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": [
+      "VAR Valeur = [Ventes moyennes par jour]",
+      "VAR Maximum = MAXX(ALLSELECTED(dim_temps[Jour semaine]), [Ventes moyennes par jour])",
+      "RETURN IF(ISBLANK(Valeur), BLANK(), SWITCH(TRUE(), DIVIDE(Valeur, Maximum) >= 0.75, \"#65683F\",",
+      "DIVIDE(Valeur, Maximum) >= 0.40, \"#B8B994\", \"#E7E5D5\"))"
+    ],
+    "formatString": "@",
+    "lineageTag": "b762a0ef-984d-45da-b4db-123618515ad4"
+  },
+  {
+    "name": "Texte calendrier ventes",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": "IF(ISBLANK([Ventes moyennes par jour]), BLANK(), IF([Couleur calendrier ventes]=\"#65683F\", \"#FFFCF7\", \"#303132\"))",
+    "formatString": "@",
+    "lineageTag": "7e7a1dfd-af2d-46a0-98cb-d37e772521f2"
+  },
+  {
+    "name": "Clients identifies - un achat",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": [
+      "COALESCE(COUNTROWS(FILTER(",
+      "CALCULATETABLE(VALUES(dim_client[Client_SK]), KEEPFILTERS(dim_client[EstClientIdentifie]=TRUE())),",
+      "CALCULATE([Nombre de ventes])=1)),0)"
+    ],
+    "formatString": "#,0",
+    "lineageTag": "54c9d2e2-f1ee-42f4-9792-d85890533d67"
+  },
+  {
+    "name": "Clients identifies - plusieurs achats",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": [
+      "COALESCE(COUNTROWS(FILTER(",
+      "CALCULATETABLE(VALUES(dim_client[Client_SK]), KEEPFILTERS(dim_client[EstClientIdentifie]=TRUE())),",
+      "CALCULATE([Nombre de ventes])>1)),0)"
+    ],
+    "formatString": "#,0",
+    "lineageTag": "c0831e71-b81a-4fe5-9f28-c33ea1248ced"
+  },
+  {
+    "name": "Clients par comportement",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": [
+      "SWITCH(SELECTEDVALUE(Lecture_clients[Profil]),",
+      "\"Un seul achat\", [Clients identifies - un achat],",
+      "\"Plusieurs achats\", [Clients identifies - plusieurs achats])"
+    ],
+    "formatString": "#,0",
+    "lineageTag": "6c1e0e0f-d1f1-415b-90bd-a67dece3c2e6"
+  },
+  {
+    "name": "Produits par etat stock",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": "COUNTROWS(fait_stock_actuel)",
+    "formatString": "#,0",
+    "lineageTag": "d83c1a4c-e468-4963-afa2-d5812506f8ab"
+  },
+  {
+    "name": "Produits stock a surveiller",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": [
+      "CALCULATE(COUNTROWS(fait_stock_actuel),",
+      "KEEPFILTERS(fait_stock_actuel[Etat du stock] IN {\"Rupture\", \"Stock faible\"}))"
+    ],
+    "formatString": "#,0",
+    "lineageTag": "6ee02f05-4c5d-4797-a5aa-2fa2ed8fd706"
+  },
+  {
+    "name": "Etat stock lisible",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": [
+      "IF(NOT ISINSCOPE(dim_produit[Produit]), \"Par produit\",",
+      "SELECTEDVALUE(fait_stock_actuel[Etat du stock], \"À vérifier\"))"
+    ],
+    "formatString": "@",
+    "lineageTag": "505dcaa1-5469-4d4a-9b78-ee750bfd0b62"
+  },
+  {
+    "name": "Couleur etat stock",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": [
+      "SWITCH([Etat stock lisible], \"Rupture\", \"#AD4E32\", \"Stock faible\", \"#8D663F\",",
+      "\"Stock suffisant\", \"#65683F\", \"#625D52\")"
+    ],
+    "formatString": "@",
+    "lineageTag": "69317230-d83d-4337-9e3f-b937c3746abe"
+  },
+  {
+    "name": "Vendus sur 90 jours",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": [
+      "VAR Fin = MAXX(ALL(fait_ventes), RELATED(dim_temps[Date]))",
+      "RETURN COALESCE(CALCULATE([Quantite vendue], REMOVEFILTERS(dim_temps), DATESBETWEEN(dim_temps[Date], Fin-89, Fin)),0)"
+    ],
+    "formatString": "#,0",
+    "lineageTag": "b5182b34-f060-4ceb-bf1c-ab8c18da6590"
+  },
+  {
+    "name": "Derniere vente produit lecture",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": [
+      "VAR Derniere = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+      "RETURN IF(ISBLANK(Derniere), \"Aucune vente\", FORMAT(Derniere, \"dd/MM/yyyy\"))"
+    ],
+    "formatString": "@",
+    "lineageTag": "822a7b17-3d98-4798-b3db-a5e0f9c1c478"
+  },
+  {
+    "name": "Encaissements affiches",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": "COALESCE([Montant encaisse],0)",
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
+    "lineageTag": "ca1f169b-5c6c-4f0f-8a1e-1a428e3b275b"
+  },
+  {
+    "name": "Paiements fournisseurs affiches",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": "COALESCE([Montant paye aux fournisseurs],0)",
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
+    "lineageTag": "ea5e0399-3234-4a29-a0f0-f016e4880f4b"
+  },
+  {
+    "name": "Nombre encaissements affiche",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": "COALESCE([Nombre encaissements],0)",
+    "formatString": "#,0",
+    "lineageTag": "e3e9365f-631d-48cc-8b13-6913847b5d82"
+  },
+  {
+    "name": "Encaissements avec reference",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": "CALCULATE([Montant encaisse], KEEPFILTERS(NOT ISBLANK(fait_encaissements[Document_Id])))",
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
+    "lineageTag": "f3b18458-1620-4fdc-aa60-7c2a2dfd2d89"
+  },
+  {
+    "name": "Paiements fournisseurs avec reference",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": "CALCULATE([Montant paye aux fournisseurs], KEEPFILTERS(NOT ISBLANK(fait_decaissements[Document_Id])))",
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
+    "lineageTag": "8f1b4894-7a58-459c-b1c3-0e4a2fbf46fc"
+  },
+  {
+    "name": "Lecture - synthese",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": [
+      "VAR Liste = ADDCOLUMNS(ALLSELECTED(dim_produit[FamilleAffichage]), \"Montant\", [CA HT])",
+      "VAR Premiere = TOPN(1, Liste, [Montant], DESC, dim_produit[FamilleAffichage], ASC)",
+      "VAR Nom = MAXX(Premiere, dim_produit[FamilleAffichage])",
+      "VAR Part = DIVIDE(MAXX(Premiere, [Montant]), [CA HT])",
+      "RETURN IF(ISBLANK([CA HT]), \"Aucune vente pour ces filtres.\",",
+      "Nom & \" représente \" & FORMAT(Part, \"0.0%\") & \" des ventes sélectionnées. \" & FORMAT([Produits vendus], \"#,0\") & \" produits ont été vendus.\")"
+    ],
+    "formatString": "@",
+    "lineageTag": "c237e063-deb6-4a69-beaa-90eca056cf5b"
+  },
+  {
+    "name": "Lecture - commercial",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": [
+      "IF(ISBLANK([CA HT]), \"Aucune vente pour ces filtres.\",",
+      "FORMAT([Produits vendus], \"#,0\") & \" produits vendus • Marge sur ventes à coût connu : \" &",
+      "IF(ISBLANK([Taux de marge connue]), \"inconnue\", FORMAT([Taux de marge connue], \"0.0%\")) &",
+      "\" • Coût renseigné sur \" & FORMAT([Couverture cout], \"0.0%\") & \" des lignes.\")"
+    ],
+    "formatString": "@",
+    "lineageTag": "3c8db441-c1af-4b91-a7af-a97ebca5b58a"
+  },
+  {
+    "name": "Lecture - clients",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": [
+      "IF(ISBLANK([CA HT]), \"Aucune vente pour ces filtres.\",",
+      "FORMAT([Clients identifies - plusieurs achats], \"#,0\") & \" clients identifiés ont acheté plusieurs fois ; \" &",
+      "FORMAT([Clients identifies - un achat], \"#,0\") & \" une seule fois, sur la période sélectionnée.\")"
+    ],
+    "formatString": "@",
+    "lineageTag": "a35d9f1e-8ad4-4d65-ad59-cc80f71f22c0"
+  },
+  {
+    "name": "Lecture - stock",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": [
+      "FORMAT(COALESCE([Produits stock a surveiller],0), \"#,0\") &",
+      "\" produits en rupture ou en stock faible. Les ventes sur 90 jours aident à prioriser les vérifications.\""
+    ],
+    "formatString": "@",
+    "lineageTag": "d3702671-4c9b-486d-8baa-fc369e7ce3d0"
+  },
+  {
+    "name": "Lecture - paiements",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": [
+      "VAR Difference = [Tresorerie nette]",
+      "RETURN IF(COALESCE([Filtre - paiements],0)=0, \"Aucun paiement pour ces filtres.\",",
+      "IF(Difference>=0, \"Les encaissements dépassent les paiements fournisseurs de \", \"Les paiements fournisseurs dépassent les encaissements de \") &",
+      "FORMAT(ABS(Difference), \"#,0.00\") & \" €. Il s’agit des flux suivis, pas du solde bancaire.\")"
+    ],
+    "formatString": "@",
+    "lineageTag": "2ae972f6-cfbe-464e-a383-7bfa6231e9e4"
+  },
+  {
+    "name": "Lecture - achats",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": [
+      "VAR Liste = ADDCOLUMNS(ALLSELECTED(dim_fournisseur[FournisseurAffichage]), \"Montant\", [Achats HT])",
+      "VAR Cinq = TOPN(5, Liste, [Montant], DESC, dim_fournisseur[FournisseurAffichage], ASC)",
+      "RETURN IF(ISBLANK([Achats HT]), \"Aucun achat pour ces filtres.\",",
+      "FORMAT([Fournisseurs actifs achats], \"#,0\") & \" fournisseurs actifs. Les 5 premiers représentent \" &",
+      "FORMAT(DIVIDE(SUMX(Cinq,[Montant]),[Achats HT]), \"0.0%\") & \" des achats sélectionnés.\")"
+    ],
+    "formatString": "@",
+    "lineageTag": "f1f8e9a1-2a71-4e1a-a712-e6ca6c317c4e"
+  },
+  {
+    "name": "Lecture - reglements",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": [
+      "IF(COALESCE([Encaissements non affectes],0)+COALESCE([Decaissements non affectes],0)>0,",
+      "\"Des paiements sont sans référence. Vérifiez à quels documents ils correspondent avant de conclure sur les règlements.\",",
+      "\"Les paiements sélectionnés ont une référence. Vérifiez les documents associés avant de conclure sur les règlements.\")"
+    ],
+    "formatString": "@",
+    "lineageTag": "ca410529-c3c8-496e-9958-215fc5cf6632"
+  },
+  {
+    "name": "Evolution mensuelle lisible",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": [
+      "VAR Jour = MAX(dim_temps[Date])",
+      "VAR DebutPrecedent = EOMONTH(Jour,-2)+1",
+      "VAR FinCourant = EOMONTH(Jour,0)",
+      "VAR PremierCharge = MINX(ALL(fait_ventes), RELATED(dim_temps[Date]))",
+      "VAR DernierCharge = MAXX(ALL(fait_ventes), RELATED(dim_temps[Date]))",
+      "RETURN IF(ISBLANK([CA HT]), BLANK(), IF(NOT ISINSCOPE(dim_temps[Mois]), \"—\",",
+      "IF(DebutPrecedent < PremierCharge || FinCourant > DernierCharge || ISBLANK([Croissance CA MoM]),",
+      "\"Non comparable\", FORMAT([Croissance CA MoM], \"+0.0%;-0.0%;0.0%\"))))"
+    ],
+    "formatString": "@",
+    "lineageTag": "a5fdcbce-8528-4d52-8bef-255ca273fb7f"
+  },
+  {
+    "name": "Dernier encaissement lisible",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": "VAR Jour = MAXX(fait_encaissements, RELATED(dim_temps[Date])) RETURN IF(ISBLANK(Jour), \"Aucun\", FORMAT(Jour,\"dd/MM/yyyy\"))",
+    "formatString": "@",
+    "lineageTag": "e9cd7f26-0868-4d9c-ad4c-fb947ebf9188"
+  },
+  {
+    "name": "Encaissements avec reference - carte",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": "COALESCE([Encaissements avec reference],0)",
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
+    "lineageTag": "442d19c5-4227-44da-ac82-170519e5c09d"
+  },
+  {
+    "name": "Encaissements non affectes - carte",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": "COALESCE([Encaissements non affectes],0)",
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
+    "lineageTag": "ca398f56-12a3-4bf1-b47d-77ad2b08c09b"
+  },
+  {
+    "name": "Paiements fournisseurs avec reference - carte",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": "COALESCE([Paiements fournisseurs avec reference],0)",
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
+    "lineageTag": "a37151b6-10b4-4810-996d-98819bdd0043"
+  },
+  {
+    "name": "Decaissements non affectes - carte",
+    "displayFolder": "09 Lecture du commerce",
+    "expression": "COALESCE([Decaissements non affectes],0)",
+    "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
+    "lineageTag": "5a5f3dd1-7684-4f4d-b4b0-cda9710a6022"
   }
 ]

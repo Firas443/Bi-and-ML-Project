@@ -1,143 +1,70 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "7545d13dcba55d81a249",
   "position": {
-    "x": 24,
-    "y": 188,
-    "z": 0,
+    "x": 246.57534246575341,
+    "y": 308.21917808219177,
+    "z": 3000,
+    "height": 330,
     "width": 600,
-    "height": 588,
-    "tabOrder": 0
+    "tabOrder": 4000
   },
   "visual": {
-    "visualType": "tableEx",
-    "drillFilterOtherVisuals": true,
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Ventes et encaissements affectés'"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#203F4D'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "background": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "border": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#DBE6E3'"
-                    }
-                  }
-                }
-              }
-            },
-            "radius": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
+    "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Values": {
+        "Rows": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fait_ventes"
+                      "Entity": "dim_client"
                     }
                   },
-                  "Property": "Document_Id"
+                  "Property": "ClientAffichage"
                 }
               },
-              "queryRef": "fait_ventes.Document_Id",
-              "nativeQueryRef": "Document_Id"
+              "queryRef": "dim_client.ClientAffichage",
+              "nativeQueryRef": "Client / Document",
+              "active": true,
+              "displayName": "Client / Document"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fait_encaissements"
+                    }
+                  },
+                  "Property": "Reference lisible"
+                }
+              },
+              "queryRef": "fait_encaissements.Reference lisible",
+              "nativeQueryRef": "Référence du paiement",
+              "active": false,
+              "displayName": "Référence du paiement"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Montant encaisse"
+                }
+              },
+              "queryRef": "Mesures.Montant encaisse",
+              "nativeQueryRef": "Reçu (€)",
+              "displayName": "Reçu (€)"
             },
             {
               "field": {
@@ -147,11 +74,12 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "CA HT"
+                  "Property": "Nombre encaissements"
                 }
               },
-              "queryRef": "Mesures.CA HT",
-              "nativeQueryRef": "CA HT"
+              "queryRef": "Mesures.Nombre encaissements",
+              "nativeQueryRef": "Paiements",
+              "displayName": "Paiements"
             },
             {
               "field": {
@@ -161,16 +89,82 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Montant regle vente"
+                  "Property": "Dernier encaissement lisible"
                 }
               },
-              "queryRef": "Mesures.Montant regle vente",
-              "nativeQueryRef": "Montant regle vente"
+              "queryRef": "Mesures.Dernier encaissement lisible",
+              "nativeQueryRef": "Dernier reçu",
+              "displayName": "Dernier reçu"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Mesures"
+                  }
+                },
+                "Property": "Montant encaisse"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
       }
     },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "dim_client.ClientAffichage"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_client"
+                    }
+                  },
+                  "Property": "ClientAffichage"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "fait_encaissements.Reference lisible"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fait_encaissements"
+                    }
+                  },
+                  "Property": "Reference lisible"
+                }
+              }
+            ],
+            "isPinned": true
+          }
+        ],
+        "root": {}
+      }
+    ],
     "objects": {
       "grid": [
         {
@@ -194,7 +188,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#EDF1EF'"
+                      "Value": "'#E6DDD0'"
                     }
                   }
                 }
@@ -225,7 +219,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#627780'"
+                      "Value": "'#625D52'"
                     }
                   }
                 }
@@ -236,16 +230,9 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F5F8F6'"
+                      "Value": "'#F4EFE6'"
                     }
                   }
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold'"
                 }
               }
             },
@@ -266,7 +253,7 @@
             "autoSizeColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }
@@ -281,7 +268,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#203F4D'"
+                      "Value": "'#303132'"
                     }
                   }
                 }
@@ -292,7 +279,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#FFFCF7'"
                     }
                   }
                 }
@@ -303,7 +290,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F5F8F6'"
+                      "Value": "'#F4EFE6'"
                     }
                   }
                 }
@@ -341,7 +328,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#183644'"
+                      "Value": "'#17263D'"
                     }
                   }
                 }
@@ -352,7 +339,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E9F3EF'"
+                      "Value": "'#E7E5D5'"
                     }
                   }
                 }
@@ -375,19 +362,70 @@
           }
         }
       ],
+      "rowHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#303132'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTotals": [
+        {
+          "properties": {
+            "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "columnSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
       "columnWidth": [
         {
           "properties": {
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "112.8D"
+                  "Value": "245D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "fait_ventes.Document_Id"
+            "metadata": "dim_client.ClientAffichage"
           }
         },
         {
@@ -395,13 +433,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "225.6D"
+                  "Value": "125D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Mesures.CA HT"
+            "metadata": "Mesures.Montant encaisse"
           }
         },
         {
@@ -409,16 +447,192 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "225.6D"
+                  "Value": "85D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Mesures.Montant regle vente"
+            "metadata": "Mesures.Nombre encaissements"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "105D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Mesures.Dernier encaissement lisible"
           }
         }
       ]
-    }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Clients : encaissements par client → document'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#303132'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFCF7'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D4C5B2'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "OnlyRecordedReceipts",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Mesures"
+              }
+            },
+            "Property": "Filtre - encaissements"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "m",
+              "Entity": "Mesures",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 1,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "m"
+                        }
+                      },
+                      "Property": "Filtre - encaissements"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "0L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }
