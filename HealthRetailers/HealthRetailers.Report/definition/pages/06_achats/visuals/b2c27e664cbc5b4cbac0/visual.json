@@ -3,7 +3,7 @@
   "name": "b2c27e664cbc5b4cbac0",
   "position": {
     "x": 244,
-    "y": 1076,
+    "y": 1240,
     "width": 1232,
     "height": 52,
     "z": 5,
@@ -22,8 +22,8 @@
                     "value": "Une grande surface signifie un montant d’achat important. La part des achats aide à repérer la dépendance à un fournisseur. Les avoirs restent inclus dans les montants nets.",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "11pt",
-                      "color": "#625D52"
+                      "fontSize": "13pt",
+                      "color": "#4F6670"
                     }
                   }
                 ]
@@ -49,7 +49,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#EFE6DA'"
+                      "Value": "'#E6F2F1'"
                     }
                   }
                 }

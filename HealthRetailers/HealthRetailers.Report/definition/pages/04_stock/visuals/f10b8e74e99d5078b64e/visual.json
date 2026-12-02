@@ -22,8 +22,8 @@
                     "value": "TABLEAUX DE BORD",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "9pt",
-                      "color": "#D7BE9E"
+                      "fontSize": "11pt",
+                      "color": "#A9D3D2"
                     }
                   }
                 ]
@@ -49,7 +49,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#17263D'"
+                      "Value": "'#0B4F55'"
                     }
                   }
                 }

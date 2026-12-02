@@ -4,7 +4,7 @@
   "displayName": "06 · Achats",
   "displayOption": "FitToWidth",
   "width": 1500,
-  "height": 1144,
+  "height": 1316,
   "objects": {
     "background": [
       {
@@ -14,7 +14,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#EFE6DA'"
+                    "Value": "'#EFF5F5'"
                   }
                 }
               }

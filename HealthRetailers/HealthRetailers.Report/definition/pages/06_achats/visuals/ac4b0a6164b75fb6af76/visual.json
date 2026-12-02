@@ -22,8 +22,8 @@
                     "value": "PLUS D’ANALYSES",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "10pt",
-                      "color": "#D7BE9E"
+                      "fontSize": "12pt",
+                      "color": "#A9D3D2"
                     }
                   }
                 ]
@@ -34,8 +34,8 @@
                     "value": "Faites défiler",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "12pt",
-                      "color": "#FFFCF7"
+                      "fontSize": "13pt",
+                      "color": "#A9D3D2"
                     }
                   }
                 ]
@@ -46,8 +46,8 @@
                     "value": "vers le bas ↓",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "12pt",
-                      "color": "#FFFCF7"
+                      "fontSize": "13pt",
+                      "color": "#A9D3D2"
                     }
                   }
                 ]
@@ -73,7 +73,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#17263D'"
+                      "Value": "'#0B4F55'"
                     }
                   }
                 }

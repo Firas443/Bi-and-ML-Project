@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "98a5458dc91f5b21b428",
   "position": {
-    "x": 12,
+    "x": 0,
     "y": 344,
-    "width": 184,
-    "height": 44,
+    "width": 208,
+    "height": 46,
     "z": 200000,
     "tabOrder": 1
   },
@@ -56,14 +56,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'04   Stock'"
+                  "Value": "'      04   Stock'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "14D"
                 }
               }
             },
@@ -72,7 +72,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E8DCCB'"
+                      "Value": "'#D3EAEA'"
                     }
                   }
                 }
@@ -82,6 +82,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'left'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -110,7 +117,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#17263D'"
+                      "Value": "'#0B4F55'"
                     }
                   }
                 }
@@ -135,7 +142,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#3D5677'"
+                      "Value": "'#0F6066'"
                     }
                   }
                 }
@@ -180,7 +187,7 @@
             "roundEdge": {
               "expr": {
                 "Literal": {
-                  "Value": "6L"
+                  "Value": "0L"
                 }
               }
             }

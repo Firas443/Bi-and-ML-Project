@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "99cb7460d8a95dba80e7",
   "position": {
-    "x": 20.547945205479451,
-    "y": 745.76954069298949,
+    "x": 20.54794520547945,
+    "y": 745.7695406929895,
     "z": 100000,
     "height": 74,
     "width": 176,
@@ -22,8 +22,8 @@
                     "value": "DEVISE",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "8pt",
-                      "color": "#d7be9e"
+                      "fontSize": "10pt",
+                      "color": "#A9D3D2"
                     }
                   }
                 ]
@@ -34,8 +34,8 @@
                     "value": "EUR  /  €",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "13pt",
-                      "color": "#fffcf7"
+                      "fontSize": "15pt",
+                      "color": "#FFFFFF"
                     }
                   }
                 ]
@@ -61,7 +61,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#17263D'"
+                      "Value": "'#0B4F55'"
                     }
                   }
                 }

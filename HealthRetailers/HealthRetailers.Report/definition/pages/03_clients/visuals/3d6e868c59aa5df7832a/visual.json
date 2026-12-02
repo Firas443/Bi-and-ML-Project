@@ -3,9 +3,9 @@
   "name": "3d6e868c59aa5df7832a",
   "position": {
     "x": 244,
-    "y": 14,
+    "y": 22,
     "z": 1000,
-    "height": 74,
+    "height": 56,
     "width": 1232,
     "tabOrder": 2000
   },
@@ -19,23 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "HEALTH RETAILERS  /  BUSINESS INTELLIGENCE",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "10pt",
-                      "color": "#D7BE9E"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
                     "value": "Clients et comptes de vente",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "24pt",
-                      "color": "#FFFCF7"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "26pt",
+                      "color": "#102A33"
                     }
                   }
                 ]
@@ -68,7 +56,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#303132'"
+                      "Value": "'#102A33'"
                     }
                   }
                 }
@@ -97,7 +85,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -106,7 +94,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#17263D'"
+                      "Value": "'#102A33'"
                     }
                   }
                 }

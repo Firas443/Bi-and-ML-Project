@@ -1809,8 +1809,8 @@
             "expression": [
               "VAR Valeur = [Ventes moyennes par jour]",
               "VAR Maximum = MAXX(ALLSELECTED(dim_temps[Jour semaine]), [Ventes moyennes par jour])",
-              "RETURN IF(ISBLANK(Valeur), BLANK(), SWITCH(TRUE(), DIVIDE(Valeur, Maximum) >= 0.75, \"#65683F\",",
-              "DIVIDE(Valeur, Maximum) >= 0.40, \"#B8B994\", \"#E7E5D5\"))"
+              "RETURN IF(ISBLANK(Valeur), BLANK(), SWITCH(TRUE(), DIVIDE(Valeur, Maximum) >= 0.75, \"#0B6E69\",",
+              "DIVIDE(Valeur, Maximum) >= 0.40, \"#5CC0B5\", \"#DDF1EE\"))"
             ],
             "formatString": "@",
             "lineageTag": "b762a0ef-984d-45da-b4db-123618515ad4"
@@ -1818,7 +1818,7 @@
           {
             "name": "Texte calendrier ventes",
             "displayFolder": "09 Lecture du commerce",
-            "expression": "IF(ISBLANK([Ventes moyennes par jour]), BLANK(), IF([Couleur calendrier ventes]=\"#65683F\", \"#FFFCF7\", \"#303132\"))",
+            "expression": "IF(ISBLANK([Ventes moyennes par jour]), BLANK(), IF([Couleur calendrier ventes]=\"#0B6E69\", \"#FFFFFF\", \"#102A33\"))",
             "formatString": "@",
             "lineageTag": "7e7a1dfd-af2d-46a0-98cb-d37e772521f2"
           },
@@ -1886,8 +1886,8 @@
             "name": "Couleur etat stock",
             "displayFolder": "09 Lecture du commerce",
             "expression": [
-              "SWITCH([Etat stock lisible], \"Rupture\", \"#AD4E32\", \"Stock faible\", \"#8D663F\",",
-              "\"Stock suffisant\", \"#65683F\", \"#625D52\")"
+              "SWITCH([Etat stock lisible], \"Rupture\", \"#E3262F\", \"Stock faible\", \"#E39B17\",",
+              "\"Stock suffisant\", \"#2BAA4A\", \"#9AA0AF\")"
             ],
             "formatString": "@",
             "lineageTag": "69317230-d83d-4337-9e3f-b937c3746abe"
@@ -2080,6 +2080,846 @@
             "expression": "COALESCE([Decaissements non affectes],0)",
             "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
             "lineageTag": "5a5f3dd1-7684-4f4d-b4b0-cda9710a6022"
+          },
+          {
+            "name": "KPI Achats HT tendance",
+            "expression": [
+              "VAR LastData = [Derniere date ventes]",
+              "RETURN IF(MIN(dim_temps[Date]) <= LastData, [Achats HT])"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true,
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\""
+          },
+          {
+            "name": "KPI Achats HT mois",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Achats HT], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Achats HT], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD), BLANK(), FORMAT(LastD, \"mmm yyyy\") & \" : \" & IF(ABS(Cur) >= 1000000, FORMAT(Cur / 1000000, \"#,0.00;-#,0.00\") & \" M€\", IF(ABS(Cur) >= 1000, FORMAT(Cur / 1000, \"#,0.0;-#,0.0\") & \" K€\", FORMAT(Cur, \"#,0.00;-#,0.00\") & \" €\")))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI CA HT tendance",
+            "expression": [
+              "VAR LastData = [Derniere date ventes]",
+              "RETURN IF(MIN(dim_temps[Date]) <= LastData, [CA HT])"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true,
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\""
+          },
+          {
+            "name": "KPI CA HT mois",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([CA HT], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([CA HT], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD), BLANK(), FORMAT(LastD, \"mmm yyyy\") & \" : \" & IF(ABS(Cur) >= 1000000, FORMAT(Cur / 1000000, \"#,0.00;-#,0.00\") & \" M€\", IF(ABS(Cur) >= 1000, FORMAT(Cur / 1000, \"#,0.0;-#,0.0\") & \" K€\", FORMAT(Cur, \"#,0.00;-#,0.00\") & \" €\")))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Clients identifies - plusieurs achats tendance",
+            "expression": [
+              "VAR LastData = [Derniere date ventes]",
+              "RETURN IF(MIN(dim_temps[Date]) <= LastData, [Clients identifies - plusieurs achats])"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true,
+            "formatString": "#,0"
+          },
+          {
+            "name": "KPI Clients identifies - plusieurs achats mois",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Clients identifies - plusieurs achats], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Clients identifies - plusieurs achats], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD), BLANK(), FORMAT(LastD, \"mmm yyyy\") & \" : \" & IF(ABS(Cur) >= 1000000, FORMAT(Cur / 1000000, \"#,0.0;-#,0.0\") & \" M\", IF(ABS(Cur) >= 10000, FORMAT(Cur / 1000, \"#,0.0;-#,0.0\") & \" K\", FORMAT(Cur, \"#,0;-#,0\"))))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Comptes clients actifs tendance",
+            "expression": [
+              "VAR LastData = [Derniere date ventes]",
+              "RETURN IF(MIN(dim_temps[Date]) <= LastData, [Comptes clients actifs])"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true,
+            "formatString": "#,0"
+          },
+          {
+            "name": "KPI Comptes clients actifs mois",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Comptes clients actifs], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Comptes clients actifs], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD), BLANK(), FORMAT(LastD, \"mmm yyyy\") & \" : \" & IF(ABS(Cur) >= 1000000, FORMAT(Cur / 1000000, \"#,0.0;-#,0.0\") & \" M\", IF(ABS(Cur) >= 10000, FORMAT(Cur / 1000, \"#,0.0;-#,0.0\") & \" K\", FORMAT(Cur, \"#,0;-#,0\"))))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Couverture cout tendance",
+            "expression": [
+              "VAR LastData = [Derniere date ventes]",
+              "RETURN IF(MIN(dim_temps[Date]) <= LastData, [Couverture cout])"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true,
+            "formatString": "0.00%"
+          },
+          {
+            "name": "KPI Couverture cout mois",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Couverture cout], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Couverture cout], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD), BLANK(), FORMAT(LastD, \"mmm yyyy\") & \" : \" & FORMAT(Cur, \"0.0%;-0.0%\"))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Decaissements non affectes - carte tendance",
+            "expression": [
+              "VAR LastData = [Derniere date ventes]",
+              "RETURN IF(MIN(dim_temps[Date]) <= LastData, [Decaissements non affectes - carte])"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true,
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\""
+          },
+          {
+            "name": "KPI Decaissements non affectes - carte mois",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Decaissements non affectes - carte], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Decaissements non affectes - carte], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD), BLANK(), FORMAT(LastD, \"mmm yyyy\") & \" : \" & IF(ABS(Cur) >= 1000000, FORMAT(Cur / 1000000, \"#,0.00;-#,0.00\") & \" M€\", IF(ABS(Cur) >= 1000, FORMAT(Cur / 1000, \"#,0.0;-#,0.0\") & \" K€\", FORMAT(Cur, \"#,0.00;-#,0.00\") & \" €\")))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Encaissements avec reference - carte tendance",
+            "expression": [
+              "VAR LastData = [Derniere date ventes]",
+              "RETURN IF(MIN(dim_temps[Date]) <= LastData, [Encaissements avec reference - carte])"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true,
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\""
+          },
+          {
+            "name": "KPI Encaissements avec reference - carte mois",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Encaissements avec reference - carte], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Encaissements avec reference - carte], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD), BLANK(), FORMAT(LastD, \"mmm yyyy\") & \" : \" & IF(ABS(Cur) >= 1000000, FORMAT(Cur / 1000000, \"#,0.00;-#,0.00\") & \" M€\", IF(ABS(Cur) >= 1000, FORMAT(Cur / 1000, \"#,0.0;-#,0.0\") & \" K€\", FORMAT(Cur, \"#,0.00;-#,0.00\") & \" €\")))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Encaissements non affectes - carte tendance",
+            "expression": [
+              "VAR LastData = [Derniere date ventes]",
+              "RETURN IF(MIN(dim_temps[Date]) <= LastData, [Encaissements non affectes - carte])"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true,
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\""
+          },
+          {
+            "name": "KPI Encaissements non affectes - carte mois",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Encaissements non affectes - carte], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Encaissements non affectes - carte], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD), BLANK(), FORMAT(LastD, \"mmm yyyy\") & \" : \" & IF(ABS(Cur) >= 1000000, FORMAT(Cur / 1000000, \"#,0.00;-#,0.00\") & \" M€\", IF(ABS(Cur) >= 1000, FORMAT(Cur / 1000, \"#,0.0;-#,0.0\") & \" K€\", FORMAT(Cur, \"#,0.00;-#,0.00\") & \" €\")))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Fournisseurs actifs achats tendance",
+            "expression": [
+              "VAR LastData = [Derniere date ventes]",
+              "RETURN IF(MIN(dim_temps[Date]) <= LastData, [Fournisseurs actifs achats])"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true,
+            "formatString": "#,0"
+          },
+          {
+            "name": "KPI Fournisseurs actifs achats mois",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Fournisseurs actifs achats], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Fournisseurs actifs achats], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD), BLANK(), FORMAT(LastD, \"mmm yyyy\") & \" : \" & IF(ABS(Cur) >= 1000000, FORMAT(Cur / 1000000, \"#,0.0;-#,0.0\") & \" M\", IF(ABS(Cur) >= 10000, FORMAT(Cur / 1000, \"#,0.0;-#,0.0\") & \" K\", FORMAT(Cur, \"#,0;-#,0\"))))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Marge HT tendance",
+            "expression": [
+              "VAR LastData = [Derniere date ventes]",
+              "RETURN IF(MIN(dim_temps[Date]) <= LastData, [Marge HT])"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true,
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\""
+          },
+          {
+            "name": "KPI Marge HT mois",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Marge HT], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Marge HT], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD), BLANK(), FORMAT(LastD, \"mmm yyyy\") & \" : \" & IF(ABS(Cur) >= 1000000, FORMAT(Cur / 1000000, \"#,0.00;-#,0.00\") & \" M€\", IF(ABS(Cur) >= 1000, FORMAT(Cur / 1000, \"#,0.0;-#,0.0\") & \" K€\", FORMAT(Cur, \"#,0.00;-#,0.00\") & \" €\")))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Montant encaisse tendance",
+            "expression": [
+              "VAR LastData = [Derniere date ventes]",
+              "RETURN IF(MIN(dim_temps[Date]) <= LastData, [Montant encaisse])"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true,
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\""
+          },
+          {
+            "name": "KPI Montant encaisse mois",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Montant encaisse], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Montant encaisse], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD), BLANK(), FORMAT(LastD, \"mmm yyyy\") & \" : \" & IF(ABS(Cur) >= 1000000, FORMAT(Cur / 1000000, \"#,0.00;-#,0.00\") & \" M€\", IF(ABS(Cur) >= 1000, FORMAT(Cur / 1000, \"#,0.0;-#,0.0\") & \" K€\", FORMAT(Cur, \"#,0.00;-#,0.00\") & \" €\")))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Montant paye aux fournisseurs tendance",
+            "expression": [
+              "VAR LastData = [Derniere date ventes]",
+              "RETURN IF(MIN(dim_temps[Date]) <= LastData, [Montant paye aux fournisseurs])"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true,
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\""
+          },
+          {
+            "name": "KPI Montant paye aux fournisseurs mois",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Montant paye aux fournisseurs], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Montant paye aux fournisseurs], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD), BLANK(), FORMAT(LastD, \"mmm yyyy\") & \" : \" & IF(ABS(Cur) >= 1000000, FORMAT(Cur / 1000000, \"#,0.00;-#,0.00\") & \" M€\", IF(ABS(Cur) >= 1000, FORMAT(Cur / 1000, \"#,0.0;-#,0.0\") & \" K€\", FORMAT(Cur, \"#,0.00;-#,0.00\") & \" €\")))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Nombre de paiements tendance",
+            "expression": [
+              "VAR LastData = [Derniere date ventes]",
+              "RETURN IF(MIN(dim_temps[Date]) <= LastData, [Nombre de paiements])"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true,
+            "formatString": "#,0"
+          },
+          {
+            "name": "KPI Nombre de paiements mois",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Nombre de paiements], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Nombre de paiements], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD), BLANK(), FORMAT(LastD, \"mmm yyyy\") & \" : \" & IF(ABS(Cur) >= 1000000, FORMAT(Cur / 1000000, \"#,0.0;-#,0.0\") & \" M\", IF(ABS(Cur) >= 10000, FORMAT(Cur / 1000, \"#,0.0;-#,0.0\") & \" K\", FORMAT(Cur, \"#,0;-#,0\"))))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Nombre de ventes tendance",
+            "expression": [
+              "VAR LastData = [Derniere date ventes]",
+              "RETURN IF(MIN(dim_temps[Date]) <= LastData, [Nombre de ventes])"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true,
+            "formatString": "#,0"
+          },
+          {
+            "name": "KPI Nombre de ventes mois",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Nombre de ventes], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Nombre de ventes], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD), BLANK(), FORMAT(LastD, \"mmm yyyy\") & \" : \" & IF(ABS(Cur) >= 1000000, FORMAT(Cur / 1000000, \"#,0.0;-#,0.0\") & \" M\", IF(ABS(Cur) >= 10000, FORMAT(Cur / 1000, \"#,0.0;-#,0.0\") & \" K\", FORMAT(Cur, \"#,0;-#,0\"))))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Nombre factures fournisseurs tendance",
+            "expression": [
+              "VAR LastData = [Derniere date ventes]",
+              "RETURN IF(MIN(dim_temps[Date]) <= LastData, [Nombre factures fournisseurs])"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true,
+            "formatString": "#,0"
+          },
+          {
+            "name": "KPI Nombre factures fournisseurs mois",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Nombre factures fournisseurs], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Nombre factures fournisseurs], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD), BLANK(), FORMAT(LastD, \"mmm yyyy\") & \" : \" & IF(ABS(Cur) >= 1000000, FORMAT(Cur / 1000000, \"#,0.0;-#,0.0\") & \" M\", IF(ABS(Cur) >= 10000, FORMAT(Cur / 1000, \"#,0.0;-#,0.0\") & \" K\", FORMAT(Cur, \"#,0;-#,0\"))))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Paiements fournisseurs avec reference - carte tendance",
+            "expression": [
+              "VAR LastData = [Derniere date ventes]",
+              "RETURN IF(MIN(dim_temps[Date]) <= LastData, [Paiements fournisseurs avec reference - carte])"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true,
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\""
+          },
+          {
+            "name": "KPI Paiements fournisseurs avec reference - carte mois",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Paiements fournisseurs avec reference - carte], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Paiements fournisseurs avec reference - carte], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD), BLANK(), FORMAT(LastD, \"mmm yyyy\") & \" : \" & IF(ABS(Cur) >= 1000000, FORMAT(Cur / 1000000, \"#,0.00;-#,0.00\") & \" M€\", IF(ABS(Cur) >= 1000, FORMAT(Cur / 1000, \"#,0.0;-#,0.0\") & \" K€\", FORMAT(Cur, \"#,0.00;-#,0.00\") & \" €\")))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Panier moyen tendance",
+            "expression": [
+              "VAR LastData = [Derniere date ventes]",
+              "RETURN IF(MIN(dim_temps[Date]) <= LastData, [Panier moyen])"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true,
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\""
+          },
+          {
+            "name": "KPI Panier moyen mois",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Panier moyen], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Panier moyen], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD), BLANK(), FORMAT(LastD, \"mmm yyyy\") & \" : \" & IF(ABS(Cur) >= 1000000, FORMAT(Cur / 1000000, \"#,0.00;-#,0.00\") & \" M€\", IF(ABS(Cur) >= 1000, FORMAT(Cur / 1000, \"#,0.0;-#,0.0\") & \" K€\", FORMAT(Cur, \"#,0.00;-#,0.00\") & \" €\")))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Quantite achetee tendance",
+            "expression": [
+              "VAR LastData = [Derniere date ventes]",
+              "RETURN IF(MIN(dim_temps[Date]) <= LastData, [Quantite achetee])"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true,
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "KPI Quantite achetee mois",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Quantite achetee], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Quantite achetee], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD), BLANK(), FORMAT(LastD, \"mmm yyyy\") & \" : \" & IF(ABS(Cur) >= 1000000, FORMAT(Cur / 1000000, \"#,0.0;-#,0.0\") & \" M\", IF(ABS(Cur) >= 10000, FORMAT(Cur / 1000, \"#,0.0;-#,0.0\") & \" K\", FORMAT(Cur, \"#,0;-#,0\"))))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Quantite vendue tendance",
+            "expression": [
+              "VAR LastData = [Derniere date ventes]",
+              "RETURN IF(MIN(dim_temps[Date]) <= LastData, [Quantite vendue])"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true,
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "KPI Quantite vendue mois",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Quantite vendue], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Quantite vendue], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD), BLANK(), FORMAT(LastD, \"mmm yyyy\") & \" : \" & IF(ABS(Cur) >= 1000000, FORMAT(Cur / 1000000, \"#,0.0;-#,0.0\") & \" M\", IF(ABS(Cur) >= 10000, FORMAT(Cur / 1000, \"#,0.0;-#,0.0\") & \" K\", FORMAT(Cur, \"#,0;-#,0\"))))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Tresorerie nette tendance",
+            "expression": [
+              "VAR LastData = [Derniere date ventes]",
+              "RETURN IF(MIN(dim_temps[Date]) <= LastData, [Tresorerie nette])"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true,
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\""
+          },
+          {
+            "name": "KPI Tresorerie nette mois",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Tresorerie nette], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Tresorerie nette], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD), BLANK(), FORMAT(LastD, \"mmm yyyy\") & \" : \" & IF(ABS(Cur) >= 1000000, FORMAT(Cur / 1000000, \"#,0.00;-#,0.00\") & \" M€\", IF(ABS(Cur) >= 1000, FORMAT(Cur / 1000, \"#,0.0;-#,0.0\") & \" K€\", FORMAT(Cur, \"#,0.00;-#,0.00\") & \" €\")))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Achats HT ligne",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Achats HT], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Achats HT], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD) || ISBLANK(Prev), BLANK(), Arrow & \" \" & IF(ABS(Delta) >= 1000000, FORMAT(Delta / 1000000, \"+#,0.00;-#,0.00\") & \" M€\", IF(ABS(Delta) >= 1000, FORMAT(Delta / 1000, \"+#,0.0;-#,0.0\") & \" K€\", FORMAT(Delta, \"+#,0.00;-#,0.00\") & \" €\")) & IF(Prev = 0, \"\", \" (\" & FORMAT(DIVIDE(Delta, ABS(Prev)), \"+0.0%;-0.0%\") & \")\") & \" vs \" & FORMAT(PrevStart, \"mmm\"))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI CA HT ligne",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([CA HT], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([CA HT], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD) || ISBLANK(Prev), BLANK(), Arrow & \" \" & IF(ABS(Delta) >= 1000000, FORMAT(Delta / 1000000, \"+#,0.00;-#,0.00\") & \" M€\", IF(ABS(Delta) >= 1000, FORMAT(Delta / 1000, \"+#,0.0;-#,0.0\") & \" K€\", FORMAT(Delta, \"+#,0.00;-#,0.00\") & \" €\")) & IF(Prev = 0, \"\", \" (\" & FORMAT(DIVIDE(Delta, ABS(Prev)), \"+0.0%;-0.0%\") & \")\") & \" vs \" & FORMAT(PrevStart, \"mmm\"))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Clients identifies - plusieurs achats ligne",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Clients identifies - plusieurs achats], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Clients identifies - plusieurs achats], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD) || ISBLANK(Prev), BLANK(), Arrow & \" \" & IF(ABS(Delta) >= 1000000, FORMAT(Delta / 1000000, \"+#,0.0;-#,0.0\") & \" M\", IF(ABS(Delta) >= 10000, FORMAT(Delta / 1000, \"+#,0.0;-#,0.0\") & \" K\", FORMAT(Delta, \"+#,0;-#,0\"))) & IF(Prev = 0, \"\", \" (\" & FORMAT(DIVIDE(Delta, ABS(Prev)), \"+0.0%;-0.0%\") & \")\") & \" vs \" & FORMAT(PrevStart, \"mmm\"))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Comptes clients actifs ligne",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Comptes clients actifs], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Comptes clients actifs], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD) || ISBLANK(Prev), BLANK(), Arrow & \" \" & IF(ABS(Delta) >= 1000000, FORMAT(Delta / 1000000, \"+#,0.0;-#,0.0\") & \" M\", IF(ABS(Delta) >= 10000, FORMAT(Delta / 1000, \"+#,0.0;-#,0.0\") & \" K\", FORMAT(Delta, \"+#,0;-#,0\"))) & IF(Prev = 0, \"\", \" (\" & FORMAT(DIVIDE(Delta, ABS(Prev)), \"+0.0%;-0.0%\") & \")\") & \" vs \" & FORMAT(PrevStart, \"mmm\"))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Couverture cout ligne",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Couverture cout], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Couverture cout], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD) || ISBLANK(Prev), BLANK(), Arrow & \" \" & FORMAT(Delta * 100, \"+0.0;-0.0\") & \" pts\" & \" vs \" & FORMAT(PrevStart, \"mmm\"))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Decaissements non affectes - carte ligne",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Decaissements non affectes - carte], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Decaissements non affectes - carte], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD) || ISBLANK(Prev), BLANK(), Arrow & \" \" & IF(ABS(Delta) >= 1000000, FORMAT(Delta / 1000000, \"+#,0.00;-#,0.00\") & \" M€\", IF(ABS(Delta) >= 1000, FORMAT(Delta / 1000, \"+#,0.0;-#,0.0\") & \" K€\", FORMAT(Delta, \"+#,0.00;-#,0.00\") & \" €\")) & IF(Prev = 0, \"\", \" (\" & FORMAT(DIVIDE(Delta, ABS(Prev)), \"+0.0%;-0.0%\") & \")\") & \" vs \" & FORMAT(PrevStart, \"mmm\"))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Encaissements avec reference - carte ligne",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Encaissements avec reference - carte], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Encaissements avec reference - carte], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD) || ISBLANK(Prev), BLANK(), Arrow & \" \" & IF(ABS(Delta) >= 1000000, FORMAT(Delta / 1000000, \"+#,0.00;-#,0.00\") & \" M€\", IF(ABS(Delta) >= 1000, FORMAT(Delta / 1000, \"+#,0.0;-#,0.0\") & \" K€\", FORMAT(Delta, \"+#,0.00;-#,0.00\") & \" €\")) & IF(Prev = 0, \"\", \" (\" & FORMAT(DIVIDE(Delta, ABS(Prev)), \"+0.0%;-0.0%\") & \")\") & \" vs \" & FORMAT(PrevStart, \"mmm\"))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Encaissements non affectes - carte ligne",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Encaissements non affectes - carte], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Encaissements non affectes - carte], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD) || ISBLANK(Prev), BLANK(), Arrow & \" \" & IF(ABS(Delta) >= 1000000, FORMAT(Delta / 1000000, \"+#,0.00;-#,0.00\") & \" M€\", IF(ABS(Delta) >= 1000, FORMAT(Delta / 1000, \"+#,0.0;-#,0.0\") & \" K€\", FORMAT(Delta, \"+#,0.00;-#,0.00\") & \" €\")) & IF(Prev = 0, \"\", \" (\" & FORMAT(DIVIDE(Delta, ABS(Prev)), \"+0.0%;-0.0%\") & \")\") & \" vs \" & FORMAT(PrevStart, \"mmm\"))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Fournisseurs actifs achats ligne",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Fournisseurs actifs achats], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Fournisseurs actifs achats], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD) || ISBLANK(Prev), BLANK(), Arrow & \" \" & IF(ABS(Delta) >= 1000000, FORMAT(Delta / 1000000, \"+#,0.0;-#,0.0\") & \" M\", IF(ABS(Delta) >= 10000, FORMAT(Delta / 1000, \"+#,0.0;-#,0.0\") & \" K\", FORMAT(Delta, \"+#,0;-#,0\"))) & IF(Prev = 0, \"\", \" (\" & FORMAT(DIVIDE(Delta, ABS(Prev)), \"+0.0%;-0.0%\") & \")\") & \" vs \" & FORMAT(PrevStart, \"mmm\"))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Marge HT ligne",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Marge HT], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Marge HT], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD) || ISBLANK(Prev), BLANK(), Arrow & \" \" & IF(ABS(Delta) >= 1000000, FORMAT(Delta / 1000000, \"+#,0.00;-#,0.00\") & \" M€\", IF(ABS(Delta) >= 1000, FORMAT(Delta / 1000, \"+#,0.0;-#,0.0\") & \" K€\", FORMAT(Delta, \"+#,0.00;-#,0.00\") & \" €\")) & IF(Prev = 0, \"\", \" (\" & FORMAT(DIVIDE(Delta, ABS(Prev)), \"+0.0%;-0.0%\") & \")\") & \" vs \" & FORMAT(PrevStart, \"mmm\"))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Montant encaisse ligne",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Montant encaisse], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Montant encaisse], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD) || ISBLANK(Prev), BLANK(), Arrow & \" \" & IF(ABS(Delta) >= 1000000, FORMAT(Delta / 1000000, \"+#,0.00;-#,0.00\") & \" M€\", IF(ABS(Delta) >= 1000, FORMAT(Delta / 1000, \"+#,0.0;-#,0.0\") & \" K€\", FORMAT(Delta, \"+#,0.00;-#,0.00\") & \" €\")) & IF(Prev = 0, \"\", \" (\" & FORMAT(DIVIDE(Delta, ABS(Prev)), \"+0.0%;-0.0%\") & \")\") & \" vs \" & FORMAT(PrevStart, \"mmm\"))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Montant paye aux fournisseurs ligne",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Montant paye aux fournisseurs], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Montant paye aux fournisseurs], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD) || ISBLANK(Prev), BLANK(), Arrow & \" \" & IF(ABS(Delta) >= 1000000, FORMAT(Delta / 1000000, \"+#,0.00;-#,0.00\") & \" M€\", IF(ABS(Delta) >= 1000, FORMAT(Delta / 1000, \"+#,0.0;-#,0.0\") & \" K€\", FORMAT(Delta, \"+#,0.00;-#,0.00\") & \" €\")) & IF(Prev = 0, \"\", \" (\" & FORMAT(DIVIDE(Delta, ABS(Prev)), \"+0.0%;-0.0%\") & \")\") & \" vs \" & FORMAT(PrevStart, \"mmm\"))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Nombre de paiements ligne",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Nombre de paiements], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Nombre de paiements], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD) || ISBLANK(Prev), BLANK(), Arrow & \" \" & IF(ABS(Delta) >= 1000000, FORMAT(Delta / 1000000, \"+#,0.0;-#,0.0\") & \" M\", IF(ABS(Delta) >= 10000, FORMAT(Delta / 1000, \"+#,0.0;-#,0.0\") & \" K\", FORMAT(Delta, \"+#,0;-#,0\"))) & IF(Prev = 0, \"\", \" (\" & FORMAT(DIVIDE(Delta, ABS(Prev)), \"+0.0%;-0.0%\") & \")\") & \" vs \" & FORMAT(PrevStart, \"mmm\"))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Nombre de ventes ligne",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Nombre de ventes], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Nombre de ventes], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD) || ISBLANK(Prev), BLANK(), Arrow & \" \" & IF(ABS(Delta) >= 1000000, FORMAT(Delta / 1000000, \"+#,0.0;-#,0.0\") & \" M\", IF(ABS(Delta) >= 10000, FORMAT(Delta / 1000, \"+#,0.0;-#,0.0\") & \" K\", FORMAT(Delta, \"+#,0;-#,0\"))) & IF(Prev = 0, \"\", \" (\" & FORMAT(DIVIDE(Delta, ABS(Prev)), \"+0.0%;-0.0%\") & \")\") & \" vs \" & FORMAT(PrevStart, \"mmm\"))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Nombre factures fournisseurs ligne",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Nombre factures fournisseurs], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Nombre factures fournisseurs], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD) || ISBLANK(Prev), BLANK(), Arrow & \" \" & IF(ABS(Delta) >= 1000000, FORMAT(Delta / 1000000, \"+#,0.0;-#,0.0\") & \" M\", IF(ABS(Delta) >= 10000, FORMAT(Delta / 1000, \"+#,0.0;-#,0.0\") & \" K\", FORMAT(Delta, \"+#,0;-#,0\"))) & IF(Prev = 0, \"\", \" (\" & FORMAT(DIVIDE(Delta, ABS(Prev)), \"+0.0%;-0.0%\") & \")\") & \" vs \" & FORMAT(PrevStart, \"mmm\"))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Paiements fournisseurs avec reference - carte ligne",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Paiements fournisseurs avec reference - carte], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Paiements fournisseurs avec reference - carte], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD) || ISBLANK(Prev), BLANK(), Arrow & \" \" & IF(ABS(Delta) >= 1000000, FORMAT(Delta / 1000000, \"+#,0.00;-#,0.00\") & \" M€\", IF(ABS(Delta) >= 1000, FORMAT(Delta / 1000, \"+#,0.0;-#,0.0\") & \" K€\", FORMAT(Delta, \"+#,0.00;-#,0.00\") & \" €\")) & IF(Prev = 0, \"\", \" (\" & FORMAT(DIVIDE(Delta, ABS(Prev)), \"+0.0%;-0.0%\") & \")\") & \" vs \" & FORMAT(PrevStart, \"mmm\"))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Panier moyen ligne",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Panier moyen], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Panier moyen], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD) || ISBLANK(Prev), BLANK(), Arrow & \" \" & IF(ABS(Delta) >= 1000000, FORMAT(Delta / 1000000, \"+#,0.00;-#,0.00\") & \" M€\", IF(ABS(Delta) >= 1000, FORMAT(Delta / 1000, \"+#,0.0;-#,0.0\") & \" K€\", FORMAT(Delta, \"+#,0.00;-#,0.00\") & \" €\")) & IF(Prev = 0, \"\", \" (\" & FORMAT(DIVIDE(Delta, ABS(Prev)), \"+0.0%;-0.0%\") & \")\") & \" vs \" & FORMAT(PrevStart, \"mmm\"))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Quantite achetee ligne",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Quantite achetee], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Quantite achetee], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD) || ISBLANK(Prev), BLANK(), Arrow & \" \" & IF(ABS(Delta) >= 1000000, FORMAT(Delta / 1000000, \"+#,0.0;-#,0.0\") & \" M\", IF(ABS(Delta) >= 10000, FORMAT(Delta / 1000, \"+#,0.0;-#,0.0\") & \" K\", FORMAT(Delta, \"+#,0;-#,0\"))) & IF(Prev = 0, \"\", \" (\" & FORMAT(DIVIDE(Delta, ABS(Prev)), \"+0.0%;-0.0%\") & \")\") & \" vs \" & FORMAT(PrevStart, \"mmm\"))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Quantite vendue ligne",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Quantite vendue], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Quantite vendue], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD) || ISBLANK(Prev), BLANK(), Arrow & \" \" & IF(ABS(Delta) >= 1000000, FORMAT(Delta / 1000000, \"+#,0.0;-#,0.0\") & \" M\", IF(ABS(Delta) >= 10000, FORMAT(Delta / 1000, \"+#,0.0;-#,0.0\") & \" K\", FORMAT(Delta, \"+#,0;-#,0\"))) & IF(Prev = 0, \"\", \" (\" & FORMAT(DIVIDE(Delta, ABS(Prev)), \"+0.0%;-0.0%\") & \")\") & \" vs \" & FORMAT(PrevStart, \"mmm\"))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
+          },
+          {
+            "name": "KPI Tresorerie nette ligne",
+            "expression": [
+              "VAR LastD = MAXX(fait_ventes, RELATED(dim_temps[Date]))",
+              "VAR CurStart = EOMONTH(LastD, -1) + 1",
+              "VAR PrevStart = EOMONTH(LastD, -2) + 1",
+              "VAR PrevEnd = EOMONTH(LastD, -1)",
+              "VAR Cur = CALCULATE([Tresorerie nette], REMOVEFILTERS(dim_temps), dim_temps[Date] >= CurStart, dim_temps[Date] <= EOMONTH(LastD, 0))",
+              "VAR Prev = CALCULATE([Tresorerie nette], REMOVEFILTERS(dim_temps), dim_temps[Date] >= PrevStart, dim_temps[Date] <= PrevEnd)",
+              "VAR Delta = Cur - Prev",
+              "VAR Arrow = IF(Delta > 0, UNICHAR(9650), IF(Delta < 0, UNICHAR(9660), UNICHAR(9632)))",
+              "RETURN IF(ISBLANK(LastD) || ISBLANK(Prev), BLANK(), Arrow & \" \" & IF(ABS(Delta) >= 1000000, FORMAT(Delta / 1000000, \"+#,0.00;-#,0.00\") & \" M€\", IF(ABS(Delta) >= 1000, FORMAT(Delta / 1000, \"+#,0.0;-#,0.0\") & \" K€\", FORMAT(Delta, \"+#,0.00;-#,0.00\") & \" €\")) & IF(Prev = 0, \"\", \" (\" & FORMAT(DIVIDE(Delta, ABS(Prev)), \"+0.0%;-0.0%\") & \")\") & \" vs \" & FORMAT(PrevStart, \"mmm\"))"
+            ],
+            "displayFolder": "KPI tuiles",
+            "isHidden": true
           }
         ],
         "partitions": [

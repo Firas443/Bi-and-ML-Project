@@ -3,7 +3,7 @@
   "name": "03_clients",
   "displayName": "03 · Clients",
   "displayOption": "FitToWidth",
-  "height": 1144,
+  "height": 1168,
   "width": 1500,
   "objects": {
     "background": [
@@ -14,7 +14,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#EFE6DA'"
+                    "Value": "'#EFF5F5'"
                   }
                 }
               }

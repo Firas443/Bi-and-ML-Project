@@ -22,8 +22,8 @@
                     "value": "DEVISE",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "8pt",
-                      "color": "#D7BE9E"
+                      "fontSize": "10pt",
+                      "color": "#A9D3D2"
                     }
                   }
                 ]
@@ -34,8 +34,8 @@
                     "value": "EUR  /  €",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "13pt",
-                      "color": "#FFFCF7"
+                      "fontSize": "15pt",
+                      "color": "#FFFFFF"
                     }
                   }
                 ]
@@ -61,7 +61,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#17263D'"
+                      "Value": "'#0B4F55'"
                     }
                   }
                 }
