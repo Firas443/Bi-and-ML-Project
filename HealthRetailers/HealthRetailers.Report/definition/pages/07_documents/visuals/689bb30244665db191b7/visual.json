@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "689bb30244665db191b7",
   "position": {
-    "x": 1352,
-    "y": 132,
-    "width": 84,
-    "height": 40,
+    "x": 1365,
+    "y": 165,
+    "width": 90,
+    "height": 27,
     "z": 300000,
     "tabOrder": 1
   },
@@ -72,7 +72,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#4F6670'"
+                      "Value": "'#193884'"
                     }
                   }
                 }
@@ -97,7 +97,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#102A33'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -115,7 +115,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#102A33'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -146,7 +146,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#EFF5F5'"
+                      "Value": "'#EDF1F6'"
                     }
                   }
                 }
@@ -171,7 +171,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#DCEDEC'"
+                      "Value": "'#193884'"
                     }
                   }
                 }
@@ -196,7 +196,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C8E3E1'"
+                      "Value": "'#193884'"
                     }
                   }
                 }
@@ -241,7 +241,7 @@
             "roundEdge": {
               "expr": {
                 "Literal": {
-                  "Value": "6L"
+                  "Value": "10L"
                 }
               }
             }

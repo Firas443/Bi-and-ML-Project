@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "06ce94424bde5ec3a758",
   "position": {
-    "x": 1068,
-    "y": 100,
-    "z": 1000,
-    "height": 80,
-    "width": 380,
-    "tabOrder": 0
+    "x": 1076,
+    "y": 136,
+    "z": 5400,
+    "height": 70,
+    "width": 400,
+    "tabOrder": 5400
   },
   "visual": {
     "visualType": "slicer",
@@ -65,6 +65,17 @@
                 }
               }
             },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#304C76'"
+                    }
+                  }
+                }
+              }
+            },
             "textSize": {
               "expr": {
                 "Literal": {
@@ -85,10 +96,32 @@
       "items": [
         {
           "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1C2734'"
+                    }
+                  }
+                }
+              }
+            },
             "textSize": {
               "expr": {
                 "Literal": {
                   "Value": "11D"
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F3F7FD'"
+                    }
+                  }
                 }
               }
             }
@@ -138,6 +171,31 @@
                   "Value": "'Marque'"
                 }
               }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1C2734'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
             }
           }
         }
@@ -149,6 +207,17 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
                 }
               }
             },
@@ -169,6 +238,24 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D3DEEC'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -242,14 +329,32 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segment : Marque'"
+                }
+              }
+            }
+          }
+        }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "syncGroup": {
+      "groupName": "HealthRetailers marque des ventes",
+      "fieldChanges": true,
+      "filterChanges": true
+    }
   },
   "filterConfig": {
     "filters": [
       {
-        "name": "d010aaaf8ced5afb9276",
+        "name": "8b4ab95f47d8529a8140",
         "field": {
           "Measure": {
             "Expression": {

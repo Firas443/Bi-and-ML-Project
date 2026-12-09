@@ -1,0 +1,85 @@
+{
+  "name": "HealthRetailers – Ledger Blue",
+  "dataColors": [
+    "#2348BD",
+    "#91570B",
+    "#536F95",
+    "#9B7950",
+    "#7189C5",
+    "#767F8A",
+    "#AD6B4E",
+    "#4B5677"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1C2734",
+  "tableAccent": "#2348BD",
+  "good": "#2348BD",
+  "neutral": "#536F95",
+  "bad": "#91570B",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#1C2734"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#1C2734"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 12,
+      "color": "#526171"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#1C2734"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#DADFE6"
+              }
+            },
+            "radius": 11
+          }
+        ],
+        "title": [
+          {
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 13,
+            "fontColor": {
+              "solid": {
+                "color": "#1C2734"
+              }
+            }
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    }
+  }
+}

@@ -20,7 +20,7 @@
             "filters": {
               "byExpr": [
                 {
-                  "name": "d010aaaf8ced5afb9276",
+                  "name": "HealthRetailersCommercialPeriodAvailable",
                   "type": "Advanced",
                   "filter": {
                     "Version": 2,
@@ -43,7 +43,7 @@
                                     "Source": "m"
                                   }
                                 },
-                                "Property": "Filtre - ventes"
+                                "Property": "Synthese - periode disponible"
                               }
                             },
                             "Right": {
@@ -63,7 +63,7 @@
                           "Entity": "Mesures"
                         }
                       },
-                      "Property": "Filtre - ventes"
+                      "Property": "Synthese - periode disponible"
                     }
                   },
                   "howCreated": 1
@@ -79,6 +79,21 @@
                         }
                       },
                       "Property": "AnneeMois"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "field_c04b9db9f7235770b8d0_annee",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_temps"
+                        }
+                      },
+                      "Property": "Annee"
                     }
                   },
                   "howCreated": 0
@@ -106,6 +121,16 @@
               },
               "activeProjections": {
                 "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_temps"
+                        }
+                      },
+                      "Property": "Annee"
+                    }
+                  },
                   {
                     "Column": {
                       "Expression": {

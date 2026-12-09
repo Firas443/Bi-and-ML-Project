@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "c67bc42459245d53840d",
   "position": {
-    "x": 244,
-    "y": 22,
+    "x": 236,
+    "y": 24,
     "z": 5000,
     "height": 56,
-    "width": 1232,
+    "width": 960,
     "tabOrder": 9000
   },
   "visual": {
@@ -21,9 +21,9 @@
                   {
                     "value": "Encaissements et paiements fournisseurs",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "26pt",
-                      "color": "#102A33"
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "23pt",
+                      "color": "#1C2734"
                     }
                   }
                 ]
@@ -56,7 +56,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#102A33'"
+                      "Value": "'#1C2734'"
                     }
                   }
                 }
@@ -94,7 +94,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#102A33'"
+                      "Value": "'#192431'"
                     }
                   }
                 }

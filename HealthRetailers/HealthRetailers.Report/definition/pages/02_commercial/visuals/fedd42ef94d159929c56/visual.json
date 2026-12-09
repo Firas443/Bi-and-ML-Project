@@ -3,14 +3,14 @@
   "name": "fedd42ef94d159929c56",
   "position": {
     "x": 244,
-    "y": 814,
+    "y": 348,
     "z": 15000,
-    "height": 330,
+    "height": 240,
     "width": 600,
-    "tabOrder": 15000
+    "tabOrder": 8000
   },
   "visual": {
-    "visualType": "scatterChart",
+    "visualType": "areaChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,74 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_produit"
+                      "Entity": "dim_temps"
                     }
                   },
-                  "Property": "FamilleAffichage"
+                  "Property": "Date"
                 }
               },
-              "queryRef": "dim_produit.FamilleAffichage",
-              "nativeQueryRef": "Famille",
-              "active": true,
-              "displayName": "Famille"
-            }
-          ]
-        },
-        "Size": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Mesures"
-                    }
-                  },
-                  "Property": "Nombre de ventes"
-                }
-              },
-              "queryRef": "Mesures.Nombre de ventes",
-              "nativeQueryRef": "Tickets",
-              "displayName": "Tickets"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Mesures"
-                    }
-                  },
-                  "Property": "Taux de marge connue"
-                }
-              },
-              "queryRef": "Mesures.Taux de marge connue",
-              "nativeQueryRef": "Taux de marge connue",
-              "displayName": "Taux de marge connue"
-            }
-          ]
-        },
-        "X": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Mesures"
-                    }
-                  },
-                  "Property": "CA HT"
-                }
-              },
-              "queryRef": "Mesures.CA HT",
-              "nativeQueryRef": "Ventes HT (€)",
-              "active": true,
-              "displayName": "Ventes HT (€)"
+              "queryRef": "dim_temps.Date",
+              "nativeQueryRef": "Date",
+              "active": true
             }
           ]
         },
@@ -101,25 +42,61 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Marge HT"
+                  "Property": "Commercial - CA HT tendance"
                 }
               },
-              "queryRef": "Mesures.Marge HT",
-              "nativeQueryRef": "Marge connue (€)",
-              "displayName": "Marge connue (€)"
+              "queryRef": "Mesures.Commercial - CA HT tendance",
+              "nativeQueryRef": "Chiffre d’affaires HT",
+              "displayName": "Chiffre d’affaires HT"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Commercial - marge HT tendance"
+                }
+              },
+              "queryRef": "Mesures.Commercial - marge HT tendance",
+              "nativeQueryRef": "Marge HT sur coûts connus",
+              "displayName": "Marge HT sur coûts connus"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_temps"
+                  }
+                },
+                "Property": "Date"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "objects": {
       "categoryAxis": [
         {
           "properties": {
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#526171'"
+                    }
+                  }
                 }
               }
             },
@@ -127,6 +104,38 @@
               "expr": {
                 "Literal": {
                   "Value": "12D"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DDE4ED'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dotted'"
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scalar'"
                 }
               }
             }
@@ -136,10 +145,14 @@
       "valueAxis": [
         {
           "properties": {
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#526171'"
+                    }
+                  }
                 }
               }
             },
@@ -147,6 +160,76 @@
               "expr": {
                 "Literal": {
                   "Value": "12D"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DDE4ED'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dotted'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#526171'"
+                    }
+                  }
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -156,46 +239,55 @@
       "dataPoint": [
         {
           "properties": {
-            "defaultColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#00968F'"
-                    }
-                  }
-                }
-              }
-            },
             "fill": {
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 2,
-                      "Percent": 0
+                    "Literal": {
+                      "Value": "'#2348BD'"
                     }
                   }
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Mesures.Commercial - CA HT tendance"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#91570B'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Mesures.Commercial - marge HT tendance"
           }
         }
       ],
-      "categoryLabels": [
+      "lineStyles": [
         {
           "properties": {
-            "show": {
+            "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "2.5D"
                 }
               }
             },
-            "fontSize": {
+            "areaMatchStrokeColor": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "true"
                 }
               }
             }
@@ -217,7 +309,32 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quelles familles associent ventes et marge ?'"
+                  "Value": "'Évolution du CA et de la marge HT'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1C2734'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             }
@@ -230,7 +347,18 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
                 }
               }
             },
@@ -250,7 +378,63 @@
             "show": {
               "expr": {
                 "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DADFE6'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#526171'"
+                    }
+                  }
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Marge calculée sur les ventes dont le coût est connu.'"
                 }
               }
             }
@@ -263,20 +447,41 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quelles familles associent ventes et marge ?'"
+                  "Value": "'Deux courbes remplies montrent le chiffre d’affaires et la marge HT sur coûts connus, par jour ou par mois selon la sélection. : Évolution du CA et de la marge HT'"
                 }
               }
             }
           }
         }
       ],
-      "stylePreset": [
+      "padding": [
         {
           "properties": {
-            "name": {
+            "left": {
               "expr": {
                 "Literal": {
-                  "Value": "'None'"
+                  "Value": "9D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
                 }
               }
             }

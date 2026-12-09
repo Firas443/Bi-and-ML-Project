@@ -3,14 +3,14 @@
   "name": "679d24f90b3257349f9f",
   "position": {
     "x": 244,
-    "y": 468,
-    "z": 4000,
-    "height": 330,
-    "width": 794,
-    "tabOrder": 6000
+    "y": 348,
+    "z": 10000,
+    "height": 435,
+    "width": 657,
+    "tabOrder": 10000
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "areaChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,15 +20,16 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_temps"
+                      "Entity": "Mois de tendance"
                     }
                   },
-                  "Property": "AnneeMois"
+                  "Property": "Mois"
                 }
               },
-              "queryRef": "dim_temps.AnneeMois",
-              "nativeQueryRef": "AnneeMois",
-              "active": true
+              "queryRef": "Mois de tendance.Mois",
+              "nativeQueryRef": "Mois",
+              "active": true,
+              "displayName": "Mois"
             }
           ]
         },
@@ -42,11 +43,12 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "CA HT"
+                  "Property": "Synthese - CA tendance"
                 }
               },
-              "queryRef": "Mesures.CA HT",
-              "nativeQueryRef": "CA HT"
+              "queryRef": "Mesures.Synthese - CA tendance",
+              "nativeQueryRef": "CA HT",
+              "displayName": "CA HT"
             },
             {
               "field": {
@@ -56,27 +58,38 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Marge HT"
+                  "Property": "Synthese - CA mois repere"
                 }
               },
-              "queryRef": "Mesures.Marge HT",
-              "nativeQueryRef": "Marge HT"
+              "queryRef": "Mesures.Synthese - CA mois repere",
+              "nativeQueryRef": "Mois sélectionné",
+              "displayName": "Mois sélectionné"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Mois de tendance"
+                  }
+                },
+                "Property": "Mois"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "objects": {
       "categoryAxis": [
         {
           "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
-                }
-              }
-            },
             "showAxisTitle": {
               "expr": {
                 "Literal": {
@@ -84,10 +97,28 @@
                 }
               }
             },
-            "gridlineStyle": {
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#526171'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "'dotted'"
+                  "Value": "12D"
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -97,13 +128,6 @@
       "valueAxis": [
         {
           "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
-                }
-              }
-            },
             "showAxisTitle": {
               "expr": {
                 "Literal": {
@@ -111,10 +135,51 @@
                 }
               }
             },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#526171'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DDE4ED'"
+                    }
+                  }
+                }
+              }
+            },
             "gridlineStyle": {
               "expr": {
                 "Literal": {
                   "Value": "'dotted'"
+                }
+              }
+            },
+            "start": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Synthese - minimum axe CA"
                 }
               }
             }
@@ -125,27 +190,6 @@
         {
           "properties": {
             "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
-                }
-              }
-            },
-            "showTitle": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -162,9 +206,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 2,
-                      "Percent": 0
+                    "Literal": {
+                      "Value": "'#2348BD'"
                     }
                   }
                 }
@@ -172,7 +215,7 @@
             }
           },
           "selector": {
-            "metadata": "Mesures.CA HT"
+            "metadata": "Mesures.Synthese - CA tendance"
           }
         },
         {
@@ -181,9 +224,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 3,
-                      "Percent": 0
+                    "Literal": {
+                      "Value": "'#91570B'"
                     }
                   }
                 }
@@ -191,7 +233,7 @@
             }
           },
           "selector": {
-            "metadata": "Mesures.Marge HT"
+            "metadata": "Mesures.Synthese - CA mois repere"
           }
         }
       ],
@@ -201,10 +243,28 @@
             "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "3D"
+                  "Value": "2.5D"
+                }
+              }
+            },
+            "areaMatchStrokeColor": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
+          }
+        }
+      ],
+      "markers": [
+        {
+          "properties": {}
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Mesures.Synthese - CA mois repere"
           }
         }
       ]
@@ -223,7 +283,32 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Comment évoluent les ventes et la marge ?'"
+                  "Value": "'Évolution du CA HT'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1C2734'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             }
@@ -236,7 +321,18 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
                 }
               }
             },
@@ -256,7 +352,115 @@
             "show": {
               "expr": {
                 "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DADFE6'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Graphique en aires : Évolution du CA HT'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Synthese - titre tendance"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#526171'"
+                    }
+                  }
                 }
               }
             }

@@ -3,7 +3,7 @@
   "name": "5e457b26ed7f51e78acb",
   "position": {
     "x": 20,
-    "y": 1040,
+    "y": 770,
     "z": 100000,
     "height": 74,
     "width": 176,
@@ -22,8 +22,8 @@
                     "value": "DEVISE",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "10pt",
-                      "color": "#A9D3D2"
+                      "fontSize": "12pt",
+                      "color": "#DCE4ED"
                     }
                   }
                 ]
@@ -34,7 +34,7 @@
                     "value": "EUR  /  €",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "15pt",
+                      "fontSize": "13pt",
                       "color": "#FFFFFF"
                     }
                   }
@@ -52,7 +52,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -61,7 +61,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0B4F55'"
+                      "Value": "'#192431'"
                     }
                   }
                 }

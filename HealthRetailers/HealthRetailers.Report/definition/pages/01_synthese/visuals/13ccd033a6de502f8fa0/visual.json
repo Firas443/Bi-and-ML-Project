@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "13ccd033a6de502f8fa0",
   "position": {
-    "x": 244,
-    "y": 22,
+    "x": 236,
+    "y": 24,
     "z": 1000,
     "height": 56,
-    "width": 1232,
+    "width": 960,
     "tabOrder": 1000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Performance globale",
+                    "value": "Synthèse des ventes",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "26pt",
-                      "color": "#102A33"
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "23pt",
+                      "color": "#1C2734"
                     }
                   }
                 ]
@@ -56,7 +56,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#102A33'"
+                      "Value": "'#1C2734'"
                     }
                   }
                 }
@@ -94,7 +94,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#102A33'"
+                      "Value": "'#192431'"
                     }
                   }
                 }
