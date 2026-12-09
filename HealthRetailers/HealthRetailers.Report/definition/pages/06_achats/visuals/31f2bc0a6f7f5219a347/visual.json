@@ -3,14 +3,14 @@
   "name": "31f2bc0a6f7f5219a347",
   "position": {
     "x": 244,
-    "y": 636,
+    "y": 348,
     "z": 15000,
-    "height": 208,
-    "width": 600,
+    "height": 496,
+    "width": 740,
     "tabOrder": 15000
   },
   "visual": {
-    "visualType": "areaChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -382,7 +382,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Comment évoluent les achats hors taxes ? : Évolution des achats HT'"
+                  "Value": "'Graphique en courbes : Évolution des achats HT'"
                 }
               }
             }

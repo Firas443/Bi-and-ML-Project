@@ -10,7 +10,7 @@
     "tabOrder": 15000
   },
   "visual": {
-    "visualType": "areaChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -274,45 +274,6 @@
             "metadata": "Mesures.Encaissements non affectes"
           }
         }
-      ],
-      "lineStyles": [
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "2.5D"
-                }
-              }
-            },
-            "areaMatchStrokeColor": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        },
-        {
-          "properties": {
-            "showMarker": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Mesures.Encaissements non affectes"
-          }
-        }
-      ],
-      "markers": [
-        {
-          "properties": {}
-        }
       ]
     },
     "visualContainerObjects": {
@@ -429,7 +390,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Clients : Évolution des encaissements'"
+                  "Value": "'Histogramme empilé : Évolution des encaissements'"
                 }
               }
             }

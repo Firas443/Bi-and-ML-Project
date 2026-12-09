@@ -10,7 +10,7 @@
     "tabOrder": 15000
   },
   "visual": {
-    "visualType": "areaChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -382,7 +382,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Combien de clients identifiés achètent chaque mois ? : Évolution des clients actifs'"
+                  "Value": "'Graphique en courbes : Évolution des clients actifs'"
                 }
               }
             }

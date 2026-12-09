@@ -10,7 +10,7 @@
     "tabOrder": 9000
   },
   "visual": {
-    "visualType": "areaChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,12 +23,13 @@
                       "Entity": "dim_temps"
                     }
                   },
-                  "Property": "Date"
+                  "Property": "Mois lisible"
                 }
               },
-              "queryRef": "dim_temps.Date",
-              "nativeQueryRef": "Date",
-              "active": true
+              "queryRef": "dim_temps.Mois lisible",
+              "nativeQueryRef": "Mois",
+              "active": true,
+              "displayName": "Mois"
             }
           ]
         },
@@ -42,12 +43,12 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Achats - tendance reglements"
+                  "Property": "Paiements fournisseurs avec reference"
                 }
               },
-              "queryRef": "Mesures.Achats - tendance reglements",
-              "nativeQueryRef": "Achats HT · date du document",
-              "displayName": "Achats HT · date du document"
+              "queryRef": "Mesures.Paiements fournisseurs avec reference",
+              "nativeQueryRef": "Avec référence",
+              "displayName": "Avec référence"
             },
             {
               "field": {
@@ -57,12 +58,12 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Reglements fournisseurs - tendance"
+                  "Property": "Decaissements non affectes"
                 }
               },
-              "queryRef": "Mesures.Reglements fournisseurs - tendance",
-              "nativeQueryRef": "Paiements liés TTC · date de paiement",
-              "displayName": "Paiements liés TTC · date de paiement"
+              "queryRef": "Mesures.Decaissements non affectes",
+              "nativeQueryRef": "Sans référence",
+              "displayName": "Sans référence"
             }
           ]
         }
@@ -77,7 +78,7 @@
                     "Entity": "dim_temps"
                   }
                 },
-                "Property": "Date"
+                "Property": "Mois lisible"
               }
             },
             "direction": "Ascending"
@@ -252,7 +253,7 @@
             }
           },
           "selector": {
-            "metadata": "Mesures.Achats - tendance reglements"
+            "metadata": "Mesures.Paiements fournisseurs avec reference"
           }
         },
         {
@@ -270,27 +271,7 @@
             }
           },
           "selector": {
-            "metadata": "Mesures.Reglements fournisseurs - tendance"
-          }
-        }
-      ],
-      "lineStyles": [
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "2.5D"
-                }
-              }
-            },
-            "areaMatchStrokeColor": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
+            "metadata": "Mesures.Decaissements non affectes"
           }
         }
       ]
@@ -309,7 +290,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Achats vs règlements'"
+                  "Value": "'Évolution des paiements fournisseurs'"
                 }
               }
             },
@@ -409,32 +390,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Achats HT et paiements TTC sur des dates différentes.'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#526171'"
-                    }
-                  }
+                  "Value": "false"
                 }
               }
             }
@@ -481,7 +437,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Graphique en aires : Achats vs règlements'"
+                  "Value": "'Histogramme empilé : Évolution des paiements fournisseurs'"
                 }
               }
             }

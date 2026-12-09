@@ -79,6 +79,11 @@
           "name": "Ledger_Illustrated_07.png",
           "path": "Ledger_Illustrated_07.png",
           "type": "Image"
+        },
+        {
+          "name": "Ledger_Illustrated_08.png",
+          "path": "Ledger_Illustrated_08.png",
+          "type": "Image"
         }
       ]
     },

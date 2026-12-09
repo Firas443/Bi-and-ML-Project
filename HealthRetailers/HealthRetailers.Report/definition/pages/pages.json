@@ -7,7 +7,8 @@
     "04_stock",
     "05_paiements",
     "06_achats",
-    "07_documents"
+    "07_documents",
+    "08_detail_produits"
   ],
   "activePageName": "01_synthese"
 }

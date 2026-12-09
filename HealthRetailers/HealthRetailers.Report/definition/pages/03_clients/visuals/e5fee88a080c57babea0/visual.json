@@ -23,10 +23,10 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Affichage - CA HT"
+                  "Property": "Part CA clients identifies"
                 }
               },
-              "queryRef": "Mesures.Affichage - CA HT",
+              "queryRef": "Mesures.Part CA clients identifies",
               "nativeQueryRef": "Chiffre d’affaires HT",
               "displayName": "Chiffre d’affaires HT"
             }
@@ -60,13 +60,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
                 }
               }
             },
@@ -108,7 +101,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chiffre d’affaires HT'"
+                  "Value": "'Part du CA clients identifiés'"
                 }
               }
             },
@@ -249,7 +242,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Carte KPI : Chiffre d’affaires HT'"
+                  "Value": "'Carte KPI : Part du CA clients identifiés'"
                 }
               }
             }
@@ -274,7 +267,7 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Comparaison - CA HT"
+                  "Property": "Comparaison - part clients identifies"
                 }
               }
             },

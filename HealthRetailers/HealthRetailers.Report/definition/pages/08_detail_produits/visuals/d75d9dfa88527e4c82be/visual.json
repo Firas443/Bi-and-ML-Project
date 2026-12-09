@@ -1,12 +1,12 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "08c62d5bb26a5a608270",
+  "name": "d75d9dfa88527e4c82be",
   "position": {
     "x": 244,
-    "y": 412,
+    "y": 136,
     "z": 1000,
-    "height": 208,
-    "width": 780,
+    "width": 1232,
+    "height": 708,
     "tabOrder": 1000
   },
   "visual": {
@@ -25,37 +25,16 @@
                           "Entity": "dim_produit"
                         }
                       },
-                      "Hierarchy": "Famille Hierarchy"
-                    }
-                  },
-                  "Level": "Famille"
-                }
-              },
-              "queryRef": "dim_produit.Famille Hierarchy.Famille",
-              "nativeQueryRef": "Famille → Marque → Produit",
-              "active": true,
-              "displayName": "Famille → Marque → Produit"
-            },
-            {
-              "field": {
-                "HierarchyLevel": {
-                  "Expression": {
-                    "Hierarchy": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "dim_produit"
-                        }
-                      },
-                      "Hierarchy": "Famille Hierarchy"
+                      "Hierarchy": "Marque - Produit"
                     }
                   },
                   "Level": "Marque"
                 }
               },
-              "queryRef": "dim_produit.Famille Hierarchy.Marque",
-              "nativeQueryRef": "Marque",
+              "queryRef": "dim_produit.Marque - Produit.Marque",
+              "nativeQueryRef": "Marque / Produit",
               "active": true,
-              "displayName": "Marque"
+              "displayName": "Marque / Produit"
             },
             {
               "field": {
@@ -67,13 +46,13 @@
                           "Entity": "dim_produit"
                         }
                       },
-                      "Hierarchy": "Famille Hierarchy"
+                      "Hierarchy": "Marque - Produit"
                     }
                   },
                   "Level": "Produit"
                 }
               },
-              "queryRef": "dim_produit.Famille Hierarchy.Produit",
+              "queryRef": "dim_produit.Marque - Produit.Produit",
               "nativeQueryRef": "Produit [ID]",
               "active": true,
               "displayName": "Produit [ID]"
@@ -90,12 +69,42 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Quantite achetee"
+                  "Property": "Quantite vendue"
                 }
               },
-              "queryRef": "Mesures.Quantite achetee",
-              "nativeQueryRef": "Quantité achetée",
-              "displayName": "Quantité achetée"
+              "queryRef": "Mesures.Quantite vendue",
+              "nativeQueryRef": "Quantité",
+              "displayName": "Quantité"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "CA HT"
+                }
+              },
+              "queryRef": "Mesures.CA HT",
+              "nativeQueryRef": "CA HT",
+              "displayName": "CA HT"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Marge HT"
+                }
+              },
+              "queryRef": "Mesures.Marge HT",
+              "nativeQueryRef": "Marge HT",
+              "displayName": "Marge HT"
             },
             {
               "field": {
@@ -109,7 +118,38 @@
                 }
               },
               "queryRef": "Mesures.Achats HT",
-              "nativeQueryRef": "Achats HT"
+              "nativeQueryRef": "Achats HT",
+              "displayName": "Achats HT"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Vendus sur 90 jours"
+                }
+              },
+              "queryRef": "Mesures.Vendus sur 90 jours",
+              "nativeQueryRef": "Vendus sur 90 jours",
+              "displayName": "Unités vendues / 90 j"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Etat stock lisible"
+                }
+              },
+              "queryRef": "Mesures.Etat stock lisible",
+              "nativeQueryRef": "Etat stock lisible",
+              "displayName": "État du stock"
             }
           ]
         }
@@ -124,7 +164,7 @@
                     "Entity": "Mesures"
                   }
                 },
-                "Property": "Quantite achetee"
+                "Property": "Quantite vendue"
               }
             },
             "direction": "Descending"
@@ -140,26 +180,7 @@
         "levels": [
           {
             "queryRefs": [
-              "dim_produit.Famille Hierarchy.Famille"
-            ],
-            "isCollapsed": true,
-            "identityKeys": [
-              {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_produit"
-                    }
-                  },
-                  "Property": "FamilleAffichage"
-                }
-              }
-            ],
-            "isPinned": true
-          },
-          {
-            "queryRefs": [
-              "dim_produit.Famille Hierarchy.Marque"
+              "dim_produit.Marque - Produit.Marque"
             ],
             "isCollapsed": true,
             "identityKeys": [
@@ -178,7 +199,7 @@
           },
           {
             "queryRefs": [
-              "dim_produit.Famille Hierarchy.Produit"
+              "dim_produit.Marque - Produit.Produit"
             ],
             "isCollapsed": true,
             "identityKeys": [
@@ -202,23 +223,11 @@
               "identityValues": [
                 {
                   "Literal": {
-                    "Value": "'TOILETTE'"
+                    "Value": "'AKTIV'"
                   }
                 }
               ],
-              "isToggled": true,
-              "children": [
-                {
-                  "identityValues": [
-                    {
-                      "Literal": {
-                        "Value": "'GUM'"
-                      }
-                    }
-                  ],
-                  "isToggled": true
-                }
-              ]
+              "isToggled": true
             }
           ]
         }
@@ -478,13 +487,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "390D"
+                  "Value": "255D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "dim_produit.Famille Hierarchy.Famille"
+            "metadata": "dim_produit.Marque - Produit.Marque"
           }
         },
         {
@@ -492,13 +501,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "125D"
+                  "Value": "88D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Mesures.Quantite achetee"
+            "metadata": "Mesures.Quantite vendue"
           }
         },
         {
@@ -506,13 +515,27 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "220D"
+                  "Value": "110D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Mesures.Achats HT"
+            "metadata": "Mesures.CA HT"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "110D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Mesures.Marge HT"
           }
         }
       ]
@@ -531,7 +554,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Détail des achats'"
+                  "Value": "'Détail produits'"
                 }
               }
             },
@@ -665,7 +688,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Matrice : Détail des achats'"
+                  "Value": "'Matrice : Détail produits'"
                 }
               }
             }

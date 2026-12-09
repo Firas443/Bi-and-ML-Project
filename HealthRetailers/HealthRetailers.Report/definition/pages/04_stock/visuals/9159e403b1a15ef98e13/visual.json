@@ -23,10 +23,10 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Stock - quantite affichee"
+                  "Property": "Stock - ruptures actives"
                 }
               },
-              "queryRef": "Mesures.Stock - quantite affichee",
+              "queryRef": "Mesures.Stock - ruptures actives",
               "nativeQueryRef": "Stock disponible",
               "displayName": "Stock disponible"
             }
@@ -60,13 +60,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
                 }
               }
             },
@@ -108,7 +101,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Stock disponible'"
+                  "Value": "'Ruptures sur produits vendus'"
                 }
               }
             },
@@ -249,7 +242,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Carte KPI : Stock disponible'"
+                  "Value": "'Carte KPI : Ruptures sur produits vendus'"
                 }
               }
             }
@@ -274,7 +267,7 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Contexte - stock quantite"
+                  "Property": "Contexte - stock ruptures actives"
                 }
               }
             },

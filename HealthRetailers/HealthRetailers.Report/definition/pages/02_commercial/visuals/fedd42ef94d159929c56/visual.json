@@ -6,11 +6,11 @@
     "y": 348,
     "z": 15000,
     "height": 240,
-    "width": 600,
+    "width": 1232,
     "tabOrder": 8000
   },
   "visual": {
-    "visualType": "areaChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -447,7 +447,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Deux courbes remplies montrent le chiffre d’affaires et la marge HT sur coûts connus, par jour ou par mois selon la sélection. : Évolution du CA et de la marge HT'"
+                  "Value": "'Graphique en courbes : Évolution du CA et de la marge HT'"
                 }
               }
             }

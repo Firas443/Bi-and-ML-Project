@@ -63,13 +63,6 @@
                 }
               }
             },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
             "fontFamily": {
               "expr": {
                 "Literal": {

@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "e626cff4298a57389ddf",
+  "name": "9c71df343c7aefb5a205",
   "position": {
-    "x": 20,
-    "y": 770,
-    "z": 100000,
-    "height": 74,
-    "width": 176,
-    "tabOrder": 13000
+    "x": 236,
+    "y": 24,
+    "z": 17000,
+    "height": 56,
+    "width": 960,
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,23 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "DEVISE",
+                    "value": "Détail produits",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "12pt",
-                      "color": "#DCE4ED"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "EUR  /  €",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "13pt",
-                      "color": "#FFFFFF"
+                      "fontSize": "23pt",
+                      "color": "#1C2734"
                     }
                   }
                 ]
@@ -46,6 +34,51 @@
       ]
     },
     "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'HEALTH RETAILERS'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1C2734'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
+      ],
       "background": [
         {
           "properties": {
@@ -89,20 +122,8 @@
             }
           }
         }
-      ],
-      "visualHeader": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

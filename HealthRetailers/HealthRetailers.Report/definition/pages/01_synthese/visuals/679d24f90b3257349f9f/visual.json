@@ -10,7 +10,7 @@
     "tabOrder": 10000
   },
   "visual": {
-    "visualType": "areaChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -236,37 +236,6 @@
             "metadata": "Mesures.Synthese - CA mois repere"
           }
         }
-      ],
-      "lineStyles": [
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "2.5D"
-                }
-              }
-            },
-            "areaMatchStrokeColor": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "markers": [
-        {
-          "properties": {}
-        },
-        {
-          "properties": {},
-          "selector": {
-            "metadata": "Mesures.Synthese - CA mois repere"
-          }
-        }
       ]
     },
     "visualContainerObjects": {
@@ -417,7 +386,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Graphique en aires : Évolution du CA HT'"
+                  "Value": "'Histogramme : Évolution du CA HT'"
                 }
               }
             }

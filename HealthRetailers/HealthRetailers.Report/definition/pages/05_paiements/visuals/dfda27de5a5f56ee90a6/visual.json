@@ -23,10 +23,10 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Affichage - paiements"
+                  "Property": "Part encaissements sans mode"
                 }
               },
-              "queryRef": "Mesures.Affichage - paiements",
+              "queryRef": "Mesures.Part encaissements sans mode",
               "nativeQueryRef": "Paiements enregistrés",
               "displayName": "Paiements enregistrés"
             }
@@ -60,13 +60,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
                 }
               }
             },
@@ -108,7 +101,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Nombre de paiements'"
+                  "Value": "'Encaissements sans mode (%)'"
                 }
               }
             },
@@ -249,7 +242,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Carte KPI : Nombre de paiements'"
+                  "Value": "'Carte KPI : Encaissements sans mode (%)'"
                 }
               }
             }
@@ -274,7 +267,7 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Comparaison - nombre paiements"
+                  "Property": "Comparaison - part sans mode"
                 }
               }
             },

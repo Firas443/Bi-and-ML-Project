@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "0b25dc2a72bf5e319e02",
+  "name": "bfe8b44537668f31b705",
   "position": {
     "x": 20,
-    "y": 770,
+    "y": 73,
     "z": 100000,
-    "height": 74,
-    "width": 176,
-    "tabOrder": 0
+    "height": 72,
+    "width": 183,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "DEVISE",
+                    "value": "HEALTH",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "12pt",
-                      "color": "#DCE4ED"
+                      "fontSize": "17pt",
+                      "color": "#FFFFFF"
                     }
                   }
                 ]
@@ -31,10 +31,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "EUR  /  €",
+                    "value": "RETAILERS",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "13pt",
+                      "fontSize": "17pt",
                       "color": "#FFFFFF"
                     }
                   }

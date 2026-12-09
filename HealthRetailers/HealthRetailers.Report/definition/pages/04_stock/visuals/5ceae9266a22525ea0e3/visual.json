@@ -23,10 +23,10 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Stock - rupture affichee"
+                  "Property": "Stock - faible affiche"
                 }
               },
-              "queryRef": "Mesures.Stock - rupture affichee",
+              "queryRef": "Mesures.Stock - faible affiche",
               "nativeQueryRef": "Produits en rupture",
               "displayName": "Produits en rupture"
             }
@@ -60,13 +60,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
                 }
               }
             },
@@ -108,7 +101,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Produits en rupture'"
+                  "Value": "'Produits en stock faible'"
                 }
               }
             },
@@ -249,7 +242,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Carte KPI : Produits en rupture'"
+                  "Value": "'Carte KPI : Produits en stock faible'"
                 }
               }
             }
@@ -274,7 +267,7 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Contexte - stock rupture"
+                  "Property": "Contexte - stock faible"
                 }
               }
             },
