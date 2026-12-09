@@ -78,7 +78,7 @@
                           "Entity": "dim_temps"
                         }
                       },
-                      "Property": "AnneeMois"
+                      "Property": "Periode"
                     }
                   },
                   "howCreated": 0
@@ -93,7 +93,7 @@
                           "Entity": "dim_temps"
                         }
                       },
-                      "Property": "Annee"
+                      "Property": "Periode"
                     }
                   },
                   "howCreated": 0
@@ -128,17 +128,7 @@
                           "Entity": "dim_temps"
                         }
                       },
-                      "Property": "Annee"
-                    }
-                  },
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "dim_temps"
-                        }
-                      },
-                      "Property": "AnneeMois"
+                      "Property": "Periode"
                     }
                   }
                 ]

@@ -29,7 +29,6 @@ TILE_MAIN = (0x24, 0x48, 0xBA)   # first KPI of the row
 TILE = (0xE0, 0xE9, 0xFF)
 TINT = (0xE8, 0xEF, 0xFC)
 BORDER = (0xDA, 0xDF, 0xE6)
-ACCENT = (0xD9, 0xA0, 0x4A)
 SIDEBAR_W, SIDEBAR_KEEP = 208, 600  # page px kept from the existing sidebar (logo + nav icons)
 DATA_TYPES_EXCLUDED = {"card", "slicer", "textbox", "actionButton", "shape", "image"}
 
@@ -76,7 +75,6 @@ def draw_page(page_dir, fallback_png):
         d.rounded_rectangle((x0, y0, x1, y1), radius=r, fill=TILE_MAIN if i == 0 else TILE)
         ly = y1 - 12 * S
         d.line((x0 + 12 * S, ly, x1 - 12 * S, ly), fill=(0x5C, 0x75, 0xD0) if i == 0 else (0xB8, 0xC6, 0xE6), width=S)
-        d.line((x0 + 12 * S, ly, x0 + 40 * S, ly), fill=ACCENT, width=2 * S)
     for t, p in visuals:
         if t in DATA_TYPES_EXCLUDED or not t:
             continue

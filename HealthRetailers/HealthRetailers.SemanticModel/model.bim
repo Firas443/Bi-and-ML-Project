@@ -602,7 +602,7 @@
           {
             "name": "OrigineDonnees",
             "dataType": "string",
-            "expression": "IF(dim_temps[Date] <= DATE(2025,4,30), \"Réel\", \"Synthétique / hors historique chargé\")",
+            "expression": "VAR DernierJour = LOOKUPVALUE(dim_temps[Date], dim_temps[DateKey], MAX(fait_ventes[DateKey]))\nRETURN IF(dim_temps[Date] <= DernierJour, \"Réel\", \"Synthétique / hors historique chargé\")",
             "lineageTag": "54f16f65-781e-4eff-906a-25605d1341f0",
             "type": "calculated"
           },
@@ -629,6 +629,23 @@
             "lineageTag": "041b6bc0-76c8-44b8-9199-9abd0121d679",
             "sortByColumn": "Jour semaine ordre",
             "type": "calculated"
+          },
+          {
+            "name": "Periode",
+            "lineageTag": "4318aaa4-f5e9-4afe-a627-58d9ff78fcc1",
+            "dataType": "string",
+            "expression": "VAR PremierJour = LOOKUPVALUE(dim_temps[Date], dim_temps[DateKey], MIN(fait_ventes[DateKey]))\nVAR DernierJour = LOOKUPVALUE(dim_temps[Date], dim_temps[DateKey], MAX(fait_ventes[DateKey]))\nRETURN IF(\n    dim_temps[AnneeMoisTri] = YEAR(DernierJour) * 100 + MONTH(DernierJour),\n    \"Dernier mois disponible\",\n    dim_temps[Mois lisible])",
+            "type": "calculated",
+            "summarizeBy": "none",
+            "sortByColumn": "AnneeMoisTri"
+          },
+          {
+            "name": "Mois complet",
+            "lineageTag": "7d3b2a33-66b5-427d-a5e8-da30096c3972",
+            "dataType": "boolean",
+            "expression": "VAR PremierJour = LOOKUPVALUE(dim_temps[Date], dim_temps[DateKey], MIN(fait_ventes[DateKey]))\nVAR DernierJour = LOOKUPVALUE(dim_temps[Date], dim_temps[DateKey], MAX(fait_ventes[DateKey]))\nRETURN DATE(YEAR(dim_temps[Date]), MONTH(dim_temps[Date]), 1) >= PremierJour\n    && EOMONTH(dim_temps[Date], 0) <= DernierJour",
+            "type": "calculated",
+            "summarizeBy": "none"
           }
         ],
         "dataCategory": "Time",
@@ -1005,7 +1022,7 @@
           {
             "name": "QuantiteActuelle",
             "dataType": "decimal",
-            "formatString": "#,0.00;-#,0.00;0.00",
+            "formatString": "#,0",
             "lineageTag": "3f75be60-2dfe-4884-ad66-574c1a7c2a35",
             "sourceColumn": "QuantiteActuelle",
             "summarizeBy": "none"
@@ -1013,7 +1030,7 @@
           {
             "name": "QuantiteAlerte",
             "dataType": "decimal",
-            "formatString": "#,0.00;-#,0.00;0.00",
+            "formatString": "#,0",
             "lineageTag": "aadee4d9-d7d0-44cb-aa25-4e918c4215c4",
             "sourceColumn": "QuantiteAlerte",
             "summarizeBy": "none"
@@ -1602,22 +1619,13 @@
           {
             "name": "Stock - quantite affichee",
             "displayFolder": "03 Stock - Affichage",
-            "expression": [
-              "VAR Lignes = COUNTROWS(fait_stock_actuel)",
-              "VAR Relevees = COUNT(fait_stock_actuel[QuantiteActuelle])",
-              "RETURN SWITCH(TRUE(), NOT(Lignes>0), \"—\", Relevees<>Lignes, \"Inconnu\",",
-              "    FORMAT(COALESCE([Stock disponible],0),\"#,0.00\",\"fr-FR\"))"
-            ],
+            "expression": "VAR Lignes = COUNTROWS(fait_stock_actuel)\nVAR Relevees = COUNT(fait_stock_actuel[QuantiteActuelle])\nRETURN SWITCH(TRUE(), NOT(Lignes>0), \"—\", Relevees<>Lignes, \"Inconnu\",\n    FORMAT(COALESCE([Stock disponible],0),\"#,0\",\"fr-FR\"))",
             "lineageTag": "b5694968-c781-4a24-916e-3758d47d062b"
           },
           {
             "name": "Stock - seuil affiche",
             "displayFolder": "03 Stock - Affichage",
-            "expression": [
-              "IF(NOT ISINSCOPE(dim_produit[Produit]), \"Par produit\",",
-              "VAR Seuil = MAX(fait_stock_actuel[QuantiteAlerte])",
-              "RETURN IF(ISBLANK(Seuil), \"Inconnu\", FORMAT(Seuil, \"#,0.00\")))"
-            ],
+            "expression": "IF(ISINSCOPE(dim_produit[Produit]),\n    VAR Seuil = MAX(fait_stock_actuel[QuantiteAlerte])\n    RETURN IF(ISBLANK(Seuil), \"Inconnu\", FORMAT(Seuil, \"#,0\", \"fr-FR\")))",
             "lineageTag": "4db01d58-7cf5-4214-b5cb-0b013c331423"
           },
           {
@@ -1854,11 +1862,7 @@
           {
             "name": "Etat stock lisible",
             "displayFolder": "09 Lecture du commerce",
-            "expression": [
-              "IF(NOT ISINSCOPE(dim_produit[Produit]), \"Par produit\",",
-              "SELECTEDVALUE(fait_stock_actuel[Etat du stock], \"À vérifier\"))"
-            ],
-            "formatString": "@",
+            "expression": "IF(ISINSCOPE(dim_produit[Produit]), SELECTEDVALUE(fait_stock_actuel[Etat du stock], \"À vérifier\"))",
             "lineageTag": "505dcaa1-5469-4d4a-9b78-ee750bfd0b62"
           },
           {
@@ -2468,19 +2472,18 @@
           {
             "name": "Affichage - panier HT",
             "displayFolder": "Affichage et filtres",
-            "expression": [
-              "VAR Valeur = [Panier moyen]",
-              "RETURN IF(ISBLANK(Valeur),\"—\",FORMAT(Valeur,\"#,0.00 €\",\"fr-FR\"))"
-            ],
+            "expression": "COALESCE([Panier moyen], 0)",
             "isHidden": true,
-            "lineageTag": "fba763c6-9fe9-4ac2-83eb-a40df84788cd"
+            "lineageTag": "fba763c6-9fe9-4ac2-83eb-a40df84788cd",
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\""
           },
           {
             "name": "Affichage - marge",
             "displayFolder": "Affichage et filtres",
-            "expression": "VAR Valeur = [Marge HT]\nRETURN IF(ISBLANK(Valeur),\"—\",FORMAT(Valeur,\"#,0 €;-#,0 €;0 €\",\"fr-FR\"))",
+            "expression": "COALESCE([Marge HT], 0)",
             "isHidden": true,
-            "lineageTag": "81667862-c018-41a6-8414-7f16a9603db2"
+            "lineageTag": "81667862-c018-41a6-8414-7f16a9603db2",
+            "formatString": "#,0 \"€\";-#,0 \"€\";0 \"€\""
           },
           {
             "name": "Affichage - couverture cout",
@@ -2492,9 +2495,10 @@
           {
             "name": "Affichage - clients recurrents",
             "displayFolder": "Affichage et filtres",
-            "expression": "IF(NOT([Clients actifs]>0),\"—\",FORMAT([Clients identifies - plusieurs achats],\"#,0\",\"fr-FR\"))",
+            "expression": "COALESCE([Clients identifies - plusieurs achats], 0)",
             "isHidden": true,
-            "lineageTag": "3f37169c-28ba-4b53-9cd3-fef81634b927"
+            "lineageTag": "3f37169c-28ba-4b53-9cd3-fef81634b927",
+            "formatString": "#,0"
           },
           {
             "name": "Affichage - cohortes",
@@ -2516,10 +2520,7 @@
           {
             "name": "Affichage - stock contexte",
             "displayFolder": "Affichage et filtres",
-            "expression": [
-              "IF(NOT([Filtre - stock]>0),\"Aucun produit en stock pour ces filtres.\",",
-              "    \"Date du relevé inconnue • \" & FORMAT([Stock - statuts inconnus],\"#,0\",\"fr-FR\") & \" produit(s) à vérifier\")"
-            ],
+            "expression": "IF(NOT([Filtre - stock]>0),\"Aucun produit en stock pour ces filtres.\",\n    \"Date du relevé inconnue • \" & FORMAT([Stock - statuts inconnus],\"#,0\",\"fr-FR\") & \" produit(s) à vérifier (quantité ou seuil manquant)\")",
             "isHidden": true,
             "lineageTag": "636d283a-da13-42eb-b1e5-73da73d7d7eb"
           },
@@ -2610,10 +2611,7 @@
           {
             "name": "Affichage - commercial contexte",
             "displayFolder": "Affichage et filtres",
-            "expression": [
-              "SWITCH(TRUE(), NOT([Filtre - ventes]>0),\"Aucune vente pour ces filtres.\",",
-              "    [Couverture cout]=0,\"Coût inconnu : marge indisponible pour ces ventes.\",\" \")"
-            ],
+            "expression": "SWITCH(TRUE(),\n    NOT([Filtre - ventes] > 0), \"Aucune vente pour ces filtres.\",\n    [Couverture cout] = 0, \"Coût inconnu : marge indisponible pour ces ventes.\",\n    [Synthese - contexte])",
             "isHidden": true,
             "lineageTag": "1c17cf1b-92f6-420a-a597-bef185b91b2d"
           },
@@ -2855,7 +2853,7 @@
           },
           {
             "name": "Contexte - stock dormants",
-            "expression": "VAR Total = [Filtre - stock]\nRETURN IF(NOT(Total > 0), \"Aucun produit pour ces filtres\",\n    FORMAT(DIVIDE([Stock - produits dormants], Total), \"0.0 %\", \"fr-FR\") & \" du catalogue · aucune vente sur 90 j\")",
+            "expression": "VAR Total = [Filtre - stock]\nRETURN IF(NOT(Total > 0), \"Aucun produit pour ces filtres\",\n    FORMAT(DIVIDE([Stock - produits dormants], Total), \"0.0 %\", \"fr-FR\") & \" du catalogue\")",
             "displayFolder": "Contexte"
           },
           {
@@ -2905,6 +2903,16 @@
             "name": "Comparaison - part top 5 fournisseurs",
             "expression": "VAR Debut = [Comparaison - debut]\nVAR Fin = [Comparaison - fin]\nVAR Valeur = [Part des 5 premiers fournisseurs]\nVAR Avant = IF(NOT ISBLANK(Debut), CALCULATE([Part des 5 premiers fournisseurs], REMOVEFILTERS(dim_temps), DATESBETWEEN(dim_temps[Date], Debut, Fin)))\nVAR Ecart = (Valeur - Avant) * 100\nRETURN SWITCH(TRUE(),\n    ISBLANK(Debut), [Comparaison - sans repere],\n    ISBLANK(Avant) || ISBLANK(Valeur), \"Aucune valeur en \" & [Comparaison - libelle],\n    IF(Ecart >= 0, \"▲ \", \"▼ \") & FORMAT(Ecart, \"+0.0;-0.0;0.0\", \"fr-FR\") & \" pt vs \" & [Comparaison - libelle])",
             "displayFolder": "Comparaison"
+          },
+          {
+            "name": "Contexte - achats",
+            "lineageTag": "38245edb-2966-4ca9-be56-bf3da5b27a14",
+            "expression": "VAR Fin = MAXX(ALL(fait_achats), RELATED(dim_temps[Date]))\nRETURN IF(NOT([Filtre - achats] > 0), \"Aucun achat pour ces filtres.\",\n    [Synthese - periode affichee] & \" · achats enregistrés jusqu’au \" & FORMAT(Fin, \"dd/MM/yyyy\", \"fr-FR\") & \" · avoirs déduits\")"
+          },
+          {
+            "name": "Contexte - etat stock",
+            "lineageTag": "fdc1f8cf-0265-4068-8e8a-533f01ffc327",
+            "expression": "IF(NOT([Filtre - stock] > 0), \" \",\n    \"Rupture : stock à 0, dont \" & FORMAT([Stock - ruptures actives], \"#,0\", \"fr-FR\") & \" vendus sur 90 j\")"
           }
         ],
         "partitions": [

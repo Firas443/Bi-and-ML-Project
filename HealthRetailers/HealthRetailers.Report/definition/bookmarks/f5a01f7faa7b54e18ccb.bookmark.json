@@ -78,7 +78,7 @@
                           "Entity": "dim_temps"
                         }
                       },
-                      "Property": "AnneeMois"
+                      "Property": "Periode"
                     }
                   },
                   "howCreated": 0
@@ -113,7 +113,7 @@
                           "Entity": "dim_temps"
                         }
                       },
-                      "Property": "AnneeMois"
+                      "Property": "Periode"
                     }
                   }
                 ]

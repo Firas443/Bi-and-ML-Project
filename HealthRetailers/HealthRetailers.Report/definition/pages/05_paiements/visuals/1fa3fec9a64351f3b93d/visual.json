@@ -6,7 +6,7 @@
     "y": 348,
     "z": 2000,
     "height": 240,
-    "width": 794,
+    "width": 1232,
     "tabOrder": 2000
   },
   "visual": {
@@ -246,7 +246,7 @@
             }
           },
           "selector": {
-            "metadata": "Mesures.Encaissements - tendance"
+            "metadata": "Mesures.Montant encaisse"
           }
         },
         {
@@ -256,7 +256,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#91570B'"
+                      "Value": "'#6B7A8F'"
                     }
                   }
                 }
@@ -264,7 +264,7 @@
             }
           },
           "selector": {
-            "metadata": "Mesures.Decaissements - tendance"
+            "metadata": "Mesures.Montant paye aux fournisseurs"
           }
         }
       ],
@@ -295,7 +295,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "12D"
                 }
               }
             }
@@ -471,7 +471,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Montants TTC par mois · tous les mois affichés'"
+                  "Value": "'Montants TTC par mois · Mois complets, toutes périodes'"
                 }
               }
             },
@@ -505,5 +505,62 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "4e101a8e68bcb7b0572d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_temps"
+              }
+            },
+            "Property": "Mois complet"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "dim_temps",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "Mois complet"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

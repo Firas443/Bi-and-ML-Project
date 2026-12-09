@@ -187,6 +187,13 @@
                   "Value": "'dotted'"
                 }
               }
+            },
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
             }
           }
         }
@@ -262,7 +269,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#91570B'"
+                      "Value": "'#6B7A8F'"
                     }
                   }
                 }

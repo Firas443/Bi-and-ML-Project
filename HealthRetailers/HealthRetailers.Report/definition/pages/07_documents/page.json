@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "07_documents",
-  "displayName": "07 · Règlements",
+  "displayName": "Références des règlements",
   "displayOption": "FitToPage",
   "height": 868,
   "width": 1500,
@@ -121,11 +121,6 @@
     },
     {
       "source": "0a23c2f356975be8a147",
-      "target": "d1f3992dd98c5736b8e8",
-      "type": "NoFilter"
-    },
-    {
-      "source": "0a23c2f356975be8a147",
       "target": "e88acdf65e1a5766b6f1",
       "type": "DataFilter"
     },
@@ -171,11 +166,6 @@
     },
     {
       "source": "187defd7581851d3893e",
-      "target": "d1f3992dd98c5736b8e8",
-      "type": "DataFilter"
-    },
-    {
-      "source": "187defd7581851d3893e",
       "target": "e88acdf65e1a5766b6f1",
       "type": "NoFilter"
     },
@@ -221,11 +211,6 @@
     },
     {
       "source": "5441b8a095c5577da242",
-      "target": "d1f3992dd98c5736b8e8",
-      "type": "DataFilter"
-    },
-    {
-      "source": "5441b8a095c5577da242",
       "target": "e88acdf65e1a5766b6f1",
       "type": "DataFilter"
     },
@@ -258,11 +243,6 @@
       "source": "7545d13dcba55d81a249",
       "target": "d1afda919c8c5946a745",
       "type": "DataFilter"
-    },
-    {
-      "source": "7545d13dcba55d81a249",
-      "target": "d1f3992dd98c5736b8e8",
-      "type": "NoFilter"
     },
     {
       "source": "7545d13dcba55d81a249",
@@ -308,11 +288,6 @@
       "source": "78433d2c25b45e2f91b9",
       "target": "d1afda919c8c5946a745",
       "type": "NoFilter"
-    },
-    {
-      "source": "78433d2c25b45e2f91b9",
-      "target": "d1f3992dd98c5736b8e8",
-      "type": "DataFilter"
     },
     {
       "source": "78433d2c25b45e2f91b9",
@@ -366,11 +341,6 @@
     },
     {
       "source": "f50751a15966572fb3a9",
-      "target": "d1f3992dd98c5736b8e8",
-      "type": "NoFilter"
-    },
-    {
-      "source": "f50751a15966572fb3a9",
       "target": "e88acdf65e1a5766b6f1",
       "type": "DataFilter"
     },
@@ -413,11 +383,6 @@
       "source": "f65ae75441325fc4af84",
       "target": "d1afda919c8c5946a745",
       "type": "NoFilter"
-    },
-    {
-      "source": "f65ae75441325fc4af84",
-      "target": "d1f3992dd98c5736b8e8",
-      "type": "DataFilter"
     },
     {
       "source": "f65ae75441325fc4af84",
@@ -461,11 +426,6 @@
     },
     {
       "source": "d1afda919c8c5946a745",
-      "target": "bd34ce9ca7cd56e28c77",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d1f3992dd98c5736b8e8",
       "target": "bd34ce9ca7cd56e28c77",
       "type": "NoFilter"
     },

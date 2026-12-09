@@ -23,29 +23,12 @@
                       "Entity": "dim_temps"
                     }
                   },
-                  "Property": "Annee"
+                  "Property": "Periode"
                 }
               },
-              "queryRef": "dim_temps.Annee",
-              "nativeQueryRef": "Année",
-              "active": true,
-              "displayName": "Année"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_temps"
-                    }
-                  },
-                  "Property": "AnneeMois"
-                }
-              },
-              "queryRef": "dim_temps.AnneeMois",
-              "nativeQueryRef": "Mois",
-              "active": true,
-              "displayName": "Mois"
+              "queryRef": "dim_temps.Periode",
+              "nativeQueryRef": "Periode",
+              "active": true
             }
           ]
         }
@@ -78,7 +61,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Année ou mois'"
+                  "Value": "'Période'"
                 }
               }
             },
@@ -96,7 +79,7 @@
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "12D"
                 }
               }
             },
@@ -127,7 +110,7 @@
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "12D"
                 }
               }
             },
@@ -170,17 +153,7 @@
                                   "Source": "d"
                                 }
                               },
-                              "Property": "Annee"
-                            }
-                          },
-                          {
-                            "Column": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Source": "d"
-                                }
-                              },
-                              "Property": "AnneeMois"
+                              "Property": "Periode"
                             }
                           }
                         ],
@@ -188,97 +161,10 @@
                           [
                             {
                               "Literal": {
-                                "Value": "2025L"
-                              }
-                            },
-                            {
-                              "Literal": {
-                                "Value": "'2025-04'"
+                                "Value": "'Dernier mois disponible'"
                               }
                             }
                           ]
-                        ]
-                      }
-                    },
-                    "Annotations": {
-                      "filterExpressionMetadata": {
-                        "expressions": [
-                          {
-                            "Column": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Entity": "dim_temps"
-                                }
-                              },
-                              "Property": "Annee"
-                            }
-                          },
-                          {
-                            "Column": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Entity": "dim_temps"
-                                }
-                              },
-                              "Property": "AnneeMois"
-                            }
-                          }
-                        ],
-                        "decomposedIdentities": {
-                          "values": [
-                            [
-                              {
-                                "0": [
-                                  {
-                                    "Literal": {
-                                      "Value": "2025L"
-                                    }
-                                  }
-                                ]
-                              },
-                              {
-                                "1": [
-                                  {
-                                    "Literal": {
-                                      "Value": "'2025-04'"
-                                    }
-                                  }
-                                ]
-                              }
-                            ]
-                          ],
-                          "columns": [
-                            {
-                              "value": {
-                                "Column": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "dim_temps"
-                                    }
-                                  },
-                                  "Property": "Annee"
-                                }
-                              }
-                            },
-                            {
-                              "value": {
-                                "Column": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "dim_temps"
-                                    }
-                                  },
-                                  "Property": "AnneeMois"
-                                }
-                              }
-                            }
-                          ]
-                        },
-                        "valueMap": [
-                          {
-                            "0": "2025",
-                            "1": "2025-04"
-                          }
                         ]
                       }
                     }
@@ -331,7 +217,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'AnneeMois'"
+                  "Value": "'Période'"
                 }
               }
             },
