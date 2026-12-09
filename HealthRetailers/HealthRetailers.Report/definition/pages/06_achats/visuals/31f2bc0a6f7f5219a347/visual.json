@@ -3,14 +3,14 @@
   "name": "31f2bc0a6f7f5219a347",
   "position": {
     "x": 244,
-    "y": 730,
+    "y": 766,
     "z": 15000,
     "height": 330,
     "width": 600,
     "tabOrder": 15000
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "areaChart",
     "query": {
       "queryState": {
         "Category": {
@@ -80,7 +80,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#625D52'"
+                      "Value": "'#526171'"
                     }
                   }
                 }
@@ -105,7 +105,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E0D6C7'"
+                      "Value": "'#DDE4ED'"
                     }
                   }
                 }
@@ -136,7 +136,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#625D52'"
+                      "Value": "'#526171'"
                     }
                   }
                 }
@@ -161,7 +161,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E0D6C7'"
+                      "Value": "'#DDE4ED'"
                     }
                   }
                 }
@@ -206,7 +206,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#625D52'"
+                      "Value": "'#526171'"
                     }
                   }
                 }
@@ -230,7 +230,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#65683F'"
+                      "Value": "'#2348BD'"
                     }
                   }
                 }
@@ -248,7 +248,14 @@
             "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "3D"
+                  "Value": "2.5D"
+                }
+              }
+            },
+            "areaMatchStrokeColor": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -275,7 +282,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Comment évoluent les achats hors taxes ?'"
+                  "Value": "'Achats nets HT par mois'"
                 }
               }
             },
@@ -284,7 +291,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#303132'"
+                      "Value": "'#1C2734'"
                     }
                   }
                 }
@@ -293,7 +300,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "13D"
                 }
               }
             },
@@ -313,7 +320,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -322,7 +329,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFCF7'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -344,7 +351,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -353,7 +360,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D4C5B2'"
+                      "Value": "'#DADFE6'"
                     }
                   }
                 }
@@ -362,7 +369,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "11D"
                 }
               }
             }
@@ -389,6 +396,40 @@
               "expr": {
                 "Literal": {
                   "Value": "'None'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
                 }
               }
             }

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "c055914b068a55f49523",
   "position": {
-    "x": 556,
-    "y": 188,
-    "z": 7000,
-    "height": 104,
-    "width": 296,
-    "tabOrder": 10000
+    "x": 660,
+    "y": 318,
+    "z": 6000,
+    "height": 125,
+    "width": 400,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,12 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Nombre de ventes"
+                  "Property": "Affichage - documents"
                 }
               },
-              "queryRef": "Mesures.Nombre de ventes",
-              "nativeQueryRef": "Nombre de ventes"
+              "queryRef": "Mesures.Affichage - documents",
+              "nativeQueryRef": "Documents de vente",
+              "displayName": "Documents de vente"
             }
           ]
         }
@@ -42,7 +43,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#17263D'"
+                      "Value": "'#1C2734'"
                     }
                   }
                 }
@@ -51,7 +52,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "24D"
+                  "Value": "30D"
                 }
               }
             },
@@ -107,7 +108,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tickets de vente'"
+                  "Value": "'Documents de vente'"
                 }
               }
             },
@@ -116,7 +117,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#625D52'"
+                      "Value": "'#1C2734'"
                     }
                   }
                 }
@@ -152,7 +153,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -161,7 +162,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFCF7'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -183,7 +184,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -192,7 +193,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D4C5B2'"
+                      "Value": "'#DADFE6'"
                     }
                   }
                 }
@@ -201,7 +202,41 @@
             "radius": {
               "expr": {
                 "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
                   "Value": "10D"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
                 }
               }
             }

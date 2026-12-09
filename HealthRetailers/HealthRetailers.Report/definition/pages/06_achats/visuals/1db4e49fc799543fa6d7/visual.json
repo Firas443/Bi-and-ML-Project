@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "1db4e49fc799543fa6d7",
   "position": {
-    "x": 244,
-    "y": 14,
+    "x": 273,
+    "y": 35,
     "z": 1000,
-    "height": 74,
-    "width": 1232,
+    "height": 62,
+    "width": 665,
     "tabOrder": 2000
   },
   "visual": {
@@ -19,23 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "HEALTH RETAILERS  /  BUSINESS INTELLIGENCE",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "10pt",
-                      "color": "#D7BE9E"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
                     "value": "Achats et fournisseurs",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "24pt",
-                      "color": "#FFFCF7"
+                      "fontSize": "23pt",
+                      "color": "#1C2734"
                     }
                   }
                 ]
@@ -68,7 +56,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#303132'"
+                      "Value": "'#1C2734'"
                     }
                   }
                 }
@@ -97,7 +85,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -106,7 +94,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#17263D'"
+                      "Value": "'#192431'"
                     }
                   }
                 }

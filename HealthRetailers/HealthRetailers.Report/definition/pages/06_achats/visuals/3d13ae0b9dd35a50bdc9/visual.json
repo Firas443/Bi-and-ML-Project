@@ -3,7 +3,7 @@
   "name": "3d13ae0b9dd35a50bdc9",
   "position": {
     "x": 244,
-    "y": 304,
+    "y": 340,
     "z": 12000,
     "height": 64,
     "width": 1232,
@@ -42,7 +42,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#17263D'"
+                      "Value": "'#1C2734'"
                     }
                   }
                 }
@@ -95,7 +95,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#17263D'"
+                      "Value": "'#1C2734'"
                     }
                   }
                 }
@@ -131,7 +131,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -140,7 +140,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E7E5D5'"
+                      "Value": "'#F6F1E6'"
                     }
                   }
                 }
@@ -162,7 +162,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -171,7 +171,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D4C5B2'"
+                      "Value": "'#DADFE6'"
                     }
                   }
                 }
@@ -180,7 +180,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "11D"
                 }
               }
             }

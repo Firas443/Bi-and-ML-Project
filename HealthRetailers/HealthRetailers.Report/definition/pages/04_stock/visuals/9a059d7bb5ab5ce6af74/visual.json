@@ -3,7 +3,7 @@
   "name": "9a059d7bb5ab5ce6af74",
   "position": {
     "x": 868,
-    "y": 188,
+    "y": 224,
     "z": 5000,
     "height": 104,
     "width": 296,
@@ -43,7 +43,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#17263D'"
+                      "Value": "'#1C2734'"
                     }
                   }
                 }
@@ -52,7 +52,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "24D"
+                  "Value": "25D"
                 }
               }
             },
@@ -108,7 +108,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Produits en stock faible'"
+                  "Value": "'Produits en stock faible connus'"
                 }
               }
             },
@@ -117,7 +117,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#625D52'"
+                      "Value": "'#1C2734'"
                     }
                   }
                 }
@@ -153,7 +153,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -162,7 +162,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFCF7'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -184,7 +184,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -193,7 +193,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D4C5B2'"
+                      "Value": "'#DADFE6'"
                     }
                   }
                 }
@@ -202,7 +202,41 @@
             "radius": {
               "expr": {
                 "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
                   "Value": "10D"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
                 }
               }
             }

@@ -56,7 +56,8 @@ Stock disponible =
 SUM(fait_stock_actuel[QuantiteActuelle])
 
 Produits en rupture =
-CALCULATE(DISTINCTCOUNT(fait_stock_actuel[Product_Id]), KEEPFILTERS(fait_stock_actuel[QuantiteActuelle] = 0))
+CALCULATE(DISTINCTCOUNT(fait_stock_actuel[Product_Id]),
+    KEEPFILTERS(fait_stock_actuel[QuantiteActuelle] == 0))
 
 Produits en stock faible =
 COUNTROWS(FILTER(fait_stock_actuel, fait_stock_actuel[QuantiteActuelle] > 0 && NOT ISBLANK(fait_stock_actuel[QuantiteAlerte]) && fait_stock_actuel[QuantiteActuelle] <= fait_stock_actuel[QuantiteAlerte]))
@@ -89,10 +90,10 @@ Montant regle facture fournisseur =
 CALCULATE([Montant paye aux fournisseurs], KEEPFILTERS(TREATAS(VALUES(fait_achats[Document_Id]), fait_decaissements[Document_Id])))
 
 Encaissements non affectes =
-CALCULATE([Montant encaisse], KEEPFILTERS(ISBLANK(fait_encaissements[Document_Id])))
+CALCULATE([Montant encaisse], KEEPFILTERS(fait_encaissements[Document_Id] <= 0))
 
 Decaissements non affectes =
-CALCULATE([Montant paye aux fournisseurs], KEEPFILTERS(ISBLANK(fait_decaissements[Document_Id])))
+CALCULATE([Montant paye aux fournisseurs], KEEPFILTERS(fait_decaissements[Document_Id] <= 0))
 
 Achats HT =
 SUM(fait_achats[MontantAchat_HT])
@@ -141,7 +142,7 @@ RETURN
     )
 
 Titre tendance paiements =
-"Flux de trésorerie" & IF(HASONEVALUE(dim_temps[AnneeMois]), " par jour", " par mois")
+"Flux enregistrés TTC" & IF(HASONEVALUE(dim_temps[AnneeMois]), " par jour", " par mois")
 
 Filtre - ventes =
 COUNTROWS(fait_ventes)
@@ -172,8 +173,9 @@ DIVIDE([Nombre de ventes], [Comptes clients actifs])
 
 Stock - quantite affichee =
 VAR Lignes = COUNTROWS(fait_stock_actuel)
-VAR Connues = COUNT(fait_stock_actuel[QuantiteActuelle])
-RETURN IF(COALESCE(Lignes, 0) = 0 || Connues <> Lignes, "Inconnu", FORMAT(COALESCE([Stock disponible], 0), "#,0.00"))
+VAR Relevees = COUNT(fait_stock_actuel[QuantiteActuelle])
+RETURN SWITCH(TRUE(), NOT(Lignes>0), "—", Relevees<>Lignes, "Inconnu",
+    FORMAT(COALESCE([Stock disponible],0),"#,0.00","fr-FR"))
 
 Stock - seuil affiche =
 IF(NOT ISINSCOPE(dim_produit[Produit]), "Par produit",
@@ -181,14 +183,11 @@ VAR Seuil = MAX(fait_stock_actuel[QuantiteAlerte])
 RETURN IF(ISBLANK(Seuil), "Inconnu", FORMAT(Seuil, "#,0.00")))
 
 Stock - rupture affichee =
-VAR Lignes = COUNTROWS(fait_stock_actuel)
-RETURN IF(COALESCE(Lignes, 0) = 0 || COUNT(fait_stock_actuel[QuantiteActuelle]) <> Lignes,
-    "Inconnu", FORMAT(COALESCE([Produits en rupture], 0), "#,0"))
+IF(NOT([Filtre - stock]>0),"—", FORMAT(COALESCE([Produits en rupture],0),"#,0","fr-FR"))
 
 Stock - statuts inconnus =
-COALESCE(COUNTROWS(FILTER(fait_stock_actuel,
-    ISBLANK(fait_stock_actuel[QuantiteActuelle]) ||
-    (fait_stock_actuel[QuantiteActuelle] > 0 && ISBLANK(fait_stock_actuel[QuantiteAlerte])))), 0)
+COALESCE(CALCULATE(COUNTROWS(fait_stock_actuel),
+    KEEPFILTERS(fait_stock_actuel[Etat du stock]="À vérifier")),0)
 
 Stock - faible affiche =
 VAR Lignes = COUNTROWS(fait_stock_actuel)
@@ -200,13 +199,11 @@ RETURN IF(COALESCE(Lignes, 0) = 0, "Inconnu",
         FORMAT(Confirmes, "#,0")))
 
 Stock - faible carte =
-VAR Inconnus = [Stock - statuts inconnus]
-VAR Confirmes = COALESCE([Produits en stock faible], 0)
-RETURN IF(COALESCE(COUNTROWS(fait_stock_actuel), 0) = 0 || (Inconnus > 0 && Confirmes = 0), "Inconnu",
-    FORMAT(Confirmes, "#,0") & IF(Inconnus > 0, " connus", ""))
+IF(NOT([Filtre - stock]>0),"—",
+    FORMAT(COALESCE([Produits en stock faible],0),"#,0","fr-FR"))
 
 Stock - seuils manquants affiches =
-FORMAT(COALESCE([Produits sans seuil], 0), "#,0")
+IF(NOT([Filtre - stock]>0),"—",FORMAT(COALESCE([Produits sans seuil],0),"#,0","fr-FR"))
 
 Reglements factures - date paiement =
 VAR Documents =
@@ -264,7 +261,8 @@ Fournisseurs actifs achats =
 DISTINCTCOUNT(fait_achats[Fournisseur_SK])
 
 Part des achats fournisseur =
-DIVIDE([Achats HT], CALCULATE([Achats HT], ALLSELECTED(dim_fournisseur[FournisseurAffichage])))
+VAR Total = CALCULATE([Achats HT], REMOVEFILTERS(dim_fournisseur))
+RETURN IF(Total>0,DIVIDE([Achats HT],Total))
 
 Rang marque ventes lecture =
 RANKX(ALLSELECTED(dim_produit[MarqueAffichage]), [CA HT], , DESC, DENSE)
@@ -335,10 +333,10 @@ Nombre encaissements affiche =
 COALESCE([Nombre encaissements],0)
 
 Encaissements avec reference =
-CALCULATE([Montant encaisse], KEEPFILTERS(NOT ISBLANK(fait_encaissements[Document_Id])))
+CALCULATE([Montant encaisse], KEEPFILTERS(fait_encaissements[Document_Id] > 0))
 
 Paiements fournisseurs avec reference =
-CALCULATE([Montant paye aux fournisseurs], KEEPFILTERS(NOT ISBLANK(fait_decaissements[Document_Id])))
+CALCULATE([Montant paye aux fournisseurs], KEEPFILTERS(fait_decaissements[Document_Id] > 0))
 
 Lecture - synthese =
 VAR Liste = ADDCOLUMNS(ALLSELECTED(dim_produit[FamilleAffichage]), "Montant", [CA HT])
@@ -370,16 +368,25 @@ IF(Difference>=0, "Les encaissements dépassent les paiements fournisseurs de ",
 FORMAT(ABS(Difference), "#,0.00") & " €. Il s’agit des flux suivis, pas du solde bancaire.")
 
 Lecture - achats =
-VAR Liste = ADDCOLUMNS(ALLSELECTED(dim_fournisseur[FournisseurAffichage]), "Montant", [Achats HT])
-VAR Cinq = TOPN(5, Liste, [Montant], DESC, dim_fournisseur[FournisseurAffichage], ASC)
-RETURN IF(ISBLANK([Achats HT]), "Aucun achat pour ces filtres.",
-FORMAT([Fournisseurs actifs achats], "#,0") & " fournisseurs actifs. Les 5 premiers représentent " &
-FORMAT(DIVIDE(SUMX(Cinq,[Montant]),[Achats HT]), "0.0%") & " des achats sélectionnés.")
+VAR Liste = FILTER(ADDCOLUMNS(ALLSELECTED(dim_fournisseur[FournisseurAffichage]),
+    "Net", [Achats HT]), [Filtre - achats]>0)
+VAR Nombre = [Fournisseurs actifs achats]
+VAR Total = [Achats HT]
+VAR Haut = TOPN(5,Liste,[Net],DESC,dim_fournisseur[FournisseurAffichage],ASC)
+VAR TousPositifs = NOT(COUNTROWS(FILTER(Liste,[Net]<0))>0)
+RETURN SWITCH(TRUE(), NOT([Filtre - achats]>0), "Aucun achat pour ces filtres.",
+    NOT(Total>0) || NOT(TousPositifs), "Achats nets d’avoirs • part des 5 premiers non pertinente pour cette sélection.",
+    Nombre = 1, "1 fournisseur sélectionné • achats nets d’avoirs.",
+    FORMAT(Nombre,"#,0","fr-FR") & " fournisseurs dans la sélection • les 5 premiers représentent " &
+    FORMAT(DIVIDE(SUMX(Haut,[Net]),Total),"0.0%","fr-FR") & " des achats nets sélectionnés.")
 
 Lecture - reglements =
-IF(COALESCE([Encaissements non affectes],0)+COALESCE([Decaissements non affectes],0)>0,
-"Des paiements sont sans référence. Vérifiez à quels documents ils correspondent avant de conclure sur les règlements.",
-"Les paiements sélectionnés ont une référence. Vérifiez les documents associés avant de conclure sur les règlements.")
+SWITCH(TRUE(),
+    NOT([Filtre - reglements periode]>0),"Aucun document ni paiement pour ces filtres.",
+    NOT([Filtre - encaissements]>0) && NOT([Filtre - decaissements]>0),"Aucun paiement enregistré pour ces filtres.",
+    NOT([Filtre - encaissements]>0),"Aucun encaissement client pour ces filtres.",
+    NOT([Filtre - decaissements]>0),"Aucun paiement fournisseur pour ces filtres.",
+    "Références déclarées · affectation à vérifier dans les pièces sources")
 
 Evolution mensuelle lisible =
 VAR Jour = MAX(dim_temps[Date])
@@ -405,3 +412,289 @@ COALESCE([Paiements fournisseurs avec reference],0)
 
 Decaissements non affectes - carte =
 COALESCE([Decaissements non affectes],0)
+
+Synthese - premier mois complet =
+VAR Debut = [Synthese - premier jour charge]
+RETURN IF(NOT ISBLANK(Debut), IF(DAY(Debut)=1, Debut, EOMONTH(Debut,0)+1))
+
+Synthese - dernier mois complet =
+VAR Fin = [Derniere date ventes]
+RETURN IF(NOT ISBLANK(Fin), IF(Fin=EOMONTH(Fin,0), EOMONTH(Fin,-1)+1, EOMONTH(Fin,-2)+1))
+
+Synthese - mois disponible =
+VAR Mois = MIN(dim_temps[Date])
+RETURN INT(HASONEVALUE(dim_temps[AnneeMois]) &&
+    Mois >= [Synthese - premier mois complet] && Mois <= [Synthese - dernier mois complet])
+
+Synthese - mois choisi =
+VAR Mois = MIN(dim_temps[Date])
+RETURN IF([Synthese - mois disponible] = 1 && ISFILTERED(dim_temps), Mois)
+
+Synthese - periode affichee =
+VAR Annee = [Synthese - annee choisie]
+VAR Mois = [Synthese - mois choisi]
+VAR Libelle = FORMAT(Mois,"mmmm yyyy","fr-FR")
+RETURN SWITCH(TRUE(), NOT ISBLANK(Annee), FORMAT(Annee,"0"),
+    NOT ISBLANK(Mois), UPPER(LEFT(Libelle,1)) & MID(Libelle,2,LEN(Libelle)),
+    ISFILTERED(dim_temps), "Périodes sélectionnées", "Historique complet")
+
+Synthese - historique au =
+VAR Fin = [Derniere date ventes]
+VAR Annee = [Synthese - annee choisie]
+VAR DebutCouvert = MAX([Synthese - premier jour charge],[Synthese - debut periode])
+VAR FinCouverte = MIN(Fin,[Synthese - fin periode])
+RETURN IF(NOT ISBLANK(Fin),
+    IF(ISBLANK(Annee), "Historique des ventes jusqu’au " & FORMAT(Fin,"dd/MM/yyyy","fr-FR"),
+        "Données du " & FORMAT(DebutCouvert,"dd/MM/yyyy","fr-FR") &
+        " au " & FORMAT(FinCouverte,"dd/MM/yyyy","fr-FR")))
+
+Synthese - CA HT =
+[CA HT]
+
+Synthese - documents =
+[Nombre de ventes]
+
+Synthese - panier HT =
+[Panier moyen]
+
+Synthese - comparaison CA =
+VAR Avant = [Synthese - debut comparaison]
+VAR ValeurAvant = [Synthese - CA precedent comparable]
+VAR Valeur = [CA HT]
+VAR EstAnnuel = NOT ISBLANK([Synthese - annee choisie])
+RETURN SWITCH(TRUE(),
+    NOT([Filtre - ventes]>0),"Aucune vente pour ces filtres",
+    ValeurAvant>0, FORMAT(DIVIDE(Valeur-ValeurAvant,ValeurAvant),"+0.0 %;-0.0 %;0.0 %","fr-FR") &
+        " vs " & IF(EstAnnuel,FORMAT(Avant,"yyyy","fr-FR"),FORMAT(Avant,"mmmm yyyy","fr-FR")),
+    EstAnnuel,"Année non comparable",
+    NOT ISBLANK([Synthese - mois choisi]),"Comparaison indisponible",
+    "Total des périodes affichées")
+
+Synthese - CA tendance =
+VAR Mois = SELECTEDVALUE('Mois de tendance'[Debut])
+VAR Choisi = [Synthese - mois choisi]
+VAR Debut = IF(NOT ISBLANK(Choisi),MAX(EDATE(Choisi,-5),[Synthese - premier mois complet]))
+RETURN IF(NOT ISBLANK(Mois), IF(NOT ISBLANK(Choisi),
+    IF(Mois >= Debut && Mois <= Choisi,
+        CALCULATE([CA HT],REMOVEFILTERS(dim_temps),DATESBETWEEN(dim_temps[Date],Mois,EOMONTH(Mois,0)))),
+    CALCULATE([CA HT],KEEPFILTERS(TREATAS({FORMAT(Mois,"yyyy-MM")},dim_temps[AnneeMois])))))
+
+Synthese - CA mois repere =
+IF(ISBLANK([Synthese - annee choisie]) &&
+    SELECTEDVALUE('Mois de tendance'[Debut]) = [Synthese - mois choisi], [Synthese - CA tendance])
+
+Synthese - minimum axe CA =
+MIN(0, MINX(VALUES('Mois de tendance'[Debut]), [Synthese - CA tendance]))
+
+Synthese - titre tendance =
+VAR Annee = [Synthese - annee choisie]
+VAR Mois = [Synthese - mois choisi]
+VAR Premier = IF(NOT ISBLANK(Mois), MAX(EDATE(Mois,-5),[Synthese - premier mois complet]))
+VAR Nb = IF(NOT ISBLANK(Premier), DATEDIFF(Premier,Mois,MONTH)+1)
+RETURN IF(NOT ISBLANK(Annee),"Chiffre d’affaires HT par mois · " & FORMAT(Annee,"0"),
+    IF(NOT ISBLANK(Mois), "Chiffre d’affaires HT · " & Nb & " mois" &
+        " jusqu’à " & FORMAT(Mois,"mmmm yyyy","fr-FR"), "Chiffre d’affaires HT par mois"))
+
+Synthese - variation famille =
+VAR Actuel = [Synthese - CA HT]
+VAR Avant = [Synthese - CA precedent comparable]
+VAR Valeur = IF(NOT ISBLANK([Synthese - debut comparaison]),
+    COALESCE(Actuel,0) - COALESCE(Avant,0), Actuel)
+RETURN IF(Valeur <> 0, Valeur)
+
+Synthese - ampleur famille =
+VAR Variation = [Synthese - variation famille]
+RETURN IF(NOT ISBLANK(Variation), ABS(Variation))
+
+Synthese - famille principale =
+VAR Impact = [Synthese - ampleur famille]
+RETURN IF(NOT ISBLANK(Impact), INT(RANKX(
+    ALLSELECTED(dim_produit[FamilleAffichage]), [Synthese - ampleur famille], Impact, DESC, DENSE) <= 5), 0)
+
+Synthese - famille hausse =
+VAR Variation = [Synthese - variation famille]
+RETURN IF(Variation > 0, Variation)
+
+Synthese - famille baisse =
+VAR Variation = [Synthese - variation famille]
+RETURN IF(Variation < 0, Variation)
+
+Synthese - titre familles =
+IF(NOT ISBLANK([Synthese - debut comparaison]),
+    "Variation du CA HT par famille", "Chiffre d’affaires HT par famille")
+
+Synthese - sous-titre familles =
+VAR Avant = [Synthese - debut comparaison]
+VAR EstAnnuel = NOT ISBLANK([Synthese - annee choisie])
+RETURN IF(NOT ISBLANK(Avant),
+    "Écart vs " & IF(EstAnnuel,FORMAT(Avant,"yyyy","fr-FR"),FORMAT(Avant,"mmmm yyyy","fr-FR")) & " · € HT",
+    "Ventes de la période sélectionnée · € HT")
+
+Synthese - premier jour charge =
+MINX(ALL(fait_ventes), RELATED(dim_temps[Date]))
+
+Synthese - periode disponible =
+IF(HASONEVALUE(dim_temps[AnneeMois]), [Synthese - mois disponible],
+    INT(HASONEVALUE(dim_temps[Annee]) && COUNTROWS(fait_ventes)>0))
+
+Synthese - annee choisie =
+IF(ISFILTERED(dim_temps[Annee]) && NOT ISFILTERED(dim_temps[AnneeMois]) &&
+    HASONEVALUE(dim_temps[Annee]), SELECTEDVALUE(dim_temps[Annee]))
+
+Synthese - debut periode =
+VAR Annee = [Synthese - annee choisie]
+RETURN IF(ISBLANK(Annee), [Synthese - mois choisi], DATE(Annee,1,1))
+
+Synthese - fin periode =
+VAR Annee = [Synthese - annee choisie]
+VAR Mois = [Synthese - mois choisi]
+RETURN IF(NOT ISBLANK(Annee), DATE(Annee,12,31), IF(NOT ISBLANK(Mois), EOMONTH(Mois,0)))
+
+Synthese - debut comparaison =
+VAR Mois = [Synthese - mois choisi]
+VAR Annee = [Synthese - annee choisie]
+VAR Debut = [Synthese - debut periode]
+VAR Precedent = IF(NOT ISBLANK(Debut), EDATE(Debut, IF(ISBLANK(Annee),-1,-12)))
+RETURN IF((NOT ISBLANK(Mois) || NOT ISBLANK(Annee)) &&
+    NOT ISBLANK(Precedent) && Precedent >= [Synthese - premier jour charge] &&
+    [Synthese - fin periode] <= [Derniere date ventes], Precedent)
+
+Synthese - CA precedent comparable =
+VAR Avant = [Synthese - debut comparaison]
+VAR EstAnnuel = NOT ISBLANK([Synthese - annee choisie])
+RETURN IF(NOT ISBLANK(Avant), CALCULATE([CA HT], REMOVEFILTERS(dim_temps),
+    DATESBETWEEN(dim_temps[Date], Avant, EOMONTH(Avant,IF(EstAnnuel,11,0)))))
+
+Affichage - CA HT =
+COALESCE([CA HT],0)
+
+Affichage - documents =
+COALESCE([Nombre de ventes],0)
+
+Affichage - quantite =
+COALESCE([Quantite vendue],0)
+
+Affichage - achats =
+COALESCE([Achats HT],0)
+
+Affichage - quantite achats =
+COALESCE([Quantite achetee],0)
+
+Affichage - documents achats =
+COALESCE([Nombre factures fournisseurs],0)
+
+Affichage - fournisseurs =
+COALESCE([Fournisseurs actifs achats],0)
+
+Affichage - paiements =
+COALESCE([Nombre de paiements],0)
+
+Affichage - difference flux =
+COALESCE([Tresorerie nette],0)
+
+Affichage - clients identifies =
+COALESCE([Clients actifs],0)
+
+Affichage - panier HT =
+VAR Valeur = [Panier moyen]
+RETURN IF(ISBLANK(Valeur),"—",FORMAT(Valeur,"#,0.00 €","fr-FR"))
+
+Affichage - marge =
+VAR Valeur = [Marge HT]
+RETURN IF(ISBLANK(Valeur),"—",FORMAT(Valeur,"#,0.00 €","fr-FR"))
+
+Affichage - couverture cout =
+IF(NOT([Filtre - ventes]>0),"—",FORMAT(COALESCE([Couverture cout],0),"0.0%","fr-FR"))
+
+Affichage - clients recurrents =
+IF(NOT([Clients actifs]>0),"—",FORMAT([Clients identifies - plusieurs achats],"#,0","fr-FR"))
+
+Affichage - cohortes =
+IF(NOT([Clients actifs]>0),"Aucun client identifié dans cette sélection.",
+    "Clients identifiés • documents distincts dans la période")
+
+Affichage - mois clients =
+IF(NOT([Clients actifs]>0),"Aucun client identifié dans cette sélection."," ")
+
+Affichage - stock contexte =
+IF(NOT([Filtre - stock]>0),"Aucun produit en stock pour ces filtres.",
+    "Date du relevé inconnue • " & FORMAT([Stock - statuts inconnus],"#,0","fr-FR") & " produit(s) à vérifier")
+
+Affichage - stock detail =
+VAR Fin = [Derniere date ventes]
+RETURN IF(ISFILTERED(fait_stock_actuel[Etat du stock]),
+    "État sélectionné : " & SELECTEDVALUE(fait_stock_actuel[Etat du stock],"plusieurs états") &
+    " · ventes sur 90 jours au " & FORMAT(Fin,"dd/MM/yyyy","fr-FR"),
+    "Ventes sur 90 jours au " & FORMAT(Fin,"dd/MM/yyyy","fr-FR"))
+
+Affichage - paiements contexte =
+VAR TotalPeriode = CALCULATE([Montant encaisse], REMOVEFILTERS(dim_paiement))
+VAR SansMode = CALCULATE(CALCULATE([Montant encaisse], dim_paiement[PaymentMode_Id] <= 0),
+    REMOVEFILTERS(dim_paiement))
+RETURN SWITCH(TRUE(), NOT([Filtre - paiements]>0),"Aucun paiement pour ces filtres.",
+    NOT(TotalPeriode>0),"Aucun encaissement client sur la période.",
+    FORMAT(DIVIDE(SansMode,TotalPeriode),"0.0%","fr-FR") & " des encaissements de la période sans mode renseigné")
+
+Affichage - moyens encaisses =
+IF(NOT([Filtre - encaissements]>0),"Aucun encaissement client pour ces filtres."," ")
+
+Filtre - reglements fournisseur =
+COALESCE([Filtre - achats],0)+COALESCE([Filtre - decaissements],0)
+
+Filtre - reglements periode =
+COALESCE([Filtre - encaissements],0)+[Filtre - reglements fournisseur]
+
+Affichage - detail reglements clients =
+IF(NOT([Filtre - encaissements]>0),"Aucun encaissement client pour ces filtres.",
+    "Date d’encaissement · référence déclarée dans la source")
+
+Affichage - detail reglements fournisseurs =
+IF(NOT([Filtre - decaissements]>0),"Aucun paiement fournisseur pour ces filtres.",
+    "Référence déclarée · ne confirme pas le solde d’une facture")
+
+Affichage - ventes contexte =
+IF(NOT([Filtre - ventes]>0),"Aucune vente pour ces filtres.","Le chiffre d’affaires inclut les ventes anonymes.")
+
+Affichage - achats contexte =
+IF(NOT([Filtre - achats]>0),"Aucun achat pour ces filtres."," ")
+
+Affichage - commercial contexte =
+SWITCH(TRUE(), NOT([Filtre - ventes]>0),"Aucune vente pour ces filtres.",
+    [Couverture cout]=0,"Coût inconnu : marge indisponible pour ces ventes."," ")
+
+Commercial - CA HT tendance =
+VAR DatesSelectionnees = ALLSELECTED(dim_temps)
+VAR NombreMois = COUNTROWS(SUMMARIZE(DatesSelectionnees, dim_temps[AnneeMois]))
+VAR DateAxe = MAX(dim_temps[Date])
+VAR MoisAxe = MAX(dim_temps[AnneeMois])
+VAR DatesDuMois = FILTER(DatesSelectionnees, dim_temps[AnneeMois] = MoisAxe)
+VAR DebutDuMoisSelectionne = MINX(DatesDuMois, dim_temps[Date])
+RETURN
+    IF(
+        NombreMois = 1,
+        [CA HT],
+        IF(
+            DateAxe = DebutDuMoisSelectionne,
+            CALCULATE([CA HT], REMOVEFILTERS(dim_temps), DatesDuMois)
+        )
+    )
+
+Commercial - marge HT tendance =
+VAR DatesSelectionnees = ALLSELECTED(dim_temps)
+VAR NombreMois = COUNTROWS(SUMMARIZE(DatesSelectionnees, dim_temps[AnneeMois]))
+VAR DateAxe = MAX(dim_temps[Date])
+VAR MoisAxe = MAX(dim_temps[AnneeMois])
+VAR DatesDuMois = FILTER(DatesSelectionnees, dim_temps[AnneeMois] = MoisAxe)
+VAR DebutDuMoisSelectionne = MINX(DatesDuMois, dim_temps[Date])
+RETURN
+    IF(
+        NombreMois = 1,
+        [Marge HT],
+        IF(
+            DateAxe = DebutDuMoisSelectionne,
+            CALCULATE([Marge HT], REMOVEFILTERS(dim_temps), DatesDuMois)
+        )
+    )
+
+Commercial - titre tendance =
+"Chiffre d’affaires et marge HT" & IF(HASONEVALUE(dim_temps[AnneeMois]), " par jour", " par mois")

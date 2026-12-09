@@ -3,7 +3,7 @@
   "name": "eba86850c64e5c9c8db6",
   "position": {
     "x": 556,
-    "y": 188,
+    "y": 224,
     "z": 8000,
     "height": 104,
     "width": 296,
@@ -23,11 +23,12 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Montant paye aux fournisseurs"
+                  "Property": "Paiements fournisseurs affiches"
                 }
               },
-              "queryRef": "Mesures.Montant paye aux fournisseurs",
-              "nativeQueryRef": "Montant paye aux fournisseurs"
+              "queryRef": "Mesures.Paiements fournisseurs affiches",
+              "nativeQueryRef": "Paiements fournisseurs TTC (€)",
+              "displayName": "Paiements fournisseurs TTC (€)"
             }
           ]
         }
@@ -42,7 +43,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#17263D'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -51,7 +52,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "24D"
+                  "Value": "25D"
                 }
               }
             },
@@ -107,7 +108,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Paiements fournisseurs (€)'"
+                  "Value": "'Paiements fournisseurs TTC (€)'"
                 }
               }
             },
@@ -116,7 +117,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#625D52'"
+                      "Value": "'#F1F5FF'"
                     }
                   }
                 }
@@ -152,7 +153,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -161,7 +162,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFCF7'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -183,7 +184,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -192,7 +193,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D4C5B2'"
+                      "Value": "'#DADFE6'"
                     }
                   }
                 }
@@ -201,7 +202,41 @@
             "radius": {
               "expr": {
                 "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
                   "Value": "10D"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
                 }
               }
             }

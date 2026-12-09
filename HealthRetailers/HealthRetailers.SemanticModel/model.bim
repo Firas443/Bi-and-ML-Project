@@ -856,7 +856,7 @@
           {
             "name": "Type reference",
             "dataType": "string",
-            "expression": "IF(ISBLANK(fait_decaissements[Document_Id]), \"Sans référence\", \"Avec référence\")",
+            "expression": "IF(fait_decaissements[Document_Id] > 0, \"Avec référence\", \"Sans référence\")",
             "lineageTag": "c6b80876-5015-4394-b880-95da07463465",
             "type": "calculated"
           }
@@ -958,7 +958,7 @@
           {
             "name": "Reference lisible",
             "dataType": "string",
-            "expression": "IF(ISBLANK(fait_encaissements[Document_Id]), \"Sans référence\", \"Document \" & FORMAT(fait_encaissements[Document_Id], \"0\"))",
+            "expression": "IF(fait_encaissements[Document_Id] > 0, \"Document \" & FORMAT(fait_encaissements[Document_Id],\"0\"), \"Sans référence\")",
             "lineageTag": "7283d38c-a337-4729-87ee-b712a6ef40c7",
             "type": "calculated"
           }
@@ -1360,7 +1360,10 @@
           {
             "name": "Produits en rupture",
             "displayFolder": "03 Stock",
-            "expression": "CALCULATE(DISTINCTCOUNT(fait_stock_actuel[Product_Id]), KEEPFILTERS(fait_stock_actuel[QuantiteActuelle] = 0))",
+            "expression": [
+              "CALCULATE(DISTINCTCOUNT(fait_stock_actuel[Product_Id]),",
+              "    KEEPFILTERS(fait_stock_actuel[QuantiteActuelle] == 0))"
+            ],
             "formatString": "#,0",
             "lineageTag": "6426cd37-5985-488f-b4ee-b939d7de52b6"
           },
@@ -1439,14 +1442,14 @@
           {
             "name": "Encaissements non affectes",
             "displayFolder": "07 Qualite",
-            "expression": "CALCULATE([Montant encaisse], KEEPFILTERS(ISBLANK(fait_encaissements[Document_Id])))",
+            "expression": "CALCULATE([Montant encaisse], KEEPFILTERS(fait_encaissements[Document_Id] <= 0))",
             "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
             "lineageTag": "3e31a0ef-a1d5-4eab-a18a-c1ee08d903ed"
           },
           {
             "name": "Decaissements non affectes",
             "displayFolder": "07 Qualite",
-            "expression": "CALCULATE([Montant paye aux fournisseurs], KEEPFILTERS(ISBLANK(fait_decaissements[Document_Id])))",
+            "expression": "CALCULATE([Montant paye aux fournisseurs], KEEPFILTERS(fait_decaissements[Document_Id] <= 0))",
             "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
             "lineageTag": "31dc0bd7-c092-4ab6-add5-c13dcd300beb"
           },
@@ -1529,7 +1532,7 @@
           {
             "name": "Titre tendance paiements",
             "displayFolder": "08 Tendances adaptatives",
-            "expression": "\"Flux de trésorerie\" & IF(HASONEVALUE(dim_temps[AnneeMois]), \" par jour\", \" par mois\")",
+            "expression": "\"Flux enregistrés TTC\" & IF(HASONEVALUE(dim_temps[AnneeMois]), \" par jour\", \" par mois\")",
             "isHidden": true,
             "lineageTag": "6be0cf1d-245e-4ba0-8a43-4184f7395ae9"
           },
@@ -1608,8 +1611,9 @@
             "displayFolder": "03 Stock - Affichage",
             "expression": [
               "VAR Lignes = COUNTROWS(fait_stock_actuel)",
-              "VAR Connues = COUNT(fait_stock_actuel[QuantiteActuelle])",
-              "RETURN IF(COALESCE(Lignes, 0) = 0 || Connues <> Lignes, \"Inconnu\", FORMAT(COALESCE([Stock disponible], 0), \"#,0.00\"))"
+              "VAR Relevees = COUNT(fait_stock_actuel[QuantiteActuelle])",
+              "RETURN SWITCH(TRUE(), NOT(Lignes>0), \"—\", Relevees<>Lignes, \"Inconnu\",",
+              "    FORMAT(COALESCE([Stock disponible],0),\"#,0.00\",\"fr-FR\"))"
             ],
             "lineageTag": "b5694968-c781-4a24-916e-3758d47d062b"
           },
@@ -1626,20 +1630,15 @@
           {
             "name": "Stock - rupture affichee",
             "displayFolder": "03 Stock - Affichage",
-            "expression": [
-              "VAR Lignes = COUNTROWS(fait_stock_actuel)",
-              "RETURN IF(COALESCE(Lignes, 0) = 0 || COUNT(fait_stock_actuel[QuantiteActuelle]) <> Lignes,",
-              "    \"Inconnu\", FORMAT(COALESCE([Produits en rupture], 0), \"#,0\"))"
-            ],
+            "expression": "IF(NOT([Filtre - stock]>0),\"—\", FORMAT(COALESCE([Produits en rupture],0),\"#,0\",\"fr-FR\"))",
             "lineageTag": "1bf27af0-cab2-4fc1-9486-1489b83c2748"
           },
           {
             "name": "Stock - statuts inconnus",
             "displayFolder": "03 Stock - Affichage",
             "expression": [
-              "COALESCE(COUNTROWS(FILTER(fait_stock_actuel,",
-              "    ISBLANK(fait_stock_actuel[QuantiteActuelle]) ||",
-              "    (fait_stock_actuel[QuantiteActuelle] > 0 && ISBLANK(fait_stock_actuel[QuantiteAlerte])))), 0)"
+              "COALESCE(CALCULATE(COUNTROWS(fait_stock_actuel),",
+              "    KEEPFILTERS(fait_stock_actuel[Etat du stock]=\"À vérifier\")),0)"
             ],
             "formatString": "#,0",
             "isHidden": true,
@@ -1663,17 +1662,15 @@
             "name": "Stock - faible carte",
             "displayFolder": "03 Stock - Affichage",
             "expression": [
-              "VAR Inconnus = [Stock - statuts inconnus]",
-              "VAR Confirmes = COALESCE([Produits en stock faible], 0)",
-              "RETURN IF(COALESCE(COUNTROWS(fait_stock_actuel), 0) = 0 || (Inconnus > 0 && Confirmes = 0), \"Inconnu\",",
-              "    FORMAT(Confirmes, \"#,0\") & IF(Inconnus > 0, \" connus\", \"\"))"
+              "IF(NOT([Filtre - stock]>0),\"—\",",
+              "    FORMAT(COALESCE([Produits en stock faible],0),\"#,0\",\"fr-FR\"))"
             ],
             "lineageTag": "2eefead1-6acc-4bb8-9fce-96f5fb1c66dc"
           },
           {
             "name": "Stock - seuils manquants affiches",
             "displayFolder": "03 Stock - Affichage",
-            "expression": "FORMAT(COALESCE([Produits sans seuil], 0), \"#,0\")",
+            "expression": "IF(NOT([Filtre - stock]>0),\"—\",FORMAT(COALESCE([Produits sans seuil],0),\"#,0\",\"fr-FR\"))",
             "lineageTag": "15676565-fa19-4b00-a736-877acb9e22ee"
           },
           {
@@ -1773,7 +1770,10 @@
           {
             "name": "Part des achats fournisseur",
             "displayFolder": "09 Lecture du commerce",
-            "expression": "DIVIDE([Achats HT], CALCULATE([Achats HT], ALLSELECTED(dim_fournisseur[FournisseurAffichage])))",
+            "expression": [
+              "VAR Total = CALCULATE([Achats HT], REMOVEFILTERS(dim_fournisseur))",
+              "RETURN IF(Total>0,DIVIDE([Achats HT],Total))"
+            ],
             "formatString": "0.0%",
             "lineageTag": "70e11b26-011f-46f2-9333-462188b8bc1a"
           },
@@ -1936,14 +1936,14 @@
           {
             "name": "Encaissements avec reference",
             "displayFolder": "09 Lecture du commerce",
-            "expression": "CALCULATE([Montant encaisse], KEEPFILTERS(NOT ISBLANK(fait_encaissements[Document_Id])))",
+            "expression": "CALCULATE([Montant encaisse], KEEPFILTERS(fait_encaissements[Document_Id] > 0))",
             "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
             "lineageTag": "f3b18458-1620-4fdc-aa60-7c2a2dfd2d89"
           },
           {
             "name": "Paiements fournisseurs avec reference",
             "displayFolder": "09 Lecture du commerce",
-            "expression": "CALCULATE([Montant paye aux fournisseurs], KEEPFILTERS(NOT ISBLANK(fait_decaissements[Document_Id])))",
+            "expression": "CALCULATE([Montant paye aux fournisseurs], KEEPFILTERS(fait_decaissements[Document_Id] > 0))",
             "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
             "lineageTag": "8f1b4894-7a58-459c-b1c3-0e4a2fbf46fc"
           },
@@ -2010,11 +2010,17 @@
             "name": "Lecture - achats",
             "displayFolder": "09 Lecture du commerce",
             "expression": [
-              "VAR Liste = ADDCOLUMNS(ALLSELECTED(dim_fournisseur[FournisseurAffichage]), \"Montant\", [Achats HT])",
-              "VAR Cinq = TOPN(5, Liste, [Montant], DESC, dim_fournisseur[FournisseurAffichage], ASC)",
-              "RETURN IF(ISBLANK([Achats HT]), \"Aucun achat pour ces filtres.\",",
-              "FORMAT([Fournisseurs actifs achats], \"#,0\") & \" fournisseurs actifs. Les 5 premiers représentent \" &",
-              "FORMAT(DIVIDE(SUMX(Cinq,[Montant]),[Achats HT]), \"0.0%\") & \" des achats sélectionnés.\")"
+              "VAR Liste = FILTER(ADDCOLUMNS(ALLSELECTED(dim_fournisseur[FournisseurAffichage]),",
+              "    \"Net\", [Achats HT]), [Filtre - achats]>0)",
+              "VAR Nombre = [Fournisseurs actifs achats]",
+              "VAR Total = [Achats HT]",
+              "VAR Haut = TOPN(5,Liste,[Net],DESC,dim_fournisseur[FournisseurAffichage],ASC)",
+              "VAR TousPositifs = NOT(COUNTROWS(FILTER(Liste,[Net]<0))>0)",
+              "RETURN SWITCH(TRUE(), NOT([Filtre - achats]>0), \"Aucun achat pour ces filtres.\",",
+              "    NOT(Total>0) || NOT(TousPositifs), \"Achats nets d’avoirs • part des 5 premiers non pertinente pour cette sélection.\",",
+              "    Nombre = 1, \"1 fournisseur sélectionné • achats nets d’avoirs.\",",
+              "    FORMAT(Nombre,\"#,0\",\"fr-FR\") & \" fournisseurs dans la sélection • les 5 premiers représentent \" &",
+              "    FORMAT(DIVIDE(SUMX(Haut,[Net]),Total),\"0.0%\",\"fr-FR\") & \" des achats nets sélectionnés.\")"
             ],
             "formatString": "@",
             "lineageTag": "f1f8e9a1-2a71-4e1a-a712-e6ca6c317c4e"
@@ -2023,9 +2029,12 @@
             "name": "Lecture - reglements",
             "displayFolder": "09 Lecture du commerce",
             "expression": [
-              "IF(COALESCE([Encaissements non affectes],0)+COALESCE([Decaissements non affectes],0)>0,",
-              "\"Des paiements sont sans référence. Vérifiez à quels documents ils correspondent avant de conclure sur les règlements.\",",
-              "\"Les paiements sélectionnés ont une référence. Vérifiez les documents associés avant de conclure sur les règlements.\")"
+              "SWITCH(TRUE(),",
+              "    NOT([Filtre - reglements periode]>0),\"Aucun document ni paiement pour ces filtres.\",",
+              "    NOT([Filtre - encaissements]>0) && NOT([Filtre - decaissements]>0),\"Aucun paiement enregistré pour ces filtres.\",",
+              "    NOT([Filtre - encaissements]>0),\"Aucun encaissement client pour ces filtres.\",",
+              "    NOT([Filtre - decaissements]>0),\"Aucun paiement fournisseur pour ces filtres.\",",
+              "    \"Références déclarées · affectation à vérifier dans les pièces sources\")"
             ],
             "formatString": "@",
             "lineageTag": "ca410529-c3c8-496e-9958-215fc5cf6632"
@@ -2080,6 +2089,627 @@
             "expression": "COALESCE([Decaissements non affectes],0)",
             "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
             "lineageTag": "5a5f3dd1-7684-4f4d-b4b0-cda9710a6022"
+          },
+          {
+            "name": "Synthese - premier mois complet",
+            "displayFolder": "01 Synthèse",
+            "expression": [
+              "VAR Debut = [Synthese - premier jour charge]",
+              "RETURN IF(NOT ISBLANK(Debut), IF(DAY(Debut)=1, Debut, EOMONTH(Debut,0)+1))"
+            ],
+            "formatString": "dd/MM/yyyy",
+            "isHidden": true,
+            "lineageTag": "00062aa2-43b0-4510-addf-1265057199d9"
+          },
+          {
+            "name": "Synthese - dernier mois complet",
+            "displayFolder": "01 Synthèse",
+            "expression": [
+              "VAR Fin = [Derniere date ventes]",
+              "RETURN IF(NOT ISBLANK(Fin), IF(Fin=EOMONTH(Fin,0), EOMONTH(Fin,-1)+1, EOMONTH(Fin,-2)+1))"
+            ],
+            "formatString": "dd/MM/yyyy",
+            "isHidden": true,
+            "lineageTag": "7e0ff207-1167-4eec-8886-2becc9deb71b"
+          },
+          {
+            "name": "Synthese - mois disponible",
+            "displayFolder": "01 Synthèse",
+            "expression": [
+              "VAR Mois = MIN(dim_temps[Date])",
+              "RETURN INT(HASONEVALUE(dim_temps[AnneeMois]) &&",
+              "    Mois >= [Synthese - premier mois complet] && Mois <= [Synthese - dernier mois complet])"
+            ],
+            "formatString": "#,0",
+            "isHidden": true,
+            "lineageTag": "b58441b8-e080-4ea0-9615-4bfa21f124b7"
+          },
+          {
+            "name": "Synthese - mois choisi",
+            "displayFolder": "01 Synthèse",
+            "expression": [
+              "VAR Mois = MIN(dim_temps[Date])",
+              "RETURN IF([Synthese - mois disponible] = 1 && ISFILTERED(dim_temps), Mois)"
+            ],
+            "formatString": "dd/MM/yyyy",
+            "isHidden": true,
+            "lineageTag": "3fd8bfe9-1632-4d4b-90fd-ce71d94abe32"
+          },
+          {
+            "name": "Synthese - periode affichee",
+            "displayFolder": "01 Synthèse",
+            "expression": [
+              "VAR Annee = [Synthese - annee choisie]",
+              "VAR Mois = [Synthese - mois choisi]",
+              "VAR Libelle = FORMAT(Mois,\"mmmm yyyy\",\"fr-FR\")",
+              "RETURN SWITCH(TRUE(), NOT ISBLANK(Annee), FORMAT(Annee,\"0\"),",
+              "    NOT ISBLANK(Mois), UPPER(LEFT(Libelle,1)) & MID(Libelle,2,LEN(Libelle)),",
+              "    ISFILTERED(dim_temps), \"Périodes sélectionnées\", \"Historique complet\")"
+            ],
+            "isHidden": true,
+            "lineageTag": "4d76b77b-0340-4514-acd8-3049ffe09aca"
+          },
+          {
+            "name": "Synthese - historique au",
+            "displayFolder": "01 Synthèse",
+            "expression": [
+              "VAR Fin = [Derniere date ventes]",
+              "VAR Annee = [Synthese - annee choisie]",
+              "VAR DebutCouvert = MAX([Synthese - premier jour charge],[Synthese - debut periode])",
+              "VAR FinCouverte = MIN(Fin,[Synthese - fin periode])",
+              "RETURN IF(NOT ISBLANK(Fin),",
+              "    IF(ISBLANK(Annee), \"Historique des ventes jusqu’au \" & FORMAT(Fin,\"dd/MM/yyyy\",\"fr-FR\"),",
+              "        \"Données du \" & FORMAT(DebutCouvert,\"dd/MM/yyyy\",\"fr-FR\") &",
+              "        \" au \" & FORMAT(FinCouverte,\"dd/MM/yyyy\",\"fr-FR\")))"
+            ],
+            "isHidden": true,
+            "lineageTag": "ab94665f-d8b8-448e-9eb2-7ece11848007"
+          },
+          {
+            "name": "Synthese - CA HT",
+            "displayFolder": "01 Synthèse",
+            "expression": "[CA HT]",
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
+            "isHidden": true,
+            "lineageTag": "52165b01-d9dd-493a-9a79-928af90f3d36"
+          },
+          {
+            "name": "Synthese - documents",
+            "displayFolder": "01 Synthèse",
+            "expression": "[Nombre de ventes]",
+            "formatString": "#,0",
+            "isHidden": true,
+            "lineageTag": "2cce9f86-9605-4416-bc08-62fde26b94de"
+          },
+          {
+            "name": "Synthese - panier HT",
+            "displayFolder": "01 Synthèse",
+            "expression": "[Panier moyen]",
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
+            "isHidden": true,
+            "lineageTag": "700c33c4-b459-41d6-9bf8-ad5d5266418a"
+          },
+          {
+            "name": "Synthese - comparaison CA",
+            "displayFolder": "01 Synthèse",
+            "expression": [
+              "VAR Avant = [Synthese - debut comparaison]",
+              "VAR ValeurAvant = [Synthese - CA precedent comparable]",
+              "VAR Valeur = [CA HT]",
+              "VAR EstAnnuel = NOT ISBLANK([Synthese - annee choisie])",
+              "RETURN SWITCH(TRUE(),",
+              "    NOT([Filtre - ventes]>0),\"Aucune vente pour ces filtres\",",
+              "    ValeurAvant>0, FORMAT(DIVIDE(Valeur-ValeurAvant,ValeurAvant),\"+0.0 %;-0.0 %;0.0 %\",\"fr-FR\") &",
+              "        \" vs \" & IF(EstAnnuel,FORMAT(Avant,\"yyyy\",\"fr-FR\"),FORMAT(Avant,\"mmmm yyyy\",\"fr-FR\")),",
+              "    EstAnnuel,\"Année non comparable\",",
+              "    NOT ISBLANK([Synthese - mois choisi]),\"Comparaison indisponible\",",
+              "    \"Total des périodes affichées\")"
+            ],
+            "isHidden": true,
+            "lineageTag": "3a6117e2-b06f-4cc3-9d23-27ed148c2a19"
+          },
+          {
+            "name": "Synthese - CA tendance",
+            "displayFolder": "01 Synthèse",
+            "expression": [
+              "VAR Mois = SELECTEDVALUE('Mois de tendance'[Debut])",
+              "VAR Choisi = [Synthese - mois choisi]",
+              "VAR Debut = IF(NOT ISBLANK(Choisi),MAX(EDATE(Choisi,-5),[Synthese - premier mois complet]))",
+              "RETURN IF(NOT ISBLANK(Mois), IF(NOT ISBLANK(Choisi),",
+              "    IF(Mois >= Debut && Mois <= Choisi,",
+              "        CALCULATE([CA HT],REMOVEFILTERS(dim_temps),DATESBETWEEN(dim_temps[Date],Mois,EOMONTH(Mois,0)))),",
+              "    CALCULATE([CA HT],KEEPFILTERS(TREATAS({FORMAT(Mois,\"yyyy-MM\")},dim_temps[AnneeMois])))))"
+            ],
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
+            "isHidden": true,
+            "lineageTag": "47fc38b2-2950-4d1b-9f75-830cfe02bd4d"
+          },
+          {
+            "name": "Synthese - CA mois repere",
+            "displayFolder": "01 Synthèse",
+            "expression": [
+              "IF(ISBLANK([Synthese - annee choisie]) &&",
+              "    SELECTEDVALUE('Mois de tendance'[Debut]) = [Synthese - mois choisi], [Synthese - CA tendance])"
+            ],
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
+            "isHidden": true,
+            "lineageTag": "b7d178c4-929b-4816-8ce3-0d6e5815a1cf"
+          },
+          {
+            "name": "Synthese - minimum axe CA",
+            "description": "Borne basse du graphique de synthèse, à zéro sauf si un mois affiché présente un chiffre d’affaires négatif.",
+            "displayFolder": "01 Synthèse",
+            "expression": "MIN(0, MINX(VALUES('Mois de tendance'[Debut]), [Synthese - CA tendance]))",
+            "isHidden": true,
+            "lineageTag": "382cdc06-d60c-4d1e-beda-7f0b3aa84e00"
+          },
+          {
+            "name": "Synthese - titre tendance",
+            "displayFolder": "01 Synthèse",
+            "expression": [
+              "VAR Annee = [Synthese - annee choisie]",
+              "VAR Mois = [Synthese - mois choisi]",
+              "VAR Premier = IF(NOT ISBLANK(Mois), MAX(EDATE(Mois,-5),[Synthese - premier mois complet]))",
+              "VAR Nb = IF(NOT ISBLANK(Premier), DATEDIFF(Premier,Mois,MONTH)+1)",
+              "RETURN IF(NOT ISBLANK(Annee),\"Chiffre d’affaires HT par mois · \" & FORMAT(Annee,\"0\"),",
+              "    IF(NOT ISBLANK(Mois), \"Chiffre d’affaires HT · \" & Nb & \" mois\" &",
+              "        \" jusqu’à \" & FORMAT(Mois,\"mmmm yyyy\",\"fr-FR\"), \"Chiffre d’affaires HT par mois\"))"
+            ],
+            "isHidden": true,
+            "lineageTag": "4784d6b7-dfbb-4a4f-a010-12685d6e32dc"
+          },
+          {
+            "name": "Synthese - variation famille",
+            "displayFolder": "01 Synthèse",
+            "expression": [
+              "VAR Actuel = [Synthese - CA HT]",
+              "VAR Avant = [Synthese - CA precedent comparable]",
+              "VAR Valeur = IF(NOT ISBLANK([Synthese - debut comparaison]),",
+              "    COALESCE(Actuel,0) - COALESCE(Avant,0), Actuel)",
+              "RETURN IF(Valeur <> 0, Valeur)"
+            ],
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
+            "isHidden": true,
+            "lineageTag": "f51db37f-f48d-48e3-83de-296f9d53fdc0"
+          },
+          {
+            "name": "Synthese - ampleur famille",
+            "displayFolder": "01 Synthèse",
+            "expression": [
+              "VAR Variation = [Synthese - variation famille]",
+              "RETURN IF(NOT ISBLANK(Variation), ABS(Variation))"
+            ],
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
+            "isHidden": true,
+            "lineageTag": "477e4aa5-3751-4928-999f-45b2a8015cc9"
+          },
+          {
+            "name": "Synthese - famille principale",
+            "displayFolder": "01 Synthèse",
+            "expression": [
+              "VAR Impact = [Synthese - ampleur famille]",
+              "RETURN IF(NOT ISBLANK(Impact), INT(RANKX(",
+              "    ALLSELECTED(dim_produit[FamilleAffichage]), [Synthese - ampleur famille], Impact, DESC, DENSE) <= 5), 0)"
+            ],
+            "formatString": "#,0",
+            "isHidden": true,
+            "lineageTag": "99e5a80f-fe5d-47b6-95b1-f129954c508e"
+          },
+          {
+            "name": "Synthese - famille hausse",
+            "displayFolder": "01 Synthèse",
+            "expression": [
+              "VAR Variation = [Synthese - variation famille]",
+              "RETURN IF(Variation > 0, Variation)"
+            ],
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
+            "isHidden": true,
+            "lineageTag": "10c8546b-b2b6-41b0-a0ef-b6d283cbf371"
+          },
+          {
+            "name": "Synthese - famille baisse",
+            "displayFolder": "01 Synthèse",
+            "expression": [
+              "VAR Variation = [Synthese - variation famille]",
+              "RETURN IF(Variation < 0, Variation)"
+            ],
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
+            "isHidden": true,
+            "lineageTag": "4f32b1ac-1aaf-4f8b-a887-8615049bc1f1"
+          },
+          {
+            "name": "Synthese - titre familles",
+            "displayFolder": "01 Synthèse",
+            "expression": [
+              "IF(NOT ISBLANK([Synthese - debut comparaison]),",
+              "    \"Variation du CA HT par famille\", \"Chiffre d’affaires HT par famille\")"
+            ],
+            "isHidden": true,
+            "lineageTag": "f3815ffe-1960-4f91-9a3e-06fd863bff97"
+          },
+          {
+            "name": "Synthese - sous-titre familles",
+            "displayFolder": "01 Synthèse",
+            "expression": [
+              "VAR Avant = [Synthese - debut comparaison]",
+              "VAR EstAnnuel = NOT ISBLANK([Synthese - annee choisie])",
+              "RETURN IF(NOT ISBLANK(Avant),",
+              "    \"Écart vs \" & IF(EstAnnuel,FORMAT(Avant,\"yyyy\",\"fr-FR\"),FORMAT(Avant,\"mmmm yyyy\",\"fr-FR\")) & \" · € HT\",",
+              "    \"Ventes de la période sélectionnée · € HT\")"
+            ],
+            "isHidden": true,
+            "lineageTag": "3ba92f11-9243-4477-9398-ad4fa7f46a82"
+          },
+          {
+            "name": "Synthese - premier jour charge",
+            "displayFolder": "01 Synthèse",
+            "expression": "MINX(ALL(fait_ventes), RELATED(dim_temps[Date]))",
+            "formatString": "dd/MM/yyyy",
+            "isHidden": true,
+            "lineageTag": "6a13c808-d444-4550-a8df-bb5ff14ec44a"
+          },
+          {
+            "name": "Synthese - periode disponible",
+            "displayFolder": "01 Synthèse",
+            "expression": [
+              "IF(HASONEVALUE(dim_temps[AnneeMois]), [Synthese - mois disponible],",
+              "    INT(HASONEVALUE(dim_temps[Annee]) && COUNTROWS(fait_ventes)>0))"
+            ],
+            "formatString": "#,0",
+            "isHidden": true,
+            "lineageTag": "8a210f9f-c3d8-4a41-94ae-a1054e0feb67"
+          },
+          {
+            "name": "Synthese - annee choisie",
+            "displayFolder": "01 Synthèse",
+            "expression": [
+              "IF(ISFILTERED(dim_temps[Annee]) && NOT ISFILTERED(dim_temps[AnneeMois]) &&",
+              "    HASONEVALUE(dim_temps[Annee]), SELECTEDVALUE(dim_temps[Annee]))"
+            ],
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "d654e9dc-0d0e-45ea-890a-ad546d246a2e"
+          },
+          {
+            "name": "Synthese - debut periode",
+            "displayFolder": "01 Synthèse",
+            "expression": [
+              "VAR Annee = [Synthese - annee choisie]",
+              "RETURN IF(ISBLANK(Annee), [Synthese - mois choisi], DATE(Annee,1,1))"
+            ],
+            "formatString": "dd/MM/yyyy",
+            "isHidden": true,
+            "lineageTag": "5d6bdcfa-2875-4ffc-87be-d79859253616"
+          },
+          {
+            "name": "Synthese - fin periode",
+            "displayFolder": "01 Synthèse",
+            "expression": [
+              "VAR Annee = [Synthese - annee choisie]",
+              "VAR Mois = [Synthese - mois choisi]",
+              "RETURN IF(NOT ISBLANK(Annee), DATE(Annee,12,31), IF(NOT ISBLANK(Mois), EOMONTH(Mois,0)))"
+            ],
+            "formatString": "dd/MM/yyyy",
+            "isHidden": true,
+            "lineageTag": "9fcce9d0-fa9b-49f1-a10b-499d0a5f1322"
+          },
+          {
+            "name": "Synthese - debut comparaison",
+            "displayFolder": "01 Synthèse",
+            "expression": [
+              "VAR Mois = [Synthese - mois choisi]",
+              "VAR Annee = [Synthese - annee choisie]",
+              "VAR Debut = [Synthese - debut periode]",
+              "VAR Precedent = IF(NOT ISBLANK(Debut), EDATE(Debut, IF(ISBLANK(Annee),-1,-12)))",
+              "RETURN IF((NOT ISBLANK(Mois) || NOT ISBLANK(Annee)) &&",
+              "    NOT ISBLANK(Precedent) && Precedent >= [Synthese - premier jour charge] &&",
+              "    [Synthese - fin periode] <= [Derniere date ventes], Precedent)"
+            ],
+            "formatString": "dd/MM/yyyy",
+            "isHidden": true,
+            "lineageTag": "7535eb47-9dbf-4f35-881c-34d95db9ba3b"
+          },
+          {
+            "name": "Synthese - CA precedent comparable",
+            "displayFolder": "01 Synthèse",
+            "expression": [
+              "VAR Avant = [Synthese - debut comparaison]",
+              "VAR EstAnnuel = NOT ISBLANK([Synthese - annee choisie])",
+              "RETURN IF(NOT ISBLANK(Avant), CALCULATE([CA HT], REMOVEFILTERS(dim_temps),",
+              "    DATESBETWEEN(dim_temps[Date], Avant, EOMONTH(Avant,IF(EstAnnuel,11,0)))))"
+            ],
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
+            "isHidden": true,
+            "lineageTag": "c8dda313-b6ba-4a10-801a-a3c1a3be51f6"
+          },
+          {
+            "name": "Affichage - CA HT",
+            "displayFolder": "Affichage et filtres",
+            "expression": "COALESCE([CA HT],0)",
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
+            "isHidden": true,
+            "lineageTag": "87b623f6-ec2c-4ba2-a07d-4edcb81ba102"
+          },
+          {
+            "name": "Affichage - documents",
+            "displayFolder": "Affichage et filtres",
+            "expression": "COALESCE([Nombre de ventes],0)",
+            "formatString": "#,0",
+            "isHidden": true,
+            "lineageTag": "fd82a332-b858-41a7-b129-860de3ac3146"
+          },
+          {
+            "name": "Affichage - quantite",
+            "displayFolder": "Affichage et filtres",
+            "expression": "COALESCE([Quantite vendue],0)",
+            "formatString": "#,0",
+            "isHidden": true,
+            "lineageTag": "d1d5a1ee-fb50-442e-82bd-c2edd077a545"
+          },
+          {
+            "name": "Affichage - achats",
+            "displayFolder": "Affichage et filtres",
+            "expression": "COALESCE([Achats HT],0)",
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
+            "isHidden": true,
+            "lineageTag": "d8b0f932-4aad-42bc-aa01-9ff6a50e36c3"
+          },
+          {
+            "name": "Affichage - quantite achats",
+            "displayFolder": "Affichage et filtres",
+            "expression": "COALESCE([Quantite achetee],0)",
+            "formatString": "#,0",
+            "isHidden": true,
+            "lineageTag": "dc0da9b7-4c26-4193-ba34-073dd72d16e3"
+          },
+          {
+            "name": "Affichage - documents achats",
+            "displayFolder": "Affichage et filtres",
+            "expression": "COALESCE([Nombre factures fournisseurs],0)",
+            "formatString": "#,0",
+            "isHidden": true,
+            "lineageTag": "78f5c217-fa12-43e5-83b0-98a1230f6988"
+          },
+          {
+            "name": "Affichage - fournisseurs",
+            "displayFolder": "Affichage et filtres",
+            "expression": "COALESCE([Fournisseurs actifs achats],0)",
+            "formatString": "#,0",
+            "isHidden": true,
+            "lineageTag": "4dc1381a-588b-4b5a-8602-f31c8f2742d9"
+          },
+          {
+            "name": "Affichage - paiements",
+            "displayFolder": "Affichage et filtres",
+            "expression": "COALESCE([Nombre de paiements],0)",
+            "formatString": "#,0",
+            "isHidden": true,
+            "lineageTag": "e16472b8-46bb-4720-ae1b-1ba58231aca9"
+          },
+          {
+            "name": "Affichage - difference flux",
+            "displayFolder": "Affichage et filtres",
+            "expression": "COALESCE([Tresorerie nette],0)",
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
+            "isHidden": true,
+            "lineageTag": "aa178051-4618-4cd7-be67-b1c8c511ec35"
+          },
+          {
+            "name": "Affichage - clients identifies",
+            "displayFolder": "Affichage et filtres",
+            "expression": "COALESCE([Clients actifs],0)",
+            "formatString": "#,0",
+            "isHidden": true,
+            "lineageTag": "a44c4bd7-6e0c-4014-a129-5382ac672d3d"
+          },
+          {
+            "name": "Affichage - panier HT",
+            "displayFolder": "Affichage et filtres",
+            "expression": [
+              "VAR Valeur = [Panier moyen]",
+              "RETURN IF(ISBLANK(Valeur),\"—\",FORMAT(Valeur,\"#,0.00 €\",\"fr-FR\"))"
+            ],
+            "isHidden": true,
+            "lineageTag": "fba763c6-9fe9-4ac2-83eb-a40df84788cd"
+          },
+          {
+            "name": "Affichage - marge",
+            "displayFolder": "Affichage et filtres",
+            "expression": [
+              "VAR Valeur = [Marge HT]",
+              "RETURN IF(ISBLANK(Valeur),\"—\",FORMAT(Valeur,\"#,0.00 €\",\"fr-FR\"))"
+            ],
+            "isHidden": true,
+            "lineageTag": "81667862-c018-41a6-8414-7f16a9603db2"
+          },
+          {
+            "name": "Affichage - couverture cout",
+            "displayFolder": "Affichage et filtres",
+            "expression": "IF(NOT([Filtre - ventes]>0),\"—\",FORMAT(COALESCE([Couverture cout],0),\"0.0%\",\"fr-FR\"))",
+            "isHidden": true,
+            "lineageTag": "11b88ef2-f248-4085-9e0b-3157f3c8b889"
+          },
+          {
+            "name": "Affichage - clients recurrents",
+            "displayFolder": "Affichage et filtres",
+            "expression": "IF(NOT([Clients actifs]>0),\"—\",FORMAT([Clients identifies - plusieurs achats],\"#,0\",\"fr-FR\"))",
+            "isHidden": true,
+            "lineageTag": "3f37169c-28ba-4b53-9cd3-fef81634b927"
+          },
+          {
+            "name": "Affichage - cohortes",
+            "displayFolder": "Affichage et filtres",
+            "expression": [
+              "IF(NOT([Clients actifs]>0),\"Aucun client identifié dans cette sélection.\",",
+              "    \"Clients identifiés • documents distincts dans la période\")"
+            ],
+            "isHidden": true,
+            "lineageTag": "6af05c19-712c-4cac-be5e-73e8592f1cc0"
+          },
+          {
+            "name": "Affichage - mois clients",
+            "displayFolder": "Affichage et filtres",
+            "expression": "IF(NOT([Clients actifs]>0),\"Aucun client identifié dans cette sélection.\",\" \")",
+            "isHidden": true,
+            "lineageTag": "df7992b6-bc1a-464d-a649-237d56540153"
+          },
+          {
+            "name": "Affichage - stock contexte",
+            "displayFolder": "Affichage et filtres",
+            "expression": [
+              "IF(NOT([Filtre - stock]>0),\"Aucun produit en stock pour ces filtres.\",",
+              "    \"Date du relevé inconnue • \" & FORMAT([Stock - statuts inconnus],\"#,0\",\"fr-FR\") & \" produit(s) à vérifier\")"
+            ],
+            "isHidden": true,
+            "lineageTag": "636d283a-da13-42eb-b1e5-73da73d7d7eb"
+          },
+          {
+            "name": "Affichage - stock detail",
+            "displayFolder": "Affichage et filtres",
+            "expression": [
+              "VAR Fin = [Derniere date ventes]",
+              "RETURN IF(ISFILTERED(fait_stock_actuel[Etat du stock]),",
+              "    \"État sélectionné : \" & SELECTEDVALUE(fait_stock_actuel[Etat du stock],\"plusieurs états\") &",
+              "    \" · ventes sur 90 jours au \" & FORMAT(Fin,\"dd/MM/yyyy\",\"fr-FR\"),",
+              "    \"Ventes sur 90 jours au \" & FORMAT(Fin,\"dd/MM/yyyy\",\"fr-FR\"))"
+            ],
+            "isHidden": true,
+            "lineageTag": "677089fe-c1c9-4828-b557-948e128ff2da"
+          },
+          {
+            "name": "Affichage - paiements contexte",
+            "displayFolder": "Affichage et filtres",
+            "expression": [
+              "VAR TotalPeriode = CALCULATE([Montant encaisse], REMOVEFILTERS(dim_paiement))",
+              "VAR SansMode = CALCULATE(CALCULATE([Montant encaisse], dim_paiement[PaymentMode_Id] <= 0),",
+              "    REMOVEFILTERS(dim_paiement))",
+              "RETURN SWITCH(TRUE(), NOT([Filtre - paiements]>0),\"Aucun paiement pour ces filtres.\",",
+              "    NOT(TotalPeriode>0),\"Aucun encaissement client sur la période.\",",
+              "    FORMAT(DIVIDE(SansMode,TotalPeriode),\"0.0%\",\"fr-FR\") & \" des encaissements de la période sans mode renseigné\")"
+            ],
+            "isHidden": true,
+            "lineageTag": "b9317dc1-06bf-4ede-9de9-8d47c58bbfbd"
+          },
+          {
+            "name": "Affichage - moyens encaisses",
+            "displayFolder": "Affichage et filtres",
+            "expression": "IF(NOT([Filtre - encaissements]>0),\"Aucun encaissement client pour ces filtres.\",\" \")",
+            "isHidden": true,
+            "lineageTag": "ce546078-b591-41a9-b7d6-255f11584fc0"
+          },
+          {
+            "name": "Filtre - reglements fournisseur",
+            "displayFolder": "Affichage et filtres",
+            "expression": "COALESCE([Filtre - achats],0)+COALESCE([Filtre - decaissements],0)",
+            "formatString": "#,0",
+            "isHidden": true,
+            "lineageTag": "5d502b31-b393-4ae5-b64b-d4ee497e6b7f"
+          },
+          {
+            "name": "Filtre - reglements periode",
+            "displayFolder": "Affichage et filtres",
+            "expression": "COALESCE([Filtre - encaissements],0)+[Filtre - reglements fournisseur]",
+            "formatString": "#,0",
+            "isHidden": true,
+            "lineageTag": "c6dcddef-5c49-4221-950b-ca77993176f2"
+          },
+          {
+            "name": "Affichage - detail reglements clients",
+            "displayFolder": "Affichage et filtres",
+            "expression": [
+              "IF(NOT([Filtre - encaissements]>0),\"Aucun encaissement client pour ces filtres.\",",
+              "    \"Date d’encaissement · référence déclarée dans la source\")"
+            ],
+            "isHidden": true,
+            "lineageTag": "25832400-3e0d-4733-b0a3-2f795a494139"
+          },
+          {
+            "name": "Affichage - detail reglements fournisseurs",
+            "displayFolder": "Affichage et filtres",
+            "expression": [
+              "IF(NOT([Filtre - decaissements]>0),\"Aucun paiement fournisseur pour ces filtres.\",",
+              "    \"Référence déclarée · ne confirme pas le solde d’une facture\")"
+            ],
+            "isHidden": true,
+            "lineageTag": "d1e81f53-339d-489f-95c0-9ae088996f60"
+          },
+          {
+            "name": "Affichage - ventes contexte",
+            "displayFolder": "Affichage et filtres",
+            "expression": "IF(NOT([Filtre - ventes]>0),\"Aucune vente pour ces filtres.\",\"Le chiffre d’affaires inclut les ventes anonymes.\")",
+            "isHidden": true,
+            "lineageTag": "9f4b33f2-d6fb-4cbe-b1db-c5617af7ae50"
+          },
+          {
+            "name": "Affichage - achats contexte",
+            "displayFolder": "Affichage et filtres",
+            "expression": "IF(NOT([Filtre - achats]>0),\"Aucun achat pour ces filtres.\",\" \")",
+            "isHidden": true,
+            "lineageTag": "7ed8644c-df63-4852-ad94-843f81c22764"
+          },
+          {
+            "name": "Affichage - commercial contexte",
+            "displayFolder": "Affichage et filtres",
+            "expression": [
+              "SWITCH(TRUE(), NOT([Filtre - ventes]>0),\"Aucune vente pour ces filtres.\",",
+              "    [Couverture cout]=0,\"Coût inconnu : marge indisponible pour ces ventes.\",\" \")"
+            ],
+            "isHidden": true,
+            "lineageTag": "1c17cf1b-92f6-420a-a597-bef185b91b2d"
+          },
+          {
+            "name": "Commercial - CA HT tendance",
+            "description": "Daily with one month selected. Otherwise summed by each selected month and plotted at the start of each selected month.",
+            "displayFolder": "02 Commercial",
+            "expression": [
+              "VAR DatesSelectionnees = ALLSELECTED(dim_temps)",
+              "VAR NombreMois = COUNTROWS(SUMMARIZE(DatesSelectionnees, dim_temps[AnneeMois]))",
+              "VAR DateAxe = MAX(dim_temps[Date])",
+              "VAR MoisAxe = MAX(dim_temps[AnneeMois])",
+              "VAR DatesDuMois = FILTER(DatesSelectionnees, dim_temps[AnneeMois] = MoisAxe)",
+              "VAR DebutDuMoisSelectionne = MINX(DatesDuMois, dim_temps[Date])",
+              "RETURN",
+              "    IF(",
+              "        NombreMois = 1,",
+              "        [CA HT],",
+              "        IF(",
+              "            DateAxe = DebutDuMoisSelectionne,",
+              "            CALCULATE([CA HT], REMOVEFILTERS(dim_temps), DatesDuMois)",
+              "        )",
+              "    )"
+            ],
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
+            "isHidden": true
+          },
+          {
+            "name": "Commercial - marge HT tendance",
+            "description": "Daily with one month selected. Otherwise summed by each selected month and plotted at the start of each selected month.",
+            "displayFolder": "02 Commercial",
+            "expression": [
+              "VAR DatesSelectionnees = ALLSELECTED(dim_temps)",
+              "VAR NombreMois = COUNTROWS(SUMMARIZE(DatesSelectionnees, dim_temps[AnneeMois]))",
+              "VAR DateAxe = MAX(dim_temps[Date])",
+              "VAR MoisAxe = MAX(dim_temps[AnneeMois])",
+              "VAR DatesDuMois = FILTER(DatesSelectionnees, dim_temps[AnneeMois] = MoisAxe)",
+              "VAR DebutDuMoisSelectionne = MINX(DatesDuMois, dim_temps[Date])",
+              "RETURN",
+              "    IF(",
+              "        NombreMois = 1,",
+              "        [Marge HT],",
+              "        IF(",
+              "            DateAxe = DebutDuMoisSelectionne,",
+              "            CALCULATE([Marge HT], REMOVEFILTERS(dim_temps), DatesDuMois)",
+              "        )",
+              "    )"
+            ],
+            "formatString": "#,0.00 \"€\";-#,0.00 \"€\";0.00 \"€\"",
+            "isHidden": true
+          },
+          {
+            "name": "Commercial - titre tendance",
+            "displayFolder": "02 Commercial",
+            "expression": "\"Chiffre d’affaires et marge HT\" & IF(HASONEVALUE(dim_temps[AnneeMois]), \" par jour\", \" par mois\")",
+            "isHidden": true
           }
         ],
         "partitions": [
@@ -2122,6 +2752,45 @@
             "mode": "import",
             "source": {
               "expression": "DATATABLE(\"Profil\", STRING, \"Ordre\", INTEGER, {{\"Un seul achat\", 1}, {\"Plusieurs achats\", 2}})",
+              "type": "calculated"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Mois de tendance",
+        "columns": [
+          {
+            "name": "Mois",
+            "dataType": "string",
+            "isNameInferred": false,
+            "lineageTag": "1a4ab551-4954-4386-8b60-d9e56edd4a77",
+            "sortByColumn": "Debut",
+            "sourceColumn": "[Mois]",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Debut",
+            "dataType": "dateTime",
+            "isHidden": true,
+            "isNameInferred": false,
+            "lineageTag": "0247e72f-f008-417b-b196-dc8bf4709d1d",
+            "sourceColumn": "[Debut]",
+            "type": "calculatedTableColumn"
+          }
+        ],
+        "isHidden": true,
+        "lineageTag": "55d248fd-cc76-4f74-92cc-d911e318ea8e",
+        "partitions": [
+          {
+            "name": "Mois de tendance",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "",
+                "DISTINCT(SELECTCOLUMNS(dim_temps, \"Mois\", FORMAT(dim_temps[Date],\"mmm yyyy\",\"fr-FR\"),",
+                "    \"Debut\", DATE(YEAR(dim_temps[Date]),MONTH(dim_temps[Date]),1)))"
+              ],
               "type": "calculated"
             }
           }

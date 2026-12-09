@@ -10,9 +10,13 @@ Open `HealthRetailers/HealthRetailers.pbip` in Power BI Desktop. Keep the Report
 6. Achats
 7. Règlements
 
-The semantic model contains five warehouse dimensions, five facts, a customer-behaviour helper table, a measures container, 96 DAX measures including display helpers, and 13 active relationships. The current-stock fact has no active date relationship because its snapshot date is unknown.
+The semantic model contains five warehouse dimensions, five facts, a customer-behaviour helper table, a measures container, 154 DAX measures including display helpers, and 13 active relationships. The current-stock fact has no active date relationship because its snapshot date is unknown.
 
-The report includes expandable business matrices, sales and purchasing treemaps, a sales/margin bubble chart, a weekday sales heatmap, customer activity and repeat-purchase views, stock statuses, and payment/reference tracking. Pages use a navigation sidebar and individual filter-reset buttons. Scroll down where needed to see the lower analysis panels.
+Synthèse opens on the saved period. The period filter accepts a whole year or a single month. It shows revenue, document count, and average sale, with a recent sales trend and the largest changes by product family. A single month shows up to six months of context. Multiple selected periods show their exact totals. The period, family and brand filters are shared with Commercial.
+
+The seven pages use the Ledger Blue Illustrated theme, with illustrated headers, color-coded KPI cards, and coordinated chart and table panels.
+
+The report includes expandable business matrices, signed sales and purchasing rankings, a filled sales and margin trend, customer activity and repeat-purchase views, stock statuses, and payment/reference tracking. Each page has an Effacer les filtres action in the navigation sidebar, along with the individual filter controls. Scroll down where needed to see the lower analysis panels.
 
 Git does not contain the machine-local imported-data cache. First run SQL/SSIS setup, then refresh this project using Windows credentials for `localhost` / `DW_Health_Dimensions`. Change `ServeurSQL` and `BaseDW` in Power Query if needed. Authentication is performed by the user, not stored in the repository.
 

@@ -3,7 +3,7 @@
   "name": "8f3f1077be095b5e92ef",
   "position": {
     "x": 1180,
-    "y": 188,
+    "y": 224,
     "z": 19000,
     "height": 104,
     "width": 296,
@@ -23,11 +23,12 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Couverture cout"
+                  "Property": "Affichage - couverture cout"
                 }
               },
-              "queryRef": "Mesures.Couverture cout",
-              "nativeQueryRef": "Couverture cout"
+              "queryRef": "Mesures.Affichage - couverture cout",
+              "nativeQueryRef": "Lignes aux coûts connus",
+              "displayName": "Lignes aux coûts connus"
             }
           ]
         }
@@ -42,7 +43,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#65683F'"
+                      "Value": "'#1C2734'"
                     }
                   }
                 }
@@ -51,7 +52,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "24D"
+                  "Value": "25D"
                 }
               }
             },
@@ -107,7 +108,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Coûts connus (% des lignes)'"
+                  "Value": "'Lignes aux coûts connus'"
                 }
               }
             },
@@ -116,7 +117,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#625D52'"
+                      "Value": "'#1C2734'"
                     }
                   }
                 }
@@ -152,7 +153,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -161,7 +162,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E7E5D5'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -183,7 +184,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -192,7 +193,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D4C5B2'"
+                      "Value": "'#DADFE6'"
                     }
                   }
                 }
@@ -201,7 +202,41 @@
             "radius": {
               "expr": {
                 "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
                   "Value": "10D"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
                 }
               }
             }

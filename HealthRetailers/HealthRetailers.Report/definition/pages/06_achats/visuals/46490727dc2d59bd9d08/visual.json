@@ -3,9 +3,9 @@
   "name": "46490727dc2d59bd9d08",
   "position": {
     "x": 20,
-    "y": 138,
+    "y": 151,
     "z": 100000,
-    "height": 38,
+    "height": 30,
     "width": 178,
     "tabOrder": 5000
   },
@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "9pt",
-                      "color": "#D7BE9E"
+                      "color": "#DCE4ED"
                     }
                   }
                 ]
@@ -40,7 +40,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -49,7 +49,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#17263D'"
+                      "Value": "'#192431'"
                     }
                   }
                 }

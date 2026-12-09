@@ -3,10 +3,10 @@
   "name": "6effda0a6bac52dfaa01",
   "position": {
     "x": 20,
-    "y": 27,
+    "y": 73,
     "z": 100000,
-    "height": 108,
-    "width": 178,
+    "height": 72,
+    "width": 183,
     "tabOrder": 5000
   },
   "visual": {
@@ -22,8 +22,8 @@
                     "value": "HEALTH",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "19pt",
-                      "color": "#FFFCF7"
+                      "fontSize": "17pt",
+                      "color": "#FFFFFF"
                     }
                   }
                 ]
@@ -34,20 +34,8 @@
                     "value": "RETAILERS",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "19pt",
-                      "color": "#D7BE9E"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "BUSINESS INTELLIGENCE",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "8pt",
-                      "color": "#D7BE9E"
+                      "fontSize": "17pt",
+                      "color": "#FFFFFF"
                     }
                   }
                 ]
@@ -64,7 +52,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -73,7 +61,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#17263D'"
+                      "Value": "'#192431'"
                     }
                   }
                 }

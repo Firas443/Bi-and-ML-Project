@@ -43,7 +43,7 @@
                                     "Source": "m"
                                   }
                                 },
-                                "Property": "Filtre - achats"
+                                "Property": "Filtre - reglements fournisseur"
                               }
                             },
                             "Right": {
@@ -63,7 +63,7 @@
                           "Entity": "Mesures"
                         }
                       },
-                      "Property": "Filtre - achats"
+                      "Property": "Filtre - reglements fournisseur"
                     }
                   },
                   "howCreated": 1

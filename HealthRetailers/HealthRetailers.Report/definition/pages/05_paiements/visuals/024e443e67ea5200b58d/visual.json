@@ -3,7 +3,7 @@
   "name": "024e443e67ea5200b58d",
   "position": {
     "x": 940,
-    "y": 132,
+    "y": 168,
     "width": 84,
     "height": 40,
     "z": 300000,
@@ -72,7 +72,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#65683F'"
+                      "Value": "'#193884'"
                     }
                   }
                 }
@@ -97,7 +97,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFCF7'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -115,7 +115,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFCF7'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -146,7 +146,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E7E5D5'"
+                      "Value": "'#EDF1F6'"
                     }
                   }
                 }
@@ -171,7 +171,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#65683F'"
+                      "Value": "'#193884'"
                     }
                   }
                 }
@@ -196,7 +196,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#AD4E32'"
+                      "Value": "'#91570B'"
                     }
                   }
                 }
@@ -241,7 +241,7 @@
             "roundEdge": {
               "expr": {
                 "Literal": {
-                  "Value": "6L"
+                  "Value": "10L"
                 }
               }
             }

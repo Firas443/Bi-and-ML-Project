@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
-  "name": "fc8454a017f058678e5b",
+  "name": "c3186404c8445010a4de",
   "position": {
-    "x": 528,
-    "y": 132,
-    "width": 84,
-    "height": 40,
-    "z": 300000,
-    "tabOrder": 1
+    "x": 12,
+    "y": 570,
+    "width": 184,
+    "height": 42,
+    "z": 200500,
+    "tabOrder": 9
   },
   "visual": {
     "visualType": "actionButton",
@@ -22,20 +22,6 @@
                 }
               }
             }
-          }
-        },
-        {
-          "properties": {
-            "placement": {
-              "expr": {
-                "Literal": {
-                  "Value": "'left'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "default"
           }
         }
       ],
@@ -56,14 +42,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Effacer'"
+                  "Value": "'Effacer les filtres'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "11D"
                 }
               }
             },
@@ -72,7 +58,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#65683F'"
+                      "Value": "'#DCE4ED'"
                     }
                   }
                 }
@@ -91,39 +77,21 @@
           }
         },
         {
-          "properties": {
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFCF7'"
-                    }
-                  }
-                }
-              }
-            }
-          },
           "selector": {
             "id": "hover"
-          }
-        },
-        {
+          },
           "properties": {
             "fontColor": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFCF7'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
               }
             }
-          },
-          "selector": {
-            "id": "selected"
           }
         }
       ],
@@ -146,7 +114,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E7E5D5'"
+                      "Value": "'#273749'"
                     }
                   }
                 }
@@ -171,7 +139,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#65683F'"
+                      "Value": "'#344C68'"
                     }
                   }
                 }
@@ -187,31 +155,6 @@
           },
           "selector": {
             "id": "hover"
-          }
-        },
-        {
-          "properties": {
-            "fillColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#AD4E32'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "selected"
           }
         }
       ],
@@ -241,7 +184,7 @@
             "roundEdge": {
               "expr": {
                 "Literal": {
-                  "Value": "6L"
+                  "Value": "10L"
                 }
               }
             }
@@ -277,14 +220,7 @@
             "type": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bookmark'"
-                }
-              }
-            },
-            "bookmark": {
-              "expr": {
-                "Literal": {
-                  "Value": "'6407d80508f95f05ac56'"
+                  "Value": "'ClearAllSlicers'"
                 }
               }
             }

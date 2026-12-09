@@ -1,41 +1,41 @@
 {
-  "name": "HealthRetailers — Navy & Teal",
+  "name": "HealthRetailers – Ledger Blue",
   "dataColors": [
-    "#65683F",
-    "#AD4E32",
-    "#3D5677",
-    "#92956A",
-    "#8D3D27",
-    "#6B6B68",
-    "#C5AA86",
-    "#4B4B49"
+    "#2348BD",
+    "#91570B",
+    "#536F95",
+    "#9B7950",
+    "#7189C5",
+    "#767F8A",
+    "#AD6B4E",
+    "#4B5677"
   ],
-  "background": "#FFFCF7",
-  "foreground": "#303132",
-  "tableAccent": "#65683F",
-  "good": "#65683F",
-  "neutral": "#AD4E32",
-  "bad": "#AD4E32",
+  "background": "#FFFFFF",
+  "foreground": "#1C2734",
+  "tableAccent": "#2348BD",
+  "good": "#2348BD",
+  "neutral": "#536F95",
+  "bad": "#91570B",
   "textClasses": {
     "title": {
       "fontFace": "Segoe UI Semibold",
       "fontSize": 12,
-      "color": "#303132"
+      "color": "#1C2734"
     },
     "header": {
       "fontFace": "Segoe UI Semibold",
       "fontSize": 11,
-      "color": "#303132"
+      "color": "#1C2734"
     },
     "label": {
       "fontFace": "Segoe UI",
       "fontSize": 11,
-      "color": "#625D52"
+      "color": "#526171"
     },
     "callout": {
       "fontFace": "Segoe UI Semibold",
       "fontSize": 28,
-      "color": "#303132"
+      "color": "#1C2734"
     }
   },
   "visualStyles": {
@@ -46,7 +46,7 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#FFFCF7"
+                "color": "#FFFFFF"
               }
             },
             "transparency": 0
@@ -57,19 +57,19 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#D4C5B2"
+                "color": "#DADFE6"
               }
             },
-            "radius": 10
+            "radius": 11
           }
         ],
         "title": [
           {
             "fontFamily": "Segoe UI Semibold",
-            "fontSize": 12,
+            "fontSize": 13,
             "fontColor": {
               "solid": {
-                "color": "#303132"
+                "color": "#1C2734"
               }
             }
           }

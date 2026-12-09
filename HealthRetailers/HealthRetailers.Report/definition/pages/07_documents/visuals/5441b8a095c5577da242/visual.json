@@ -3,7 +3,7 @@
   "name": "5441b8a095c5577da242",
   "position": {
     "x": 244,
-    "y": 100,
+    "y": 136,
     "z": 2000,
     "height": 80,
     "width": 380,
@@ -70,7 +70,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#625D52'"
+                      "Value": "'#304C76'"
                     }
                   }
                 }
@@ -101,7 +101,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#303132'"
+                      "Value": "'#1C2734'"
                     }
                   }
                 }
@@ -119,7 +119,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFCF7'"
+                      "Value": "'#F3F7FD'"
                     }
                   }
                 }
@@ -177,7 +177,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#303132'"
+                      "Value": "'#1C2734'"
                     }
                   }
                 }
@@ -215,7 +215,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFCF7'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -246,7 +246,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D4C5B2'"
+                      "Value": "'#D3DEEC'"
                     }
                   }
                 }
@@ -255,7 +255,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             }
@@ -344,7 +344,7 @@
                 "Entity": "Mesures"
               }
             },
-            "Property": "Filtre - documents"
+            "Property": "Filtre - reglements periode"
           }
         },
         "type": "Advanced",
@@ -369,7 +369,7 @@
                           "Source": "m"
                         }
                       },
-                      "Property": "Filtre - documents"
+                      "Property": "Filtre - reglements periode"
                     }
                   },
                   "Right": {

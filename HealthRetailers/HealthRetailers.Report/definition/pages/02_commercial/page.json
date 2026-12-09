@@ -3,7 +3,7 @@
   "name": "02_commercial",
   "displayName": "02 · Commercial",
   "displayOption": "FitToWidth",
-  "height": 1144,
+  "height": 1180,
   "width": 1500,
   "objects": {
     "background": [
@@ -14,7 +14,58 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#EFE6DA'"
+                    "Value": "'#EEF0F3'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          },
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Ledger_Illustrated_02.png'"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "Ledger_Illustrated_02.png"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#E6E7E5'"
                   }
                 }
               }
@@ -350,37 +401,92 @@
     {
       "source": "fedd42ef94d159929c56",
       "target": "0bf4ddd5c2d75224ab96",
-      "type": "DataFilter"
+      "type": "NoFilter"
     },
     {
       "source": "fedd42ef94d159929c56",
       "target": "2158d465d685542dbb06",
-      "type": "DataFilter"
+      "type": "NoFilter"
     },
     {
       "source": "fedd42ef94d159929c56",
       "target": "451e6657b8a4504f8264",
-      "type": "DataFilter"
+      "type": "NoFilter"
     },
     {
       "source": "fedd42ef94d159929c56",
       "target": "4b085abefead54a58192",
-      "type": "DataFilter"
+      "type": "NoFilter"
     },
     {
       "source": "fedd42ef94d159929c56",
       "target": "792eee225dfb5c4988d5",
-      "type": "DataFilter"
+      "type": "NoFilter"
     },
     {
       "source": "fedd42ef94d159929c56",
       "target": "8f3f1077be095b5e92ef",
-      "type": "DataFilter"
+      "type": "NoFilter"
     },
     {
       "source": "fedd42ef94d159929c56",
       "target": "c958b9b9514a563d9347",
+      "type": "NoFilter"
+    },
+    {
+      "source": "247839f0fddd5333b810",
+      "target": "8e76535abe5f55ac88ec",
       "type": "DataFilter"
+    },
+    {
+      "source": "514f708e4e0755c6a355",
+      "target": "8e76535abe5f55ac88ec",
+      "type": "DataFilter"
+    },
+    {
+      "source": "c04b9db9f7235770b8d0",
+      "target": "8e76535abe5f55ac88ec",
+      "type": "DataFilter"
+    },
+    {
+      "source": "0bf4ddd5c2d75224ab96",
+      "target": "8e76535abe5f55ac88ec",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2158d465d685542dbb06",
+      "target": "8e76535abe5f55ac88ec",
+      "type": "NoFilter"
+    },
+    {
+      "source": "451e6657b8a4504f8264",
+      "target": "8e76535abe5f55ac88ec",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4b085abefead54a58192",
+      "target": "8e76535abe5f55ac88ec",
+      "type": "NoFilter"
+    },
+    {
+      "source": "792eee225dfb5c4988d5",
+      "target": "8e76535abe5f55ac88ec",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8f3f1077be095b5e92ef",
+      "target": "8e76535abe5f55ac88ec",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c958b9b9514a563d9347",
+      "target": "8e76535abe5f55ac88ec",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fedd42ef94d159929c56",
+      "target": "8e76535abe5f55ac88ec",
+      "type": "NoFilter"
     }
   ]
 }

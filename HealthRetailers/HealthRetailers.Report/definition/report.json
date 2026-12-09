@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "HealthRetailers_Navy_Teal.json",
+      "name": "HealthRetailers_Ledger_Blue.json",
       "reportVersionAtImport": {
         "visual": "2.15.0",
         "report": "3.4.0",
@@ -41,9 +41,44 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "HealthRetailers_Navy_Teal.json",
-          "path": "HealthRetailers_Navy_Teal.json",
+          "name": "HealthRetailers_Ledger_Blue.json",
+          "path": "HealthRetailers_Ledger_Blue.json",
           "type": "CustomTheme"
+        },
+        {
+          "name": "Ledger_Illustrated_01.png",
+          "path": "Ledger_Illustrated_01.png",
+          "type": "Image"
+        },
+        {
+          "name": "Ledger_Illustrated_02.png",
+          "path": "Ledger_Illustrated_02.png",
+          "type": "Image"
+        },
+        {
+          "name": "Ledger_Illustrated_03.png",
+          "path": "Ledger_Illustrated_03.png",
+          "type": "Image"
+        },
+        {
+          "name": "Ledger_Illustrated_04.png",
+          "path": "Ledger_Illustrated_04.png",
+          "type": "Image"
+        },
+        {
+          "name": "Ledger_Illustrated_05.png",
+          "path": "Ledger_Illustrated_05.png",
+          "type": "Image"
+        },
+        {
+          "name": "Ledger_Illustrated_06.png",
+          "path": "Ledger_Illustrated_06.png",
+          "type": "Image"
+        },
+        {
+          "name": "Ledger_Illustrated_07.png",
+          "path": "Ledger_Illustrated_07.png",
+          "type": "Image"
         }
       ]
     },
@@ -78,6 +113,14 @@
     {
       "name": "HealthRetailersUX20261126",
       "value": "Individual slicer resets, EUR, navigation rail, tabular comparisons and explicit filter interactions."
+    },
+    {
+      "name": "HealthRetailersLedgerBlue",
+      "value": "Ledger Blue, engraved catalogue illustrations and editorial report theme."
+    },
+    {
+      "name": "HealthRetailersLedgerIllustrated",
+      "value": "Layered illustration, alternating KPI surfaces and colored section treatments."
     }
   ]
 }
