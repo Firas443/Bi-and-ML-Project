@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "fedd42ef94d159929c56",
   "position": {
-    "x": 244.15793714746172,
-    "y": 347.8452860596293,
+    "x": 244,
+    "y": 348,
     "z": 15000,
-    "height": 330,
-    "width": 600,
+    "height": 435,
+    "width": 1232,
     "tabOrder": 8000
   },
   "visual": {
-    "visualType": "areaChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -48,21 +48,6 @@
               "queryRef": "Mesures.Commercial - CA HT tendance",
               "nativeQueryRef": "Chiffre d’affaires HT",
               "displayName": "Chiffre d’affaires HT"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Mesures"
-                    }
-                  },
-                  "Property": "Commercial - marge HT tendance"
-                }
-              },
-              "queryRef": "Mesures.Commercial - marge HT tendance",
-              "nativeQueryRef": "Marge HT sur coûts connus",
-              "displayName": "Marge HT sur coûts connus"
             }
           ]
         }
@@ -103,7 +88,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "12D"
                 }
               }
             },
@@ -159,7 +144,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "12D"
                 }
               }
             },
@@ -187,49 +172,11 @@
                   "Value": "'dotted'"
                 }
               }
-            }
-          }
-        }
-      ],
-      "legend": [
-        {
-          "properties": {
-            "show": {
+            },
+            "start": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
-                }
-              }
-            },
-            "labelColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#526171'"
-                    }
-                  }
-                }
-              }
-            },
-            "showTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
+                  "Value": "0D"
                 }
               }
             }
@@ -253,24 +200,6 @@
           },
           "selector": {
             "metadata": "Mesures.Commercial - CA HT tendance"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#91570B'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Mesures.Commercial - marge HT tendance"
           }
         }
       ],
@@ -308,13 +237,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Mesures"
-                    }
-                  },
-                  "Property": "Commercial - titre tendance"
+                "Literal": {
+                  "Value": "'Évolution du CA HT'"
                 }
               }
             },
@@ -418,10 +342,17 @@
                 }
               }
             },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Chiffre d’affaires HT par jour'"
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "12D"
                 }
               }
             },
@@ -436,10 +367,10 @@
                 }
               }
             },
-            "text": {
+            "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Marge calculée sur les ventes dont le coût est connu.'"
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -452,7 +383,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Deux courbes remplies montrent le chiffre d’affaires et la marge HT sur coûts connus, par jour ou par mois selon la sélection.'"
+                  "Value": "'Graphique en courbes : CA HT par jour'"
                 }
               }
             }

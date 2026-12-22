@@ -3,9 +3,9 @@
   "name": "1868cddd6ef3560197a7",
   "position": {
     "x": 1180,
-    "y": 224,
+    "y": 222,
     "z": 1000,
-    "height": 104,
+    "height": 110,
     "width": 296,
     "tabOrder": 0
   },
@@ -23,10 +23,10 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Stock - seuils manquants affiches"
+                  "Property": "Stock - sans seuil affiche"
                 }
               },
-              "queryRef": "Mesures.Stock - seuils manquants affiches",
+              "queryRef": "Mesures.Stock - sans seuil affiche",
               "nativeQueryRef": "Produits sans seuil",
               "displayName": "Produits sans seuil"
             }
@@ -60,13 +60,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
                 }
               }
             },
@@ -126,7 +119,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "12D"
                 }
               }
             },
@@ -237,6 +230,69 @@
               "expr": {
                 "Literal": {
                   "Value": "4D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Carte KPI : Produits sans seuil'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Contexte - stock sans seuil"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#526171'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
                 }
               }
             }

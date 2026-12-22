@@ -3,7 +3,7 @@
   "name": "ebcc5c7d442f5564b4bc",
   "position": {
     "x": 660,
-    "y": 231,
+    "y": 136,
     "z": 5300,
     "height": 70,
     "width": 400,
@@ -79,7 +79,7 @@
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "12D"
                 }
               }
             },
@@ -110,7 +110,7 @@
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "12D"
                 }
               }
             },
@@ -324,6 +324,19 @@
               "expr": {
                 "Literal": {
                   "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segment : Famille'"
                 }
               }
             }

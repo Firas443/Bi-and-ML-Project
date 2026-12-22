@@ -1,0 +1,123 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "13_detail_paiements",
+  "displayName": "Détail · Paiements",
+  "displayOption": "FitToPage",
+  "height": 868,
+  "width": 1500,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EEF0F3'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          },
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Ledger_Illustrated_13.png'"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "Ledger_Illustrated_13.png"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#E6E7E5'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "70b77c37cf48597b8ed3",
+      "target": "7fd27f5c44e136a66b62",
+      "type": "NoFilter"
+    },
+    {
+      "source": "70b77c37cf48597b8ed3",
+      "target": "e6decaa301dc69c6a210",
+      "type": "NoFilter"
+    },
+    {
+      "source": "70b77c37cf48597b8ed3",
+      "target": "7ce7aa6bac2a493b7a0b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "aa8cc16caa6951f6b381",
+      "target": "7fd27f5c44e136a66b62",
+      "type": "NoFilter"
+    },
+    {
+      "source": "aa8cc16caa6951f6b381",
+      "target": "e6decaa301dc69c6a210",
+      "type": "NoFilter"
+    },
+    {
+      "source": "aa8cc16caa6951f6b381",
+      "target": "7ce7aa6bac2a493b7a0b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e6decaa301dc69c6a210",
+      "target": "70b77c37cf48597b8ed3",
+      "type": "NoFilter"
+    }
+  ]
+}

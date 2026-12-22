@@ -3,9 +3,9 @@
   "name": "eba86850c64e5c9c8db6",
   "position": {
     "x": 556,
-    "y": 224,
+    "y": 222,
     "z": 8000,
-    "height": 104,
+    "height": 110,
     "width": 296,
     "tabOrder": 12000
   },
@@ -23,10 +23,10 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Paiements fournisseurs affiches"
+                  "Property": "Carte - paiements fournisseurs"
                 }
               },
-              "queryRef": "Mesures.Paiements fournisseurs affiches",
+              "queryRef": "Mesures.Carte - paiements fournisseurs",
               "nativeQueryRef": "Paiements fournisseurs TTC (€)",
               "displayName": "Paiements fournisseurs TTC (€)"
             }
@@ -43,7 +43,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#1C2734'"
                     }
                   }
                 }
@@ -60,13 +60,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
                 }
               }
             },
@@ -108,7 +101,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Paiements fournisseurs TTC (€)'"
+                  "Value": "'Décaissements TTC (€)'"
                 }
               }
             },
@@ -117,7 +110,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F1F5FF'"
+                      "Value": "'#1C2734'"
                     }
                   }
                 }
@@ -126,7 +119,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "12D"
                 }
               }
             },
@@ -237,6 +230,69 @@
               "expr": {
                 "Literal": {
                   "Value": "4D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Carte KPI : Décaissements TTC (€)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Comparaison - paiements fournisseurs"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#526171'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
                 }
               }
             }

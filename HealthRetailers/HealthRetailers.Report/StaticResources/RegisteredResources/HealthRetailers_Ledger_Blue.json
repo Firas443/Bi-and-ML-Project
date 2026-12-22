@@ -24,12 +24,12 @@
     },
     "header": {
       "fontFace": "Segoe UI Semibold",
-      "fontSize": 11,
+      "fontSize": 12,
       "color": "#1C2734"
     },
     "label": {
       "fontFace": "Segoe UI",
-      "fontSize": 11,
+      "fontSize": 12,
       "color": "#526171"
     },
     "callout": {
@@ -72,6 +72,11 @@
                 "color": "#1C2734"
               }
             }
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
           }
         ]
       }

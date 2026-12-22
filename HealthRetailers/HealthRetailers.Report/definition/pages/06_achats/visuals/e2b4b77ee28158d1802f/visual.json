@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e2b4b77ee28158d1802f",
   "position": {
-    "x": 868,
-    "y": 224,
+    "x": 660,
+    "y": 222,
     "z": 9000,
-    "height": 104,
-    "width": 296,
+    "height": 110,
+    "width": 400,
     "tabOrder": 12000
   },
   "visual": {
@@ -23,10 +23,10 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Affichage - documents achats"
+                  "Property": "Part des 5 premiers fournisseurs"
                 }
               },
-              "queryRef": "Mesures.Affichage - documents achats",
+              "queryRef": "Mesures.Part des 5 premiers fournisseurs",
               "nativeQueryRef": "Documents d’achat",
               "displayName": "Documents d’achat"
             }
@@ -60,13 +60,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
                 }
               }
             },
@@ -108,7 +101,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Documents d’achat'"
+                  "Value": "'Part des 5 premiers fournisseurs'"
                 }
               }
             },
@@ -126,7 +119,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "12D"
                 }
               }
             },
@@ -221,15 +214,20 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Factures et avoirs fournisseurs validés'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Comparaison - part top 5 fournisseurs"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "12D"
                 }
               }
             },
@@ -241,6 +239,13 @@
                       "Value": "'#526171'"
                     }
                   }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -275,6 +280,19 @@
               "expr": {
                 "Literal": {
                   "Value": "4D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Carte KPI : Part des 5 premiers fournisseurs'"
                 }
               }
             }

@@ -5,8 +5,8 @@
     "x": 244,
     "y": 136,
     "z": 20000,
-    "height": 80,
-    "width": 380,
+    "height": 70,
+    "width": 400,
     "tabOrder": 10000
   },
   "visual": {
@@ -23,29 +23,12 @@
                       "Entity": "dim_temps"
                     }
                   },
-                  "Property": "Annee"
+                  "Property": "Periode"
                 }
               },
-              "queryRef": "dim_temps.Annee",
-              "nativeQueryRef": "Année",
-              "active": true,
-              "displayName": "Année"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_temps"
-                    }
-                  },
-                  "Property": "AnneeMois"
-                }
-              },
-              "queryRef": "dim_temps.AnneeMois",
-              "nativeQueryRef": "Mois",
-              "active": true,
-              "displayName": "Mois"
+              "queryRef": "dim_temps.Periode",
+              "nativeQueryRef": "Periode",
+              "active": true
             }
           ]
         }
@@ -78,7 +61,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Année ou mois'"
+                  "Value": "'Période'"
                 }
               }
             },
@@ -96,7 +79,7 @@
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "12D"
                 }
               }
             },
@@ -127,7 +110,7 @@
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "12D"
                 }
               }
             },
@@ -151,14 +134,14 @@
             "singleSelect": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
             "selectAllCheckboxEnabled": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -197,17 +180,7 @@
                                   "Source": "d"
                                 }
                               },
-                              "Property": "Annee"
-                            }
-                          },
-                          {
-                            "Column": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Source": "d"
-                                }
-                              },
-                              "Property": "AnneeMois"
+                              "Property": "Periode"
                             }
                           }
                         ],
@@ -215,97 +188,10 @@
                           [
                             {
                               "Literal": {
-                                "Value": "2024L"
-                              }
-                            },
-                            {
-                              "Literal": {
-                                "Value": "'2024-12'"
+                                "Value": "'Dernier mois disponible'"
                               }
                             }
                           ]
-                        ]
-                      }
-                    },
-                    "Annotations": {
-                      "filterExpressionMetadata": {
-                        "expressions": [
-                          {
-                            "Column": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Entity": "dim_temps"
-                                }
-                              },
-                              "Property": "Annee"
-                            }
-                          },
-                          {
-                            "Column": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Entity": "dim_temps"
-                                }
-                              },
-                              "Property": "AnneeMois"
-                            }
-                          }
-                        ],
-                        "decomposedIdentities": {
-                          "values": [
-                            [
-                              {
-                                "0": [
-                                  {
-                                    "Literal": {
-                                      "Value": "2024L"
-                                    }
-                                  }
-                                ]
-                              },
-                              {
-                                "1": [
-                                  {
-                                    "Literal": {
-                                      "Value": "'2024-12'"
-                                    }
-                                  }
-                                ]
-                              }
-                            ]
-                          ],
-                          "columns": [
-                            {
-                              "value": {
-                                "Column": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "dim_temps"
-                                    }
-                                  },
-                                  "Property": "Annee"
-                                }
-                              }
-                            },
-                            {
-                              "value": {
-                                "Column": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "dim_temps"
-                                    }
-                                  },
-                                  "Property": "AnneeMois"
-                                }
-                              }
-                            }
-                          ]
-                        },
-                        "valueMap": [
-                          {
-                            "0": "2024",
-                            "1": "2024-12"
-                          }
                         ]
                       }
                     }
@@ -331,7 +217,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'AnneeMois'"
+                  "Value": "'Période'"
                 }
               }
             },
@@ -487,6 +373,19 @@
               "expr": {
                 "Literal": {
                   "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segment : AnneeMois'"
                 }
               }
             }

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "13ccd033a6de502f8fa0",
   "position": {
-    "x": 273,
-    "y": 41,
+    "x": 236,
+    "y": 24,
     "z": 1000,
-    "height": 62,
-    "width": 950,
+    "height": 56,
+    "width": 960,
     "tabOrder": 1000
   },
   "visual": {
@@ -22,8 +22,8 @@
                     "value": "Synthèse des ventes",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "27pt",
-                      "color": "#1C2734"
+                      "fontSize": "23pt",
+                      "color": "#FFFFFF"
                     }
                   }
                 ]

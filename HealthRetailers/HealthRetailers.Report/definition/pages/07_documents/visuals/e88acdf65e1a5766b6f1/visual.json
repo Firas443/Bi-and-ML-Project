@@ -3,9 +3,9 @@
   "name": "e88acdf65e1a5766b6f1",
   "position": {
     "x": 244,
-    "y": 224,
+    "y": 222,
     "z": 12000,
-    "height": 104,
+    "height": 110,
     "width": 296,
     "tabOrder": 12000
   },
@@ -23,11 +23,11 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Encaissements avec reference - carte"
+                  "Property": "Affichage - nombre encaissements"
                 }
               },
-              "queryRef": "Mesures.Encaissements avec reference - carte",
-              "nativeQueryRef": "Encaissements avec reference - carte"
+              "queryRef": "Mesures.Affichage - nombre encaissements",
+              "nativeQueryRef": "Encaissements reçus"
             }
           ]
         }
@@ -59,13 +59,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
                 }
               }
             }
@@ -100,7 +93,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Clients · référence déclarée (€)'"
+                  "Value": "'Encaissements reçus'"
                 }
               }
             },
@@ -118,7 +111,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "12D"
                 }
               }
             },
@@ -229,6 +222,69 @@
               "expr": {
                 "Literal": {
                   "Value": "4D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Carte KPI : Encaissements reçus'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Comparaison - nombre encaissements"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DCE4F7'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
                 }
               }
             }

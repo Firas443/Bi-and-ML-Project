@@ -7,7 +7,16 @@
     "04_stock",
     "05_paiements",
     "06_achats",
-    "07_documents"
+    "07_documents",
+    "08_detail_produits",
+    "10_detail_commercial",
+    "11_detail_clients",
+    "12_detail_stock",
+    "13_detail_paiements",
+    "14_detail_achats",
+    "15_detail_reglements",
+    "90_infobulle_stock",
+    "91_infobulle_ventes"
   ],
   "activePageName": "01_synthese"
 }

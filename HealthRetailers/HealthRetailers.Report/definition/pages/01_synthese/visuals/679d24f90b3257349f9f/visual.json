@@ -3,14 +3,14 @@
   "name": "679d24f90b3257349f9f",
   "position": {
     "x": 244,
-    "y": 463,
+    "y": 348,
     "z": 10000,
-    "height": 328,
+    "height": 435,
     "width": 657,
     "tabOrder": 10000
   },
   "visual": {
-    "visualType": "areaChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -49,21 +49,6 @@
               "queryRef": "Mesures.Synthese - CA tendance",
               "nativeQueryRef": "CA HT",
               "displayName": "CA HT"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Mesures"
-                    }
-                  },
-                  "Property": "Synthese - CA mois repere"
-                }
-              },
-              "queryRef": "Mesures.Synthese - CA mois repere",
-              "nativeQueryRef": "Mois sélectionné",
-              "displayName": "Mois sélectionné"
             }
           ]
         }
@@ -111,7 +96,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "12D"
                 }
               }
             },
@@ -149,7 +134,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "12D"
                 }
               }
             },
@@ -186,19 +171,6 @@
           }
         }
       ],
-      "legend": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
       "dataPoint": [
         {
           "properties": {
@@ -206,8 +178,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#2348BD'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Mesures"
+                        }
+                      },
+                      "Property": "Synthese - couleur mois"
                     }
                   }
                 }
@@ -215,56 +192,13 @@
             }
           },
           "selector": {
-            "metadata": "Mesures.Synthese - CA tendance"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#91570B'"
-                    }
-                  }
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
                 }
               }
-            }
-          },
-          "selector": {
-            "metadata": "Mesures.Synthese - CA mois repere"
-          }
-        }
-      ],
-      "lineStyles": [
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "2.5D"
-                }
-              }
-            },
-            "areaMatchStrokeColor": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "markers": [
-        {
-          "properties": {}
-        },
-        {
-          "properties": {},
-          "selector": {
-            "metadata": "Mesures.Synthese - CA mois repere"
+            ]
           }
         }
       ]
@@ -282,13 +216,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Mesures"
-                    }
-                  },
-                  "Property": "Synthese - titre tendance"
+                "Literal": {
+                  "Value": "'Évolution du CA HT'"
                 }
               }
             },
@@ -410,6 +339,62 @@
               "expr": {
                 "Literal": {
                   "Value": "5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Histogramme : CA HT des 6 derniers mois, mois choisi en bleu foncé'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Synthese - titre tendance"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#526171'"
+                    }
+                  }
                 }
               }
             }
