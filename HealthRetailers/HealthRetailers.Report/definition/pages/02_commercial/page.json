@@ -238,5 +238,6 @@
       "target": "8e76535abe5f55ac88ec",
       "type": "NoFilter"
     }
-  ]
+  ],
+  "visibility": "HiddenInViewMode"
 }

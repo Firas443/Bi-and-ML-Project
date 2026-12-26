@@ -4,7 +4,7 @@
     "annotations": [
       {
         "name": "PBI_QueryOrder",
-        "value": "[\"ServeurSQL\", \"BaseDW\", \"dim_client\", \"dim_fournisseur\", \"dim_paiement\", \"dim_produit\", \"dim_temps\", \"fait_achats\", \"fait_decaissements\", \"fait_encaissements\", \"fait_stock_actuel\", \"fait_ventes\", \"Mesures\"]"
+        "value": "[\"ServeurSQL\",\"BaseDW\",\"dim_client\",\"dim_fournisseur\",\"dim_paiement\",\"dim_produit\",\"dim_temps\",\"fait_achats\",\"fait_decaissements\",\"fait_encaissements\",\"fait_stock_actuel\",\"fait_ventes\",\"Mesures\",\"Atelier1_Pays_Demo\",\"Atelier1_Ventes_Demo\"]"
       },
       {
         "name": "__PBI_TimeIntelligenceEnabled",
@@ -16,6 +16,10 @@
       }
     ],
     "culture": "fr-FR",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
     "defaultPowerBIDataSourceVersion": "powerBI_V3",
     "expressions": [
       {
@@ -171,6 +175,172 @@
         "fromTable": "fait_stock_actuel",
         "toColumn": "Produit_SK",
         "toTable": "dim_produit"
+      }
+    ],
+    "roles": [
+      {
+        "name": "Direction générale",
+        "annotations": [
+          {
+            "name": "PBI_Id",
+            "value": "ce9a8bebd9524bfc9b799c5606804e38"
+          }
+        ],
+        "description": "Performance globale (§6.1) : accès à toutes les données.",
+        "modelPermission": "read"
+      },
+      {
+        "name": "Responsable commercial",
+        "annotations": [
+          {
+            "name": "PBI_Id",
+            "value": "066c8b45524043b5a31615b0f4ad26ad"
+          }
+        ],
+        "description": "Analyse des ventes (§6.2) : ventes, produits, marge.",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "fait_achats",
+            "filterExpression": "FALSE()"
+          },
+          {
+            "name": "fait_decaissements",
+            "filterExpression": "FALSE()"
+          },
+          {
+            "name": "fait_encaissements",
+            "filterExpression": "FALSE()"
+          },
+          {
+            "name": "fait_stock_actuel",
+            "filterExpression": "FALSE()"
+          },
+          {
+            "name": "dim_fournisseur",
+            "filterExpression": "FALSE()"
+          },
+          {
+            "name": "Acces_pages",
+            "filterExpression": "Acces_pages[Role] = \"Responsable commercial\""
+          }
+        ]
+      },
+      {
+        "name": "Responsable relation client",
+        "annotations": [
+          {
+            "name": "PBI_Id",
+            "value": "e4c133a65a7845b18fc5512b04f15e3e"
+          }
+        ],
+        "description": "Analyse des clients (§6.3) : ventes et clients identifiés.",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "fait_achats",
+            "filterExpression": "FALSE()"
+          },
+          {
+            "name": "fait_decaissements",
+            "filterExpression": "FALSE()"
+          },
+          {
+            "name": "fait_encaissements",
+            "filterExpression": "FALSE()"
+          },
+          {
+            "name": "fait_stock_actuel",
+            "filterExpression": "FALSE()"
+          },
+          {
+            "name": "dim_fournisseur",
+            "filterExpression": "FALSE()"
+          },
+          {
+            "name": "Acces_pages",
+            "filterExpression": "Acces_pages[Role] = \"Responsable relation client\""
+          }
+        ]
+      },
+      {
+        "name": "Responsable approvisionnement-stock",
+        "annotations": [
+          {
+            "name": "PBI_Id",
+            "value": "de807630068e4696a30232311ad159e6"
+          }
+        ],
+        "description": "Gestion du stock (§6.4) : stock actuel et demande (ventes).",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "fait_achats",
+            "filterExpression": "FALSE()"
+          },
+          {
+            "name": "fait_decaissements",
+            "filterExpression": "FALSE()"
+          },
+          {
+            "name": "fait_encaissements",
+            "filterExpression": "FALSE()"
+          },
+          {
+            "name": "dim_fournisseur",
+            "filterExpression": "FALSE()"
+          },
+          {
+            "name": "Acces_pages",
+            "filterExpression": "Acces_pages[Role] = \"Responsable approvisionnement-stock\""
+          }
+        ]
+      },
+      {
+        "name": "Responsable financier-caisse",
+        "annotations": [
+          {
+            "name": "PBI_Id",
+            "value": "60f4224abf034bbf93ac22ef7364b9fa"
+          }
+        ],
+        "description": "Paiements (§6.5) : encaissements, décaissements et documents réglés (ventes, factures fournisseurs).",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "fait_stock_actuel",
+            "filterExpression": "FALSE()"
+          },
+          {
+            "name": "Acces_pages",
+            "filterExpression": "Acces_pages[Role] = \"Responsable financier-caisse\""
+          }
+        ]
+      },
+      {
+        "name": "Responsable achats",
+        "annotations": [
+          {
+            "name": "PBI_Id",
+            "value": "3d9cea7b3db0405aa3778cc5a480179b"
+          }
+        ],
+        "description": "Achats et fournisseurs (§6.6) : achats, fournisseurs, paiements fournisseurs.",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "fait_encaissements",
+            "filterExpression": "FALSE()"
+          },
+          {
+            "name": "fait_stock_actuel",
+            "filterExpression": "FALSE()"
+          },
+          {
+            "name": "Acces_pages",
+            "filterExpression": "Acces_pages[Role] = \"Responsable achats\""
+          }
+        ]
       }
     ],
     "sourceQueryCulture": "fr-FR",
@@ -2671,24 +2841,21 @@
           },
           {
             "name": "Infobulle - stock ruptures",
-            "expression": [
-              "[Stock - ruptures actives]"
-            ],
             "displayFolder": "Infobulles",
-            "lineageTag": "e59aedb6-4ac4-4403-9080-e61e5b4e9e99",
-            "formatString": "#,0"
+            "expression": "[Stock - ruptures actives]",
+            "formatString": "#,0",
+            "lineageTag": "e59aedb6-4ac4-4403-9080-e61e5b4e9e99"
           },
           {
             "name": "Infobulle - stock faibles",
-            "expression": [
-              "COALESCE(CALCULATE(COUNTROWS(fait_stock_actuel), KEEPFILTERS(fait_stock_actuel[Etat du stock] = \"Stock faible\")), 0)"
-            ],
             "displayFolder": "Infobulles",
-            "lineageTag": "706714d6-6414-43f4-a27d-f0a39422cdf2",
-            "formatString": "#,0"
+            "expression": "COALESCE(CALCULATE(COUNTROWS(fait_stock_actuel), KEEPFILTERS(fait_stock_actuel[Etat du stock] = \"Stock faible\")), 0)",
+            "formatString": "#,0",
+            "lineageTag": "706714d6-6414-43f4-a27d-f0a39422cdf2"
           },
           {
             "name": "Infobulle - stock statut",
+            "displayFolder": "Infobulles",
             "expression": [
               "VAR N = COUNTROWS(fait_stock_actuel)",
               "VAR R = [Infobulle - stock ruptures]",
@@ -2702,11 +2869,11 @@
               "    V > 0, \"OK · aucun manque, \" & FORMAT(V, \"#,0\", \"fr-FR\") & \" à vérifier\",",
               "    \"OK · stock suffisant\")"
             ],
-            "displayFolder": "Infobulles",
             "lineageTag": "db8b9363-ae9c-4382-832b-5513d2ac8fba"
           },
           {
             "name": "Infobulle - stock couleur",
+            "displayFolder": "Infobulles",
             "expression": [
               "VAR N = COUNTROWS(fait_stock_actuel)",
               "VAR R = [Infobulle - stock ruptures]",
@@ -2714,27 +2881,23 @@
               "VAR V = COALESCE(CALCULATE(COUNTROWS(fait_stock_actuel), KEEPFILTERS(fait_stock_actuel[Etat du stock] = \"À vérifier\")), 0)",
               "RETURN SWITCH(TRUE(), NOT(N > 0), \"#5F6B7A\", R > 0, \"#C62828\", F > 0, \"#B45F06\", V = N, \"#5F6B7A\", \"#1F5FA8\")"
             ],
-            "displayFolder": "Infobulles",
             "lineageTag": "20c973fb-d662-4f21-9584-d52c04c9e2f7"
           },
           {
             "name": "Infobulle - couleur ruptures",
-            "expression": [
-              "IF([Infobulle - stock ruptures] > 0, \"#C62828\", \"#182537\")"
-            ],
             "displayFolder": "Infobulles",
+            "expression": "IF([Infobulle - stock ruptures] > 0, \"#C62828\", \"#182537\")",
             "lineageTag": "ddf920ce-d28b-4f4b-ac27-4689c081284a"
           },
           {
             "name": "Infobulle - couleur faibles",
-            "expression": [
-              "IF([Infobulle - stock faibles] > 0, \"#B45F06\", \"#182537\")"
-            ],
             "displayFolder": "Infobulles",
+            "expression": "IF([Infobulle - stock faibles] > 0, \"#B45F06\", \"#182537\")",
             "lineageTag": "201d05f1-c4d0-4edc-88c7-aa0426d4fc09"
           },
           {
             "name": "Infobulle - ventes variation",
+            "displayFolder": "Infobulles",
             "expression": [
               "VAR Debut = [Comparaison - debut]",
               "VAR Actuel = COALESCE([CA HT], 0)",
@@ -2743,12 +2906,12 @@
               "-- base under 1 000 EUR: percentage not meaningful (same small-base rule as the KPI cards)",
               "RETURN IF(NOT ISBLANK(Debut) && Avant >= 1000, DIVIDE(Actuel - Avant, Avant))"
             ],
-            "displayFolder": "Infobulles",
-            "lineageTag": "253b3f7a-68c5-46f0-96af-d55c0304a3d9",
-            "formatString": "+0.0 %;-0.0 %;0.0 %"
+            "formatString": "+0.0 %;-0.0 %;0.0 %",
+            "lineageTag": "253b3f7a-68c5-46f0-96af-d55c0304a3d9"
           },
           {
             "name": "Infobulle - ventes statut",
+            "displayFolder": "Infobulles",
             "expression": [
               "VAR P = [Infobulle - ventes variation]",
               "VAR Ca = [CA HT]",
@@ -2762,27 +2925,339 @@
               "    P < 0, \"ATTENTION · \" & Txt,",
               "    \"OK · \" & Txt)"
             ],
-            "displayFolder": "Infobulles",
             "lineageTag": "53ed1ce3-82ad-48e7-86b8-62666fc9af24"
           },
           {
             "name": "Infobulle - ventes couleur",
+            "displayFolder": "Infobulles",
             "expression": [
               "VAR P = [Infobulle - ventes variation]",
               "VAR Ca = [CA HT]",
               "VAR Marge = [Marge HT]",
               "RETURN SWITCH(TRUE(), ISBLANK(Ca), \"#5F6B7A\", Marge < 0, \"#C62828\", ISBLANK(P), \"#5F6B7A\", P <= -0.10, \"#C62828\", P < 0, \"#B45F06\", \"#1F5FA8\")"
             ],
-            "displayFolder": "Infobulles",
             "lineageTag": "50ec1e5d-42a2-4c0a-b847-ab1f16099216"
           },
           {
             "name": "Infobulle - couleur taux marge",
-            "expression": [
-              "IF([Taux de marge connue] < 0, \"#C62828\", \"#182537\")"
-            ],
             "displayFolder": "Infobulles",
+            "expression": "IF([Taux de marge connue] < 0, \"#C62828\", \"#182537\")",
             "lineageTag": "123bbf30-6d99-4184-b0c1-64a5c1f00ee1"
+          },
+          {
+            "name": "Acces - 02",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "NOT ISEMPTY(FILTER(Acces_pages, Acces_pages[Page] = \"02\"))",
+            "isHidden": true,
+            "lineageTag": "89afe4ff-56dd-5cd4-92ab-70ad02d55792"
+          },
+          {
+            "name": "Menu - 02 page",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 02], \"02 · Commercial\")",
+            "isHidden": true,
+            "lineageTag": "d6ab816f-f50a-598a-bec9-ce221ab72e9a"
+          },
+          {
+            "name": "Menu - 02 detail",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 02], \"Détail · Commercial\")",
+            "isHidden": true,
+            "lineageTag": "c8ec002d-2d37-5354-9e7a-5feddce7dd23"
+          },
+          {
+            "name": "Menu - 02 texte",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 02], \"02   Commercial\", \"\")",
+            "isHidden": true,
+            "lineageTag": "2a8989e9-814f-5aa4-8bc9-05f8b7f9489e"
+          },
+          {
+            "name": "Menu - 02 texte detail",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 02], \"Vue détaillée\", \"\")",
+            "isHidden": true,
+            "lineageTag": "d8fc8f86-9277-5d10-bdb2-a0cc9519ad12"
+          },
+          {
+            "name": "Menu - 02 cache",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 02], \"#18253700\", \"#182537FF\")",
+            "isHidden": true,
+            "lineageTag": "1410e2ff-4f0d-5b4a-8aca-f6924a7c5232"
+          },
+          {
+            "name": "Acces - 03",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "NOT ISEMPTY(FILTER(Acces_pages, Acces_pages[Page] = \"03\"))",
+            "isHidden": true,
+            "lineageTag": "0ecbbef1-5a6c-5199-8359-8ec151835d55"
+          },
+          {
+            "name": "Menu - 03 page",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 03], \"03 · Clients\")",
+            "isHidden": true,
+            "lineageTag": "a3f17515-1b8b-5094-94e9-f8d9fc21c533"
+          },
+          {
+            "name": "Menu - 03 detail",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 03], \"Détail · Clients\")",
+            "isHidden": true,
+            "lineageTag": "33d95d94-e246-5fc0-a410-b31bae72a001"
+          },
+          {
+            "name": "Menu - 03 texte",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 03], \"03   Clients\", \"\")",
+            "isHidden": true,
+            "lineageTag": "4424a1bd-12f9-553f-b55e-8a2f0119dc20"
+          },
+          {
+            "name": "Menu - 03 texte detail",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 03], \"Vue détaillée\", \"\")",
+            "isHidden": true,
+            "lineageTag": "ced4c298-ade0-596e-8a65-f274511e7b8e"
+          },
+          {
+            "name": "Menu - 03 cache",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 03], \"#18253700\", \"#182537FF\")",
+            "isHidden": true,
+            "lineageTag": "c332fbda-f6bf-5bc7-962a-3454300ea370"
+          },
+          {
+            "name": "Acces - 04",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "NOT ISEMPTY(FILTER(Acces_pages, Acces_pages[Page] = \"04\"))",
+            "isHidden": true,
+            "lineageTag": "d1a94960-0f41-556c-81ae-df26bd66b361"
+          },
+          {
+            "name": "Menu - 04 page",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 04], \"04 · Stock\")",
+            "isHidden": true,
+            "lineageTag": "5d7fa248-fbe2-53aa-a154-b8f17bbc6ead"
+          },
+          {
+            "name": "Menu - 04 detail",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 04], \"Détail · Stock\")",
+            "isHidden": true,
+            "lineageTag": "c11dc9ce-f55a-55f1-b067-9ec10d8b22c1"
+          },
+          {
+            "name": "Menu - 04 texte",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 04], \"04   Stock\", \"\")",
+            "isHidden": true,
+            "lineageTag": "857a0e55-b640-5ae5-abe6-736c3f60e367"
+          },
+          {
+            "name": "Menu - 04 texte detail",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 04], \"Vue détaillée\", \"\")",
+            "isHidden": true,
+            "lineageTag": "0235a7d4-9698-5177-8e05-fcd430553289"
+          },
+          {
+            "name": "Menu - 04 cache",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 04], \"#18253700\", \"#182537FF\")",
+            "isHidden": true,
+            "lineageTag": "b75d8e3b-d2a9-50b2-a3cf-7b8cad16e588"
+          },
+          {
+            "name": "Acces - 05",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "NOT ISEMPTY(FILTER(Acces_pages, Acces_pages[Page] = \"05\"))",
+            "isHidden": true,
+            "lineageTag": "2f30e4db-b883-53aa-8bc9-0531d4afb40b"
+          },
+          {
+            "name": "Menu - 05 page",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 05], \"05 · Paiements\")",
+            "isHidden": true,
+            "lineageTag": "e9d5490e-09b3-5259-a3b6-2866e66a083e"
+          },
+          {
+            "name": "Menu - 05 detail",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 05], \"Détail · Paiements\")",
+            "isHidden": true,
+            "lineageTag": "a7a78fe7-2db0-546b-9af2-36d5fab5c9fc"
+          },
+          {
+            "name": "Menu - 05 texte",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 05], \"05   Paiements\", \"\")",
+            "isHidden": true,
+            "lineageTag": "fe482f2d-c07c-529b-a212-8ae42369fc4c"
+          },
+          {
+            "name": "Menu - 05 texte detail",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 05], \"Vue détaillée\", \"\")",
+            "isHidden": true,
+            "lineageTag": "f4c9a885-1e88-5ccf-a704-3b967996fd7a"
+          },
+          {
+            "name": "Menu - 05 cache",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 05], \"#18253700\", \"#182537FF\")",
+            "isHidden": true,
+            "lineageTag": "a427bce9-6f0b-5133-b4b5-73514a5d56e7"
+          },
+          {
+            "name": "Acces - 06",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "NOT ISEMPTY(FILTER(Acces_pages, Acces_pages[Page] = \"06\"))",
+            "isHidden": true,
+            "lineageTag": "c6e85586-a258-5a06-9b9e-e8ca9cc6d025"
+          },
+          {
+            "name": "Menu - 06 page",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 06], \"06 · Achats\")",
+            "isHidden": true,
+            "lineageTag": "3b6f7a89-cb49-53c2-bada-e2fc585c300e"
+          },
+          {
+            "name": "Menu - 06 detail",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 06], \"Détail · Achats\")",
+            "isHidden": true,
+            "lineageTag": "dafc5a68-8612-5c0c-958f-b67519f463e5"
+          },
+          {
+            "name": "Menu - 06 texte",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 06], \"06   Achats\", \"\")",
+            "isHidden": true,
+            "lineageTag": "8e88f863-f48b-5432-b2d6-02dca72cb1c7"
+          },
+          {
+            "name": "Menu - 06 texte detail",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 06], \"Vue détaillée\", \"\")",
+            "isHidden": true,
+            "lineageTag": "00c97905-1cc5-528a-a1ff-a0e22f8202dc"
+          },
+          {
+            "name": "Menu - 06 cache",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 06], \"#18253700\", \"#182537FF\")",
+            "isHidden": true,
+            "lineageTag": "bfaa8268-42ba-52cc-a0bc-843283595664"
+          },
+          {
+            "name": "Acces - 07",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "NOT ISEMPTY(FILTER(Acces_pages, Acces_pages[Page] = \"07\"))",
+            "isHidden": true,
+            "lineageTag": "e4822fa2-51f2-5cce-acfb-922164b10640"
+          },
+          {
+            "name": "Menu - 07 page",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 07], \"07 · Règlements\")",
+            "isHidden": true,
+            "lineageTag": "27113246-b43e-5cef-87c0-9f8c5f5dbd73"
+          },
+          {
+            "name": "Menu - 07 detail",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 07], \"Détail · Règlements\")",
+            "isHidden": true,
+            "lineageTag": "0300f36b-e305-5fe1-98d0-3c1580cee6da"
+          },
+          {
+            "name": "Menu - 07 texte",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 07], \"07   Règlements\", \"\")",
+            "isHidden": true,
+            "lineageTag": "cae36e1c-53e1-5ab0-977d-6fcd0e6dc4c9"
+          },
+          {
+            "name": "Menu - 07 texte detail",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 07], \"Vue détaillée\", \"\")",
+            "isHidden": true,
+            "lineageTag": "aefe86d2-cb57-539b-8d78-04636facabd0"
+          },
+          {
+            "name": "Menu - 07 cache",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 07], \"#18253700\", \"#182537FF\")",
+            "isHidden": true,
+            "lineageTag": "c1eba3ea-5b62-52b3-8a86-b70bae1f25af"
+          },
+          {
+            "name": "Menu - synthese lien ventes",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 02], \"Voir le détail des ventes →\", \"\")",
+            "isHidden": true,
+            "lineageTag": "987d7da6-bd2e-53e6-9ec6-6891fc01e840"
+          },
+          {
+            "name": "Menu - 02 survol",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 02], \"#283B50\", \"#283B5000\")",
+            "isHidden": true,
+            "lineageTag": "45352914-08cf-5033-b6f0-f82b49f394c8"
+          },
+          {
+            "name": "Menu - 03 survol",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 03], \"#283B50\", \"#283B5000\")",
+            "isHidden": true,
+            "lineageTag": "7044b4a8-6aa6-5ba6-9374-742437274013"
+          },
+          {
+            "name": "Menu - 04 survol",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 04], \"#283B50\", \"#283B5000\")",
+            "isHidden": true,
+            "lineageTag": "51c42d0d-4134-5ca7-a143-600039de94e2"
+          },
+          {
+            "name": "Menu - 05 survol",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 05], \"#283B50\", \"#283B5000\")",
+            "isHidden": true,
+            "lineageTag": "3d586d82-761b-5881-a68f-6c91d35f3357"
+          },
+          {
+            "name": "Menu - 06 survol",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 06], \"#283B50\", \"#283B5000\")",
+            "isHidden": true,
+            "lineageTag": "23c0342b-3412-55c9-adf5-bfd97feedd6b"
+          },
+          {
+            "name": "Menu - 07 survol",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 07], \"#283B50\", \"#283B5000\")",
+            "isHidden": true,
+            "lineageTag": "9a256cb1-55a0-5c4f-9a49-e6077a7bc612"
+          },
+          {
+            "name": "Menu - synthese lien fond",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 02], \"#193884\", \"#19388400\")",
+            "isHidden": true,
+            "lineageTag": "170883c3-cf39-5cc7-a725-85a388ef2460"
+          },
+          {
+            "name": "Menu - synthese lien survol",
+            "displayFolder": "99 Accès par rôle",
+            "expression": "IF([Acces - 02], \"#2348BD\", \"#2348BD00\")",
+            "isHidden": true,
+            "lineageTag": "e13c7a64-a216-5f38-b96e-466fb7dd9cde"
           }
         ],
         "partitions": [
@@ -2868,114 +3343,42 @@
             }
           }
         ]
-      }
-    ],
-    "roles": [
-      {
-        "name": "Direction générale",
-        "modelPermission": "read",
-        "description": "Performance globale (§6.1) : accès à toutes les données."
       },
       {
-        "name": "Responsable commercial",
-        "modelPermission": "read",
-        "description": "Analyse des ventes (§6.2) : ventes, produits, marge.",
-        "tablePermissions": [
+        "name": "Acces_pages",
+        "columns": [
           {
-            "name": "fait_achats",
-            "filterExpression": "FALSE()"
+            "name": "Role",
+            "dataType": "string",
+            "isHidden": true,
+            "isNameInferred": false,
+            "lineageTag": "a49809b4-eb29-5051-8333-47c7d958eb83",
+            "sourceColumn": "[Role]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
           },
           {
-            "name": "fait_decaissements",
-            "filterExpression": "FALSE()"
-          },
-          {
-            "name": "fait_encaissements",
-            "filterExpression": "FALSE()"
-          },
-          {
-            "name": "fait_stock_actuel",
-            "filterExpression": "FALSE()"
-          },
-          {
-            "name": "dim_fournisseur",
-            "filterExpression": "FALSE()"
+            "name": "Page",
+            "dataType": "string",
+            "isHidden": true,
+            "isNameInferred": false,
+            "lineageTag": "abd8b044-2685-57f2-b768-002c5bc913ed",
+            "sourceColumn": "[Page]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
           }
-        ]
-      },
-      {
-        "name": "Responsable relation client",
-        "modelPermission": "read",
-        "description": "Analyse des clients (§6.3) : ventes et clients identifiés.",
-        "tablePermissions": [
+        ],
+        "description": "Pages autorisées par rôle. Filtrée par la sécurité au niveau des lignes ; pilote le menu. Synthèse est ouverte à tous.",
+        "isHidden": true,
+        "lineageTag": "686bfcf1-cb13-579e-985e-64682f68f01e",
+        "partitions": [
           {
-            "name": "fait_achats",
-            "filterExpression": "FALSE()"
-          },
-          {
-            "name": "fait_decaissements",
-            "filterExpression": "FALSE()"
-          },
-          {
-            "name": "fait_encaissements",
-            "filterExpression": "FALSE()"
-          },
-          {
-            "name": "fait_stock_actuel",
-            "filterExpression": "FALSE()"
-          },
-          {
-            "name": "dim_fournisseur",
-            "filterExpression": "FALSE()"
-          }
-        ]
-      },
-      {
-        "name": "Responsable approvisionnement-stock",
-        "modelPermission": "read",
-        "description": "Gestion du stock (§6.4) : stock actuel et demande (ventes).",
-        "tablePermissions": [
-          {
-            "name": "fait_achats",
-            "filterExpression": "FALSE()"
-          },
-          {
-            "name": "fait_decaissements",
-            "filterExpression": "FALSE()"
-          },
-          {
-            "name": "fait_encaissements",
-            "filterExpression": "FALSE()"
-          },
-          {
-            "name": "dim_fournisseur",
-            "filterExpression": "FALSE()"
-          }
-        ]
-      },
-      {
-        "name": "Responsable financier-caisse",
-        "modelPermission": "read",
-        "description": "Paiements (§6.5) : encaissements, décaissements et documents réglés (ventes, factures fournisseurs).",
-        "tablePermissions": [
-          {
-            "name": "fait_stock_actuel",
-            "filterExpression": "FALSE()"
-          }
-        ]
-      },
-      {
-        "name": "Responsable achats",
-        "modelPermission": "read",
-        "description": "Achats et fournisseurs (§6.6) : achats, fournisseurs, paiements fournisseurs.",
-        "tablePermissions": [
-          {
-            "name": "fait_encaissements",
-            "filterExpression": "FALSE()"
-          },
-          {
-            "name": "fait_stock_actuel",
-            "filterExpression": "FALSE()"
+            "name": "Acces_pages",
+            "mode": "import",
+            "source": {
+              "expression": "DATATABLE(\"Role\", STRING, \"Page\", STRING, {{\"Direction générale\", \"02\"}, {\"Direction générale\", \"03\"}, {\"Direction générale\", \"04\"}, {\"Direction générale\", \"05\"}, {\"Direction générale\", \"06\"}, {\"Direction générale\", \"07\"}, {\"Responsable commercial\", \"02\"}, {\"Responsable relation client\", \"03\"}, {\"Responsable approvisionnement-stock\", \"04\"}, {\"Responsable financier-caisse\", \"05\"}, {\"Responsable financier-caisse\", \"07\"}, {\"Responsable achats\", \"06\"}})",
+              "type": "calculated"
+            }
           }
         ]
       }

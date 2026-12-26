@@ -304,5 +304,6 @@
       "target": "f65ae75441325fc4af84",
       "type": "NoFilter"
     }
-  ]
+  ],
+  "visibility": "HiddenInViewMode"
 }
