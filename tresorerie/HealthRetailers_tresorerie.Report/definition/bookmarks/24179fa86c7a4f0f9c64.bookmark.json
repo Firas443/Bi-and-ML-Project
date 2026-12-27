@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.3.0/schema.json",
+  "displayName": "Achats · Top 10",
+  "name": "24179fa86c7a4f0f9c64",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "be218a3484d14b34a022",
+      "4cc19d8632ac4c75ac74",
+      "045d0636b80c4b4399df",
+      "7e327415eccd49558604"
+    ],
+    "suppressActiveSection": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "page10",
+    "sections": {
+      "page10": {
+        "visualContainers": {
+          "be218a3484d14b34a022": {
+            "singleVisual": {
+              "visualType": "clusteredBarChart"
+            }
+          },
+          "4cc19d8632ac4c75ac74": {
+            "singleVisual": {
+              "visualType": "tableEx",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "045d0636b80c4b4399df": {
+            "singleVisual": {
+              "visualType": "actionButton"
+            }
+          },
+          "7e327415eccd49558604": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

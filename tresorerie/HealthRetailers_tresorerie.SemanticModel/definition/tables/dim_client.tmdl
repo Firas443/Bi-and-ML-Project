@@ -1,0 +1,44 @@
+table dim_client
+	lineageTag: 39f48f62-c2ab-442d-8cc2-155a1b4bef0a
+
+	column Client_SK
+		dataType: int64
+		isHidden
+		lineageTag: fb6676b1-d132-4058-b57e-2cc098883504
+		summarizeBy: none
+		sourceColumn: Client_SK
+
+	column Company_Id
+		dataType: int64
+		isHidden
+		lineageTag: 02ef6407-4ad4-4eec-9e8f-9e07d124f9f6
+		summarizeBy: none
+		sourceColumn: Company_Id
+
+	column Nom
+		dataType: string
+		lineageTag: b3d75f48-82a4-4c37-99fd-a83a8861fad5
+		summarizeBy: none
+		sourceColumn: Nom
+
+	column TypeClient
+		dataType: string
+		lineageTag: bc7c05ad-5ddc-459b-bc0d-f92b1da7a7d3
+		summarizeBy: none
+		sourceColumn: TypeClient
+
+	column EstClientIdentifie
+		dataType: boolean
+		lineageTag: 279a00a7-ee9a-40d2-afbb-1b1ccc068eb8
+		summarizeBy: none
+		sourceColumn: EstClientIdentifie
+
+	partition dim_client = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Serveur, "DW_Health_Dimensions"),
+				    T = Source{[Schema="pbi", Item="dim_client"]}[Data]
+				in
+				    T
+

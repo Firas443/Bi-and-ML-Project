@@ -1,0 +1,1013 @@
+table _Mesures
+	lineageTag: 3b2ae507-f080-43e1-8011-e41bc8ece844
+
+	measure 'CA HT' = SUM(fait_ventes[CA_HT])
+		formatString: #,0.00 €
+		lineageTag: e0a60029-10e4-4084-ad89-c41a5c64e81b
+
+	measure 'Quantité vendue' = SUM(fait_ventes[QuantiteVendue])
+		lineageTag: e5181953-e22c-4c8a-b398-cb4379543fc6
+
+	measure 'Nombre de ventes' = DISTINCTCOUNT(fait_ventes[Document_Id])
+		lineageTag: a8e99c96-4205-4589-ac06-246ec30f49c1
+
+	measure 'Panier moyen' = DIVIDE([CA HT], [Nombre de ventes])
+		formatString: #,0.00 €
+		lineageTag: e4e1715f-d486-4177-b229-9f1b28939373
+
+	measure 'Marge HT' = SUMX(FILTER(fait_ventes, NOT ISBLANK(fait_ventes[Cout_HT])), fait_ventes[CA_HT] - fait_ventes[Cout_HT])
+		formatString: #,0.00 €
+		lineageTag: 14c486e9-1815-47c9-9db2-287f8f552e1f
+
+	measure 'Croissance CA' = VAR p = CALCULATE([CA HT], DATEADD(dim_temps[Date], -1, MONTH)) RETURN DIVIDE([CA HT] - p, p)
+		formatString: 0.0 %
+		lineageTag: e34d9907-4aaf-444f-905a-24d9b322d890
+
+	measure 'Clients actifs' = CALCULATE(DISTINCTCOUNT(fait_ventes[Company_Id]), dim_client[EstClientIdentifie] = TRUE())
+		lineageTag: 8deeb2b3-8f7a-4abb-8d6b-13764bee7a14
+
+	measure 'Montant encaissé' = SUM(fait_encaissements[Amount])
+		formatString: #,0.00 €
+		lineageTag: b2174383-c6bf-4f36-8803-0dab561fcfba
+
+	measure 'Nombre de paiements' = COUNT(fait_encaissements[Id])
+		lineageTag: 4ddc92d6-f2b3-49e6-bd27-72a3353591d9
+
+	measure 'Stock disponible' = SUM(fait_stock_actuel[QuantiteActuelle])
+		formatString: #,0
+		lineageTag: f1face51-e55c-4c7b-86c3-b52f22c7392a
+
+	measure 'Produits en rupture' = COUNTROWS(FILTER(fait_stock_actuel, fait_stock_actuel[QuantiteActuelle] == 0)) + 0
+		lineageTag: 3fe5097a-7f34-4187-ba8a-068c7e94e4cc
+
+	measure 'Produits en stock faible' = COUNTROWS(FILTER(fait_stock_actuel, fait_stock_actuel[QuantiteActuelle] > 0 && fait_stock_actuel[QuantiteActuelle] <= fait_stock_actuel[QuantiteAlerte])) + 0
+		lineageTag: f06067f4-5ef6-4440-9940-b0420aa4c3bf
+
+	measure 'Montant achats HT' = SUM(fait_achats[MontantAchat_HT])
+		formatString: #,0.00 €
+		lineageTag: 0cf9fbc5-7508-4a83-bd84-5b2f2f808643
+
+	measure 'Quantité achetée' = SUM(fait_achats[QuantiteAchetee])
+		lineageTag: 6a051d41-aa24-4f1d-91aa-742bed8c39b3
+
+	measure 'Montant décaissé' = SUM(fait_decaissements[Amount])
+		formatString: #,0.00 €
+		lineageTag: 3a11468a-a7ab-439d-a68b-26eaa3f78dbb
+
+	measure 'Flux net' = [Montant encaissé] - [Montant décaissé]
+		formatString: #,0.00 €
+		lineageTag: 48fb9479-8498-431d-a9ff-21d259e9aede
+
+	measure 'Dernière date' = VAR k = CALCULATE(MAX(fait_ventes[DateKey]), REMOVEFILTERS()) RETURN CALCULATE(MAX(dim_temps[Date]), REMOVEFILTERS(dim_temps), dim_temps[DateKey] = k)
+		lineageTag: ce9cf759-2d95-4df6-96e8-6af95ebf8bdc
+
+	measure 'CA 30 jours' = VAR d = [Dernière date] RETURN CALCULATE([CA HT], DATESINPERIOD(dim_temps[Date], d, -1, MONTH))
+		lineageTag: 42b4a44f-07c3-47f1-8de1-80e435355fb3
+
+	measure 'CA 30 jours précédents' = VAR d = [Dernière date] RETURN CALCULATE([CA HT], DATESINPERIOD(dim_temps[Date], EDATE(d, -1), -1, MONTH))
+		lineageTag: 71b2070a-4821-463c-b1e1-4e6b57a52760
+
+	measure 'Évolution 30j' = DIVIDE([CA 30 jours] - [CA 30 jours précédents], [CA 30 jours précédents])
+		formatString: 0.0 %
+		lineageTag: b5800fa6-820f-4226-878d-6b4cee08be29
+
+	measure 'Titre histoire' = IF(ISBLANK([Évolution 30j]), "Performance du drugstore", "Sur le dernier mois de données, le CA " & IF([Évolution 30j] >= 0, "progresse de ", "recule de ") & FORMAT(ABS([Évolution 30j]), "0.0 %"))
+		lineageTag: 6a2f2754-945a-4ba1-aa29-28fee1cb2262
+
+	measure 'Alerte CA' = IF([Évolution 30j] < -0.10, "Baisse du CA supérieure à 10 %", "Activité sous contrôle")
+		lineageTag: f331e68d-562c-4975-94bc-b7453209b4db
+
+	measure 'Couleur alerte CA' = IF([Évolution 30j] < -0.10, "#D64545", "#2E9E6B")
+		lineageTag: a52109c2-adb6-4fdf-9619-f8b8ffc73b5d
+
+	measure 'Alerte stock' = IF([Produits en rupture] + [Produits en stock faible] > 0, "" & [Produits en rupture] & " ruptures, " & [Produits en stock faible] & " stocks faibles", "Stock sous contrôle")
+		lineageTag: 645611e7-3d15-40b0-b9e3-04a1cc4c8a00
+
+	measure 'Statut stock' = VAR q = SELECTEDVALUE(fait_stock_actuel[QuantiteActuelle]) VAR s = SELECTEDVALUE(fait_stock_actuel[QuantiteAlerte]) RETURN SWITCH(TRUE(), ISBLANK(q), BLANK(), q == 0, "Rupture", q <= s, "Faible", "Disponible")
+		lineageTag: e9ca2f0d-efe2-488e-b9e8-2c55073447a8
+
+	measure 'Utilisateur connecté' = LOOKUPVALUE(Securite[NomComplet], Securite[Email], USERPRINCIPALNAME())
+		lineageTag: f35af708-8aee-45a2-ba3c-ba686647bd6f
+
+	measure 'Rôle connecté' = LOOKUPVALUE(Securite[Role], Securite[Email], USERPRINCIPALNAME())
+		lineageTag: 4d969214-3435-4c9e-9f4b-c87ec6193cc9
+
+	measure 'Dernière date trésorerie' = VAR k = MAX(CALCULATE(MAX(fait_encaissements[DateKey]), REMOVEFILTERS()), CALCULATE(MAX(fait_decaissements[DateKey]), REMOVEFILTERS())) RETURN CALCULATE(MAX(dim_temps[Date]), REMOVEFILTERS(dim_temps), dim_temps[DateKey] = k)
+		lineageTag: b2c08147-2e65-4e9b-ace9-57097a3440d0
+
+	measure 'Flux net 30 jours' = VAR d = [Dernière date trésorerie] RETURN CALCULATE([Flux net], DATESINPERIOD(dim_temps[Date], d, -1, MONTH))
+		formatString: #,0 €
+		lineageTag: a9dd7142-f8ce-4125-ac6b-66b1f9476abc
+
+	measure 'Clients inactifs 30j' = VAR d = [Dernière date] VAR tous = CALCULATE([Clients actifs], REMOVEFILTERS(dim_temps)) VAR recents = CALCULATE([Clients actifs], DATESINPERIOD(dim_temps[Date], d, -1, MONTH)) RETURN tous - recents
+		lineageTag: e083fb57-d1be-4ece-be93-77a8e26060d5
+
+	measure 'Notif ventes' = IF([Rôle connecté] IN {"Admin","Direction","Commercial"} && [Évolution 30j] < -0.10, "CA en baisse de " & FORMAT(ABS([Évolution 30j]), "0 %"))
+		lineageTag: 8f7d9c72-6e44-48af-bd9d-203c7b351dcd
+
+	measure 'Notif stock' = IF([Rôle connecté] IN {"Admin","Stock"} && [Produits en rupture] + [Produits en stock faible] > 0, "" & [Produits en rupture] & " ruptures, " & [Produits en stock faible] & " stocks faibles")
+		lineageTag: e2d8785b-f5f7-4ca6-8e97-d8b5e599603a
+
+	measure 'Notif trésorerie' = IF([Rôle connecté] IN {"Admin","Finance"} && [Flux net 30 jours] < 0, "Flux net négatif sur 30 jours : " & FORMAT([Flux net 30 jours], "#,0 €"))
+		lineageTag: 6f8b51b3-2fbe-472c-b1d9-b4d1da30c722
+
+	measure 'Notif clients' = IF([Rôle connecté] IN {"Admin","Client"} && [Clients inactifs 30j] > 0, "" & [Clients inactifs 30j] & " clients sans achat depuis 30 jours")
+		lineageTag: b65c9981-2abc-49db-8f96-2b251eb7de9d
+
+	measure 'Notif achats' =
+			IF([Rôle connecté] = "Achats",
+			    VAR k = CALCULATE(MAX(fait_achats[DateKey]), REMOVEFILTERS())
+			    VAR Fin = CALCULATE(MAX(dim_temps[Date]), REMOVEFILTERS(dim_temps), dim_temps[DateKey] = k)
+			    VAR Mois = DATESBETWEEN(dim_temps[Date], DATE(YEAR(Fin), MONTH(Fin), 1), Fin)
+			    VAR N = CALCULATE([Produits en hausse de prix], Mois)
+			    VAR Impact = CALCULATE([Surcoût lié aux hausses], Mois)
+			    RETURN IF(Impact > 0, FORMAT(N, "#,0", "fr-FR") & IF(N = 1, " produit", " produits") & " en hausse de prix en " & FORMAT(Fin, "mmmm yyyy", "fr-FR") & " : " & FORMAT(Impact, "#,0 €", "fr-FR") & " de surcoût")
+			)
+		lineageTag: 6acb78a7-4d3d-4425-9166-c84cdeab7dcb
+
+	measure 'Notif fournisseur' =
+			IF([Rôle connecté] = "Achats",
+			    VAR k = CALCULATE(MAX(fait_achats[DateKey]), REMOVEFILTERS())
+			    VAR Fin = CALCULATE(MAX(dim_temps[Date]), REMOVEFILTERS(dim_temps), dim_temps[DateKey] = k)
+			    VAR Mois = DATESBETWEEN(dim_temps[Date], DATE(YEAR(Fin), MONTH(Fin), 1), Fin)
+			    VAR Fournisseurs = ADDCOLUMNS(CALCULATETABLE(SUMMARIZE(fait_achats, dim_fournisseur[Nom]), Mois), "@Impact", CALCULATE([Surcoût lié aux hausses], Mois))
+			    VAR Premier = TOPN(1, FILTER(Fournisseurs, [@Impact] > 0), [@Impact], DESC, dim_fournisseur[Nom], ASC)
+			    RETURN IF(NOT ISEMPTY(Premier), "Fournisseur à contacter : " & MAXX(Premier, dim_fournisseur[Nom]) & " (" & FORMAT(MAXX(Premier, [@Impact]), "#,0 €", "fr-FR") & " de surcoût)")
+			)
+		lineageTag: 12ecf68f-3a5b-4818-9da0-e97e02cc8b5c
+
+	measure 'Nb notifications' = INT(NOT ISBLANK([Notif ventes])) + INT(NOT ISBLANK([Notif stock])) + INT(NOT ISBLANK([Notif trésorerie])) + INT(NOT ISBLANK([Notif clients])) + INT(NOT ISBLANK([Notif achats])) + INT(NOT ISBLANK([Notif fournisseur]))
+		lineageTag: 3e6486d5-2c20-4ae7-8fa8-bcf63c705942
+
+	measure Notifications = IF([Nb notifications] = 0, "Aucune alerte", CONCATENATEX(FILTER({[Notif ventes], [Notif stock], [Notif trésorerie], [Notif clients], [Notif achats], [Notif fournisseur]}, NOT ISBLANK([Value])), [Value], "   |   "))
+		lineageTag: f82b8cfa-aee6-447a-a67d-1e722c52fc59
+
+	measure 'Alerte ventes' = IF([Rôle connecté] IN {"Admin","Direction","Commercial"}, COALESCE([Notif ventes], "Ventes : rien à signaler"), "Ventes : hors de votre périmètre")
+		lineageTag: ca1f36f8-d13a-4910-a6c6-7487900ea27b
+
+	measure 'Alerte stocks' = IF([Rôle connecté] IN {"Admin","Stock"}, COALESCE([Notif stock], "Stock : rien à signaler"), "Stock : hors de votre périmètre")
+		lineageTag: 97470a93-a516-4c7d-a4a9-d61cd9f7a425
+
+	measure 'Alerte finances' = IF([Rôle connecté] IN {"Admin","Finance"}, COALESCE([Notif trésorerie], "Trésorerie : rien à signaler"), "Trésorerie : hors de votre périmètre")
+		lineageTag: b269cff5-2f36-445b-92d9-88d34f755cf3
+
+	measure 'Alerte relation client' = IF([Rôle connecté] IN {"Admin","Client"}, COALESCE([Notif clients], "Clients : rien à signaler"), "Clients : hors de votre périmètre")
+		lineageTag: 2a3c6b34-3be0-4376-9c4d-3c16b72d1790
+
+	measure 'Menu 1' = PATHITEM(SWITCH([Rôle connecté], "Admin", "Accueil|Vue d’ensemble|Direction|Commercial|Clients|Stock|Achats|Trésorerie", "Direction", "Accueil|Direction", "Commercial", "Accueil|Commercial", "Client", "Accueil|Clients", "Stock", "Accueil|Stock|Achats", "Achats", "Accueil|Achats", "Finance", "Accueil|Trésorerie", "Accueil"), 1)
+		lineageTag: 8140e846-3ea8-4abb-bd33-cb5e4e1d9104
+
+	measure 'Menu 2' = PATHITEM(SWITCH([Rôle connecté], "Admin", "Accueil|Vue d’ensemble|Direction|Commercial|Clients|Stock|Achats|Trésorerie", "Direction", "Accueil|Direction", "Commercial", "Accueil|Commercial", "Client", "Accueil|Clients", "Stock", "Accueil|Stock|Achats", "Achats", "Accueil|Achats", "Finance", "Accueil|Trésorerie", "Accueil"), 2)
+		lineageTag: a7218888-4959-4ae6-b800-544bebd78e83
+
+	measure 'Menu 3' = PATHITEM(SWITCH([Rôle connecté], "Admin", "Accueil|Vue d’ensemble|Direction|Commercial|Clients|Stock|Achats|Trésorerie", "Direction", "Accueil|Direction", "Commercial", "Accueil|Commercial", "Client", "Accueil|Clients", "Stock", "Accueil|Stock|Achats", "Achats", "Accueil|Achats", "Finance", "Accueil|Trésorerie", "Accueil"), 3)
+		lineageTag: 260fa460-63d0-4c8e-b856-66460c78b177
+
+	measure 'Menu 4' = PATHITEM(SWITCH([Rôle connecté], "Admin", "Accueil|Vue d’ensemble|Direction|Commercial|Clients|Stock|Achats|Trésorerie", "Direction", "Accueil|Direction", "Commercial", "Accueil|Commercial", "Client", "Accueil|Clients", "Stock", "Accueil|Stock|Achats", "Achats", "Accueil|Achats", "Finance", "Accueil|Trésorerie", "Accueil"), 4)
+		lineageTag: 66419163-84c1-43a2-986c-d33d24b3d0fd
+
+	measure 'Menu 5' = PATHITEM(SWITCH([Rôle connecté], "Admin", "Accueil|Vue d’ensemble|Direction|Commercial|Clients|Stock|Achats|Trésorerie", "Direction", "Accueil|Direction", "Commercial", "Accueil|Commercial", "Client", "Accueil|Clients", "Stock", "Accueil|Stock|Achats", "Achats", "Accueil|Achats", "Finance", "Accueil|Trésorerie", "Accueil"), 5)
+		lineageTag: 5315ed89-14b4-4d0f-8a4f-6112d1e8e3c7
+
+	measure 'Menu 6' = PATHITEM(SWITCH([Rôle connecté], "Admin", "Accueil|Vue d’ensemble|Direction|Commercial|Clients|Stock|Achats|Trésorerie", "Direction", "Accueil|Direction", "Commercial", "Accueil|Commercial", "Client", "Accueil|Clients", "Stock", "Accueil|Stock|Achats", "Achats", "Accueil|Achats", "Finance", "Accueil|Trésorerie", "Accueil"), 6)
+		lineageTag: 7837b46e-aa9f-4658-98f4-9ba3cfae2fc9
+
+	measure 'Menu 7' = PATHITEM(SWITCH([Rôle connecté], "Admin", "Accueil|Vue d’ensemble|Direction|Commercial|Clients|Stock|Achats|Trésorerie", "Direction", "Accueil|Direction", "Commercial", "Accueil|Commercial", "Client", "Accueil|Clients", "Stock", "Accueil|Stock|Achats", "Achats", "Accueil|Achats", "Finance", "Accueil|Trésorerie", "Accueil"), 7)
+		lineageTag: d2497f9c-fd34-41ac-a2c4-edd43b33561b
+
+	measure 'Menu 8' = PATHITEM(SWITCH([Rôle connecté], "Admin", "Accueil|Vue d’ensemble|Direction|Commercial|Clients|Stock|Achats|Trésorerie", "Direction", "Accueil|Direction", "Commercial", "Accueil|Commercial", "Client", "Accueil|Clients", "Stock", "Accueil|Stock|Achats", "Achats", "Accueil|Achats", "Finance", "Accueil|Trésorerie", "Accueil"), 8)
+		lineageTag: 2ed86273-f9bb-4d5a-a37a-ded5ea997b2f
+
+	measure 'CA HT (mois)' = IF(MIN(dim_temps[Date]) >= DATE(2024, 10, 1), [CA HT])
+		formatString: #,0
+		lineageTag: 5ca99f8d-294d-42aa-9a15-640fdeba0093
+
+	measure 'Quantité vendue (mois)' = IF(MIN(dim_temps[Date]) >= DATE(2024, 10, 1), [Quantité vendue])
+		formatString: #,0
+		lineageTag: d3062131-bd15-431a-bd3b-74ade6d48aca
+
+	measure 'Montant achats HT (mois)' = IF(MIN(dim_temps[Date]) >= DATE(2024, 10, 1), [Montant achats HT])
+		formatString: #,0
+		lineageTag: 8c51c975-e125-4600-a3c6-f3ed8029d166
+
+	measure 'Montant encaissé (mois)' = IF(MIN(dim_temps[Date]) >= DATE(2024, 10, 1), [Montant encaissé])
+		formatString: #,0
+		lineageTag: 9bd55d89-b741-40a8-a74b-12816397b36f
+
+	measure 'Montant décaissé (mois)' = IF(MIN(dim_temps[Date]) >= DATE(2024, 10, 1), [Montant décaissé])
+		formatString: #,0
+		lineageTag: 0ce4fc20-fb54-40d1-95f9-7b04d186cd68
+
+	measure 'CA identifié' = CALCULATE([CA HT], dim_client[EstClientIdentifie] = TRUE())
+		formatString: #,0 €
+		lineageTag: b673e54c-c503-47b1-8483-373974e134e1
+
+	measure 'Panier moyen identifié' = CALCULATE([Panier moyen], dim_client[EstClientIdentifie] = TRUE())
+		formatString: #,0.00 €
+		lineageTag: a913fc9f-1285-4ae0-a11b-820d64316201
+
+	measure 'CA Top 5 marques' = IF(SELECTEDVALUE(dim_produit[Marque]) <> "NON RENSEIGNE" && RANKX(FILTER(ALL(dim_produit[Marque]), dim_produit[Marque] <> "NON RENSEIGNE"), [CA HT]) <= 5, [CA HT])
+		formatString: #,0 €
+		lineageTag: e32633dc-80d3-40e2-8f95-70efc12a1eae
+
+	measure 'Info ruptures' = FORMAT(DIVIDE([Produits en rupture], COUNTROWS(fait_stock_actuel)), "0 %") & " des références"
+		lineageTag: fae8ecaa-1d0f-4968-beef-6afc3d76421c
+
+	measure 'Info faibles' = "Sous le seuil d’alerte"
+		lineageTag: 650c2651-a081-4963-959e-ef13acc3026d
+
+	measure 'Info flux' = "30 derniers jours de données"
+		lineageTag: 0a6090cc-c2a0-45af-abff-e3323a944426
+
+	measure 'Info clients' = "Sans achat depuis 30 jours"
+		lineageTag: e96819ed-ec35-441d-a76e-8e3bcd0542ec
+
+	measure 'Action stock' = "Réapprovisionner " & FORMAT([Produits en rupture], "#,0") & " produits en rupture"
+		lineageTag: 80583180-a3b4-45db-a032-0398d0d59c8b
+
+	measure 'Action clients' = "Relancer " & [Clients inactifs 30j] & " clients inactifs"
+		lineageTag: 07742a32-55b9-4fa4-9f32-a5e4f31084f8
+
+	measure 'Action trésorerie' = IF([Flux net 30 jours] < 0, "Analyser le flux net négatif", "Flux net positif sur 30 jours")
+		lineageTag: 02ad835f-b87b-4f2e-88d9-2a9e4e2cfd66
+
+	measure 'Alerte 1' = COALESCE(TRIM(PATHITEM(SUBSTITUTE([Notifications], "   |   ", "|"), 1)), "")
+		lineageTag: 60736054-5ab9-4fcd-a270-38d7c5dd13d3
+
+	measure 'Alerte 2' = COALESCE(TRIM(PATHITEM(SUBSTITUTE([Notifications], "   |   ", "|"), 2)), "")
+		lineageTag: 74483cb2-1579-4e4f-9617-88f1f9d21388
+
+	measure 'Alerte 3' = COALESCE(TRIM(PATHITEM(SUBSTITUTE([Notifications], "   |   ", "|"), 3)), "")
+		lineageTag: 93c2b053-5188-4550-91e8-f5d862de2835
+
+	measure 'CA total affiché' = [CA HT]
+		formatString: #,0 €
+		lineageTag: d9c3c4af-be9e-4a94-a0c1-d5a066aa9d93
+
+	measure 'Fond 0 1' = IF([Menu 1] = "Accueil", "#17807F", "#06404A")
+		lineageTag: 6b0690e0-9f65-4fe1-b221-fc1f10b49d77
+
+	measure 'Fond 0 2' = IF([Menu 2] = "Accueil", "#17807F", "#06404A")
+		lineageTag: 1643d729-1ed8-460d-af54-c179cbc4806a
+
+	measure 'Fond 0 3' = IF([Menu 3] = "Accueil", "#17807F", "#06404A")
+		lineageTag: 75f01a39-558f-4d67-bc1d-e147fdce7f3f
+
+	measure 'Fond 0 4' = IF([Menu 4] = "Accueil", "#17807F", "#06404A")
+		lineageTag: 177ab84c-e747-44ce-8ad4-85584056c7bc
+
+	measure 'Fond 0 5' = IF([Menu 5] = "Accueil", "#17807F", "#06404A")
+		lineageTag: f518dc19-315a-4327-8afa-9f3878e019fa
+
+	measure 'Fond 0 6' = IF([Menu 6] = "Accueil", "#17807F", "#06404A")
+		lineageTag: 0984d1d0-631a-423d-a7df-a10d0a858a17
+
+	measure 'Fond 0 7' = IF([Menu 7] = "Accueil", "#17807F", "#06404A")
+		lineageTag: c1577d45-73f0-4e37-a2bf-310f40db062e
+
+	measure 'Fond 0 8' = IF([Menu 8] = "Accueil", "#17807F", "#06404A")
+		lineageTag: be3bd311-d1b1-49ce-b329-a76f4af3b983
+
+	measure 'Fond 1 1' = IF([Menu 1] = "Vue d’ensemble", "#17807F", "#06404A")
+		lineageTag: 0629bc84-636c-4256-8b85-92c0f549c85a
+
+	measure 'Fond 1 2' = IF([Menu 2] = "Vue d’ensemble", "#17807F", "#06404A")
+		lineageTag: 00901a72-11c7-46d8-be04-adef2fed7ec2
+
+	measure 'Fond 1 3' = IF([Menu 3] = "Vue d’ensemble", "#17807F", "#06404A")
+		lineageTag: 42e39344-91ce-451d-a582-e646c363f8b8
+
+	measure 'Fond 1 4' = IF([Menu 4] = "Vue d’ensemble", "#17807F", "#06404A")
+		lineageTag: ceb8aa2c-8653-4639-818a-a6517fdb2e4e
+
+	measure 'Fond 1 5' = IF([Menu 5] = "Vue d’ensemble", "#17807F", "#06404A")
+		lineageTag: 26fade9f-504e-4c28-9052-889378840de2
+
+	measure 'Fond 1 6' = IF([Menu 6] = "Vue d’ensemble", "#17807F", "#06404A")
+		lineageTag: 7d8bca44-8cd2-4895-8aef-29fceb79b93d
+
+	measure 'Fond 1 7' = IF([Menu 7] = "Vue d’ensemble", "#17807F", "#06404A")
+		lineageTag: ec594881-6229-42c9-a89a-445d003e74c8
+
+	measure 'Fond 1 8' = IF([Menu 8] = "Vue d’ensemble", "#17807F", "#06404A")
+		lineageTag: eb4fc929-d6f0-4604-b964-a5dda1c6f932
+
+	measure 'Fond 2 1' = IF([Menu 1] = "Direction", "#17807F", "#06404A")
+		lineageTag: bffff091-622e-45d2-a089-05e0b7e82de9
+
+	measure 'Fond 2 2' = IF([Menu 2] = "Direction", "#17807F", "#06404A")
+		lineageTag: 5a34748f-f3cd-4b75-a190-a7704fc1b4c3
+
+	measure 'Fond 2 3' = IF([Menu 3] = "Direction", "#17807F", "#06404A")
+		lineageTag: 6f6ff756-c2bd-4ed2-ac6b-ab2c8d153166
+
+	measure 'Fond 2 4' = IF([Menu 4] = "Direction", "#17807F", "#06404A")
+		lineageTag: fa984fcb-fe37-43be-9ffa-d2d1dcf4e29e
+
+	measure 'Fond 2 5' = IF([Menu 5] = "Direction", "#17807F", "#06404A")
+		lineageTag: d1729781-7790-469b-8b4b-a5d0f25076fc
+
+	measure 'Fond 2 6' = IF([Menu 6] = "Direction", "#17807F", "#06404A")
+		lineageTag: 74bc9ae7-e144-48a0-8a81-d31aebb990fe
+
+	measure 'Fond 2 7' = IF([Menu 7] = "Direction", "#17807F", "#06404A")
+		lineageTag: 0315d1ba-6865-440b-be5c-a3f44d1f1130
+
+	measure 'Fond 2 8' = IF([Menu 8] = "Direction", "#17807F", "#06404A")
+		lineageTag: ef60dbc5-9b65-484f-9f78-fa6a0bbf7078
+
+	measure 'Fond 3 1' = IF([Menu 1] = "Commercial", "#17807F", "#06404A")
+		lineageTag: 02f40205-e532-48a3-b9d1-7bc82773056d
+
+	measure 'Fond 3 2' = IF([Menu 2] = "Commercial", "#17807F", "#06404A")
+		lineageTag: 264b6f5a-6146-49a3-ba0c-251ea1e2bd86
+
+	measure 'Fond 3 3' = IF([Menu 3] = "Commercial", "#17807F", "#06404A")
+		lineageTag: 7a1d2b1b-e335-4c20-88ce-7cfc1496884e
+
+	measure 'Fond 3 4' = IF([Menu 4] = "Commercial", "#17807F", "#06404A")
+		lineageTag: a51e148e-6e09-4cf5-a32c-da9215e63ec9
+
+	measure 'Fond 3 5' = IF([Menu 5] = "Commercial", "#17807F", "#06404A")
+		lineageTag: 52b00d7f-8c19-42ab-837d-9dd5628b6e3a
+
+	measure 'Fond 3 6' = IF([Menu 6] = "Commercial", "#17807F", "#06404A")
+		lineageTag: 5b79d312-9792-4707-9cd2-9d6f8251b5c8
+
+	measure 'Fond 3 7' = IF([Menu 7] = "Commercial", "#17807F", "#06404A")
+		lineageTag: 07bfa7c5-94d9-4d08-88a2-76b492bd7bec
+
+	measure 'Fond 3 8' = IF([Menu 8] = "Commercial", "#17807F", "#06404A")
+		lineageTag: be82eedc-8eba-4bdb-a40c-48833e9bd63a
+
+	measure 'Fond 4 1' = IF([Menu 1] = "Clients", "#17807F", "#06404A")
+		lineageTag: 0c9fcc18-50a1-449c-a314-9d531bc89ca4
+
+	measure 'Fond 4 2' = IF([Menu 2] = "Clients", "#17807F", "#06404A")
+		lineageTag: 026b7417-ec23-43d0-a447-18daec2aca27
+
+	measure 'Fond 4 3' = IF([Menu 3] = "Clients", "#17807F", "#06404A")
+		lineageTag: 1bf850d9-fb4e-46c9-8041-ccd819dfd3bf
+
+	measure 'Fond 4 4' = IF([Menu 4] = "Clients", "#17807F", "#06404A")
+		lineageTag: 46b570f2-5413-48a8-a2aa-4a70e889f745
+
+	measure 'Fond 4 5' = IF([Menu 5] = "Clients", "#17807F", "#06404A")
+		lineageTag: 907e25af-e909-4b94-9ce3-da12176d6ece
+
+	measure 'Fond 4 6' = IF([Menu 6] = "Clients", "#17807F", "#06404A")
+		lineageTag: 852c9261-8c37-434f-ae96-6061a31bf43b
+
+	measure 'Fond 4 7' = IF([Menu 7] = "Clients", "#17807F", "#06404A")
+		lineageTag: 5626b548-62c5-4c62-830d-8eff2f7a70f7
+
+	measure 'Fond 4 8' = IF([Menu 8] = "Clients", "#17807F", "#06404A")
+		lineageTag: 5192faf4-dba9-4634-b3ff-d1a15770d0af
+
+	measure 'Fond 5 1' = IF([Menu 1] = "Stock", "#17807F", "#06404A")
+		lineageTag: 2e633afd-b667-4064-b65a-41f6304405d5
+
+	measure 'Fond 5 2' = IF([Menu 2] = "Stock", "#17807F", "#06404A")
+		lineageTag: 1e68047c-8c71-49d6-80fd-1c1520a30a53
+
+	measure 'Fond 5 3' = IF([Menu 3] = "Stock", "#17807F", "#06404A")
+		lineageTag: c4bd09cc-f998-46c3-bb00-9356287436dc
+
+	measure 'Fond 5 4' = IF([Menu 4] = "Stock", "#17807F", "#06404A")
+		lineageTag: 1faaa912-80c3-4577-9431-bf7a000b04cc
+
+	measure 'Fond 5 5' = IF([Menu 5] = "Stock", "#17807F", "#06404A")
+		lineageTag: cb3cb4d4-544e-4c6e-8347-6dfb318365d8
+
+	measure 'Fond 5 6' = IF([Menu 6] = "Stock", "#17807F", "#06404A")
+		lineageTag: 987a081a-0074-48bc-97d6-90018a42cd47
+
+	measure 'Fond 5 7' = IF([Menu 7] = "Stock", "#17807F", "#06404A")
+		lineageTag: daca2296-383f-4c84-98d5-a2dafac08a54
+
+	measure 'Fond 5 8' = IF([Menu 8] = "Stock", "#17807F", "#06404A")
+		lineageTag: f333e289-298b-4d6c-9e34-9a5e0021e5bc
+
+	measure 'Fond 6 1' = IF([Menu 1] = "Achats", "#17807F", "#06404A")
+		lineageTag: d0a7f524-b8b9-4a1a-a2bf-17db023efcc0
+
+	measure 'Fond 6 2' = IF([Menu 2] = "Achats", "#17807F", "#06404A")
+		lineageTag: 87110987-6c1d-40e8-9bb0-668c68f5b3a6
+
+	measure 'Fond 6 3' = IF([Menu 3] = "Achats", "#17807F", "#06404A")
+		lineageTag: 77af407c-4109-4ee9-82ba-89dd11afcc8f
+
+	measure 'Fond 6 4' = IF([Menu 4] = "Achats", "#17807F", "#06404A")
+		lineageTag: 6f599800-8e60-4408-a8d7-2be67459cc5e
+
+	measure 'Fond 6 5' = IF([Menu 5] = "Achats", "#17807F", "#06404A")
+		lineageTag: a0364f01-d812-4baa-bfaa-395ed1c2e803
+
+	measure 'Fond 6 6' = IF([Menu 6] = "Achats", "#17807F", "#06404A")
+		lineageTag: ec5174ac-722f-496f-9e3d-b6992f9f491c
+
+	measure 'Fond 6 7' = IF([Menu 7] = "Achats", "#17807F", "#06404A")
+		lineageTag: 5686c2f5-a3a9-49fa-b7bc-8155186c0722
+
+	measure 'Fond 6 8' = IF([Menu 8] = "Achats", "#17807F", "#06404A")
+		lineageTag: 41e1375c-c9d3-4d08-9edb-b60d2b609faf
+
+	measure 'Fond 7 1' = IF([Menu 1] = "Trésorerie", "#17807F", "#06404A")
+		lineageTag: 7a265817-9a48-40fc-89ae-1f51be3edae0
+
+	measure 'Fond 7 2' = IF([Menu 2] = "Trésorerie", "#17807F", "#06404A")
+		lineageTag: 3fface4d-d2b9-4ad8-8a5c-b84411a5ab43
+
+	measure 'Fond 7 3' = IF([Menu 3] = "Trésorerie", "#17807F", "#06404A")
+		lineageTag: 40beb5ba-2da0-4b60-940a-75869e79e4c4
+
+	measure 'Fond 7 4' = IF([Menu 4] = "Trésorerie", "#17807F", "#06404A")
+		lineageTag: 3882a87e-fe60-4a2d-9e93-0e4ea13f9122
+
+	measure 'Fond 7 5' = IF([Menu 5] = "Trésorerie", "#17807F", "#06404A")
+		lineageTag: aa676f14-a624-41cb-9b3e-1824ecb9ecf2
+
+	measure 'Fond 7 6' = IF([Menu 6] = "Trésorerie", "#17807F", "#06404A")
+		lineageTag: 0095866d-8c42-4b20-bbef-d92536b38fb3
+
+	measure 'Fond 7 7' = IF([Menu 7] = "Trésorerie", "#17807F", "#06404A")
+		lineageTag: 5e2a160a-672d-47d4-a0a8-976c76ca460e
+
+	measure 'Fond 7 8' = IF([Menu 8] = "Trésorerie", "#17807F", "#06404A")
+		lineageTag: dad1ffe1-0cdc-4715-be5e-0dbdb806e87e
+
+	measure 'Rôle affiché' = SWITCH([Rôle connecté], "Finance", "Trésorier", [Rôle connecté])
+		lineageTag: 972f9739-9be7-46a2-95ed-eaa05816a8d2
+
+	measure 'Flux net (mois)' = IF(MIN(dim_temps[Date]) >= DATE(2024, 10, 1), [Flux net])
+		formatString: #,0 €
+		lineageTag: ed68ffe1-67fb-4946-b13c-4dfabfc2ffd4
+
+	measure 'Part décaissée' = DIVIDE([Montant décaissé], [Montant encaissé])
+		formatString: 0.0 %
+		lineageTag: 20748bd9-9e9b-4519-8eda-d9391f05c712
+
+	measure 'Décaissé top 5 fournisseurs' = IF(RANKX(ALL(dim_fournisseur[Nom]), [Montant décaissé]) <= 5, [Montant décaissé])
+		formatString: #,0 €
+		lineageTag: 158d1057-d424-4d23-a5bf-67a0728656ef
+
+	measure 'Opérations à vérifier' = COUNTROWS(anomalie_caisse) + 0
+		formatString: #,0
+		lineageTag: bf2fb2f1-b56d-448f-9bd2-c150815622e1
+
+	measure 'Montant à vérifier' = SUMX(anomalie_caisse, ABS(anomalie_caisse[Montant])) + 0
+		formatString: #,0.00 €
+		lineageTag: 49cf8db1-c15c-45e8-b62f-6470ec5579f8
+
+	measure 'Achats bruts HT' = CALCULATE([Montant achats HT], KEEPFILTERS(fait_achats[MontantAchat_HT] > 0))
+		formatString: #,0.00 €
+		displayFolder: Achats
+		lineageTag: 80d7e1b2-c301-44a0-909f-c2371769c2ad
+
+	measure 'Déductions HT' = IF(NOT ISBLANK([Montant achats HT]), -COALESCE(CALCULATE([Montant achats HT], KEEPFILTERS(fait_achats[MontantAchat_HT] < 0)), 0))
+		formatString: #,0.00 €
+		displayFolder: Achats
+		lineageTag: 81489168-e646-48cd-95ed-641effe70449
+
+	measure 'Fournisseurs actifs' = IF(NOT ISBLANK([Montant achats HT]), COALESCE(CALCULATE(DISTINCTCOUNT(fait_achats[Fournisseur_SK]), KEEPFILTERS(fait_achats[Fournisseur_SK] > 0), KEEPFILTERS(fait_achats[MontantAchat_HT] > 0)), 0))
+		formatString: #,0
+		displayFolder: Achats
+		lineageTag: 90c3ee76-2a17-4802-8d16-0dca57d187ed
+
+	measure 'Achats bruts du top 3' =
+			VAR Principaux =
+			    TOPN(
+			        3,
+			        FILTER(ALL(dim_fournisseur), dim_fournisseur[Fournisseur_SK] > 0 && [Achats bruts HT] > 0),
+			        [Achats bruts HT], DESC,
+			        dim_fournisseur[Fournisseur_SK], ASC
+			    )
+			RETURN
+			    CALCULATE([Achats bruts HT], KEEPFILTERS(Principaux))
+		formatString: #,0 €
+		displayFolder: Achats
+		lineageTag: 76937bac-c786-4b54-87f0-e1ec982c8387
+
+	measure 'Part du top 3' = DIVIDE([Achats bruts du top 3], [Achats bruts HT])
+		formatString: 0.0 %
+		displayFolder: Achats
+		lineageTag: 6d93575c-3692-4bee-b5a7-7268eb0d5993
+
+	measure 'Documents d’achat' = DISTINCTCOUNT(fait_achats[Document_Id])
+		formatString: #,0
+		displayFolder: Achats
+		lineageTag: db4fea95-9a56-4910-a0c4-f4d8be0a4cb2
+
+	measure 'Quantité nette achetée' = [Quantité achetée]
+		formatString: #,0.##
+		displayFolder: Achats
+		lineageTag: d2cb6cb0-3bc9-4aab-80e9-7e773d439528
+
+	measure 'Prix unitaire net HT' = IF(HASONEVALUE(fait_achats[Id]), DIVIDE([Montant achats HT], [Quantité achetée]))
+		formatString: #,0.00 €
+		displayFolder: Achats
+		lineageTag: f533f2a3-2e8d-40d3-920b-530d11de9dc4
+
+	measure 'Lignes d’achat' = COUNTROWS(fait_achats)
+		formatString: #,0
+		displayFolder: Achats
+		lineageTag: 237c4b85-06d8-4618-bcda-540a1b8a9da9
+
+	measure 'État des achats' = IF(ISBLANK([Lignes d’achat]), "Aucun achat pour cette sélection. Effacez les filtres pour afficher toutes les données.", "")
+		displayFolder: Achats
+		lineageTag: b64ff01e-c9a3-42bb-ac4f-c22df6ab8be6
+
+	measure 'Produits en hausse de prix' =
+			VAR DatesChoisies = VALUES(dim_temps[DateKey])
+			VAR Fin = MAX(dim_temps[DateKey])
+			VAR Historique =
+			    CALCULATETABLE(
+			        SUMMARIZE(
+			            fait_achats, fait_achats[Produit_SK], fait_achats[Fournisseur_SK],
+			            fait_achats[DateKey], fait_achats[Document_Id],
+			            "@Qte", SUM(fait_achats[QuantiteAchetee]),
+			            "@Prix", ROUND(DIVIDE(SUM(fait_achats[MontantAchat_HT]), SUM(fait_achats[QuantiteAchetee])), 2)
+			        ),
+			        REMOVEFILTERS(dim_temps),
+			        fait_achats[DateKey] <= Fin,
+			        fait_achats[QuantiteAchetee] > 0, fait_achats[MontantAchat_HT] > 0,
+			        fait_achats[Produit_SK] > 0, fait_achats[Fournisseur_SK] > 0
+			    )
+			VAR Derniers =
+			    INDEX(
+			        -1, FILTER(Historique, fait_achats[DateKey] IN DatesChoisies),
+			        ORDERBY(fait_achats[DateKey], ASC, fait_achats[Document_Id], ASC),
+			        DEFAULT, PARTITIONBY(fait_achats[Produit_SK], fait_achats[Fournisseur_SK])
+			    )
+			VAR Comparaisons =
+			    ADDCOLUMNS(
+			        Derniers, "@Ecart",
+			        VAR Precedent =
+			            OFFSET(
+			                -1, Historique,
+			                ORDERBY(fait_achats[DateKey], ASC, fait_achats[Document_Id], ASC),
+			                DEFAULT, PARTITIONBY(fait_achats[Produit_SK], fait_achats[Fournisseur_SK])
+			            )
+			        RETURN IF(NOT ISEMPTY(Precedent), [@Prix] - MAXX(Precedent, [@Prix]))
+			    )
+			VAR Hausses = FILTER(Comparaisons, [@Ecart] > 0)
+			RETURN
+			    IF(NOT ISBLANK([Lignes d’achat]), COALESCE(COUNTROWS(SUMMARIZE(Hausses, fait_achats[Produit_SK])), 0))
+		formatString: #,0
+		displayFolder: Achats
+		lineageTag: 8a3fb15e-f651-4311-9089-eab3222f754a
+
+	measure 'Surcoût lié aux hausses' =
+			VAR DatesChoisies = VALUES(dim_temps[DateKey])
+			VAR Fin = MAX(dim_temps[DateKey])
+			VAR Historique =
+			    CALCULATETABLE(
+			        SUMMARIZE(
+			            fait_achats, fait_achats[Produit_SK], fait_achats[Fournisseur_SK],
+			            fait_achats[DateKey], fait_achats[Document_Id],
+			            "@Qte", SUM(fait_achats[QuantiteAchetee]),
+			            "@Prix", ROUND(DIVIDE(SUM(fait_achats[MontantAchat_HT]), SUM(fait_achats[QuantiteAchetee])), 2)
+			        ),
+			        REMOVEFILTERS(dim_temps),
+			        fait_achats[DateKey] <= Fin,
+			        fait_achats[QuantiteAchetee] > 0, fait_achats[MontantAchat_HT] > 0,
+			        fait_achats[Produit_SK] > 0, fait_achats[Fournisseur_SK] > 0
+			    )
+			VAR Derniers =
+			    INDEX(
+			        -1, FILTER(Historique, fait_achats[DateKey] IN DatesChoisies),
+			        ORDERBY(fait_achats[DateKey], ASC, fait_achats[Document_Id], ASC),
+			        DEFAULT, PARTITIONBY(fait_achats[Produit_SK], fait_achats[Fournisseur_SK])
+			    )
+			VAR Comparaisons =
+			    ADDCOLUMNS(
+			        Derniers, "@Ecart",
+			        VAR Precedent =
+			            OFFSET(
+			                -1, Historique,
+			                ORDERBY(fait_achats[DateKey], ASC, fait_achats[Document_Id], ASC),
+			                DEFAULT, PARTITIONBY(fait_achats[Produit_SK], fait_achats[Fournisseur_SK])
+			            )
+			        RETURN IF(NOT ISEMPTY(Precedent), [@Prix] - MAXX(Precedent, [@Prix]))
+			    )
+			VAR Hausses = FILTER(Comparaisons, [@Ecart] > 0)
+			RETURN
+			    IF(NOT ISBLANK([Lignes d’achat]), COALESCE(SUMX(Hausses, [@Qte] * [@Ecart]), 0))
+		formatString: #,0.00 €
+		displayFolder: Achats
+		lineageTag: 1682c4b5-e2b1-4d81-8cf8-b8665d28b533
+
+	measure 'Sous-titre achats fournisseurs' = VAR Part = [Part du top 3] RETURN IF(ISBLANK(Part), "Classement par achats bruts HT", FORMAT(Part, "0.0 %", "fr-FR") & " des achats bruts HT auprès de ces fournisseurs")
+		displayFolder: Achats
+		lineageTag: 50abe638-c050-4e5a-866c-e8deb840b79c
+
+	measure 'Produit suivi' = IF(ISFILTERED(dim_produit[Libelle]), SELECTEDVALUE(dim_produit[Libelle]))
+		displayFolder: Achats
+		lineageTag: cd03af5a-0a6f-4e8d-996a-6d0e034b7a49
+
+	measure 'Fournisseur suivi' =
+			VAR Produit = [Produit suivi]
+			VAR Fournisseurs = CALCULATETABLE(
+			    SUMMARIZE(fait_achats, dim_fournisseur[Nom]), KEEPFILTERS(dim_produit[Libelle] = Produit))
+			VAR Premier = TOPN(1, Fournisseurs,
+			    CALCULATE([Surcoût lié aux hausses], KEEPFILTERS(dim_produit[Libelle] = Produit)), DESC,
+			    CALCULATE([Achats bruts HT], KEEPFILTERS(dim_produit[Libelle] = Produit)), DESC,
+			    dim_fournisseur[Nom], ASC)
+			RETURN IF(NOT ISBLANK(Produit), MAXX(Premier, dim_fournisseur[Nom]))
+		displayFolder: Achats
+		lineageTag: 77bc22ce-5af3-474a-8429-ca4fb7feeb83
+
+	measure 'Titre historique achats' =
+			VAR Produit = [Produit suivi]
+			VAR Fournisseur = [Fournisseur suivi]
+			RETURN
+			    "Comparaison des prix  ·  " & IF(ISBLANK(Produit),
+			        COALESCE(SELECTEDVALUE(dim_fournisseur[Nom]), IF(ISFILTERED(dim_fournisseur[Nom]), "Fournisseurs sélectionnés", "Tous les fournisseurs")) & "  ·  " & COALESCE(SELECTEDVALUE(dim_produit[Famille]), IF(ISFILTERED(dim_produit[Libelle]), "Produits sélectionnés", "Tous les produits")),
+			        Produit & IF(NOT ISBLANK(Fournisseur), "  ·  " & Fournisseur, "")
+			    )
+		displayFolder: Achats
+		lineageTag: a771cb58-d61b-4c23-8097-3b9c8dc3a4b2
+
+	measure 'Dernier document' =
+			VAR Produit = [Produit suivi]
+			VAR Fournisseur = [Fournisseur suivi]
+			VAR Achats =
+			    CALCULATETABLE(
+			        SUMMARIZE(fait_achats, fait_achats[Produit_SK], fait_achats[Fournisseur_SK], fait_achats[DateKey], fait_achats[Document_Id]),
+			        KEEPFILTERS(dim_produit[Libelle] = Produit),
+			        KEEPFILTERS(dim_fournisseur[Nom] = Fournisseur),
+			        fait_achats[QuantiteAchetee] > 0, fait_achats[MontantAchat_HT] > 0,
+			        fait_achats[Produit_SK] > 0, fait_achats[Fournisseur_SK] > 0
+			    )
+			VAR Dernier = TOPN(1, Achats, fait_achats[DateKey], DESC, fait_achats[Document_Id], DESC, fait_achats[Produit_SK], ASC)
+			RETURN
+			    MAXX(Dernier, fait_achats[Document_Id])
+		isHidden
+		displayFolder: Achats
+		lineageTag: c8522723-6228-4734-9c8d-967b43fd22ce
+
+	measure 'Référence suivie' =
+			VAR Produit = [Produit suivi]
+			VAR Fournisseur = [Fournisseur suivi]
+			VAR Achats =
+			    CALCULATETABLE(
+			        SUMMARIZE(fait_achats, fait_achats[Produit_SK], fait_achats[Fournisseur_SK], fait_achats[DateKey], fait_achats[Document_Id]),
+			        KEEPFILTERS(dim_produit[Libelle] = Produit),
+			        KEEPFILTERS(dim_fournisseur[Nom] = Fournisseur),
+			        fait_achats[QuantiteAchetee] > 0, fait_achats[MontantAchat_HT] > 0,
+			        fait_achats[Produit_SK] > 0, fait_achats[Fournisseur_SK] > 0
+			    )
+			VAR Dernier = TOPN(1, Achats, fait_achats[DateKey], DESC, fait_achats[Document_Id], DESC, fait_achats[Produit_SK], ASC)
+			RETURN
+			    MAXX(Dernier, fait_achats[Produit_SK])
+		isHidden
+		displayFolder: Achats
+		lineageTag: cc2d6f37-7a1e-4369-adb2-28bf35e18247
+
+	measure 'Code fournisseur suivi' =
+			VAR Produit = [Produit suivi]
+			VAR Fournisseur = [Fournisseur suivi]
+			VAR Achats =
+			    CALCULATETABLE(
+			        SUMMARIZE(fait_achats, fait_achats[Produit_SK], fait_achats[Fournisseur_SK], fait_achats[DateKey], fait_achats[Document_Id]),
+			        KEEPFILTERS(dim_produit[Libelle] = Produit),
+			        KEEPFILTERS(dim_fournisseur[Nom] = Fournisseur),
+			        fait_achats[QuantiteAchetee] > 0, fait_achats[MontantAchat_HT] > 0,
+			        fait_achats[Produit_SK] > 0, fait_achats[Fournisseur_SK] > 0
+			    )
+			VAR Dernier = TOPN(1, Achats, fait_achats[DateKey], DESC, fait_achats[Document_Id], DESC, fait_achats[Produit_SK], ASC)
+			RETURN
+			    MAXX(Dernier, fait_achats[Fournisseur_SK])
+		isHidden
+		displayFolder: Achats
+		lineageTag: bce530a9-21c0-4420-9e89-a18a37de1d95
+
+	measure 'Document précédent' =
+			VAR Dernier = [Dernier document]
+			VAR Produit = [Référence suivie]
+			VAR Fournisseur = [Code fournisseur suivi]
+			VAR DateDernier = CALCULATE(MAX(fait_achats[DateKey]), fait_achats[Document_Id] = Dernier)
+			RETURN
+			    IF(NOT ISBLANK(Dernier),
+			        VAR Historique =
+			            CALCULATETABLE(
+			                SUMMARIZE(fait_achats, fait_achats[DateKey], fait_achats[Document_Id]),
+			                REMOVEFILTERS(dim_temps),
+			                fait_achats[Produit_SK] = Produit, fait_achats[Fournisseur_SK] = Fournisseur,
+			                fait_achats[QuantiteAchetee] > 0, fait_achats[MontantAchat_HT] > 0
+			            )
+			        VAR Anterior = FILTER(Historique,
+			            fait_achats[DateKey] < DateDernier ||
+			            (fait_achats[DateKey] = DateDernier && fait_achats[Document_Id] < Dernier))
+			        RETURN MAXX(TOPN(1, Anterior, fait_achats[DateKey], DESC, fait_achats[Document_Id], DESC), fait_achats[Document_Id])
+			    )
+		isHidden
+		displayFolder: Achats
+		lineageTag: 81b60ba6-840f-4c8f-a469-4a65aeef7e32
+
+	measure 'Achat antérieur' =
+			VAR Document = [Document précédent]
+			VAR Produit = [Référence suivie]
+			VAR Fournisseur = [Code fournisseur suivi]
+			RETURN
+			    IF(NOT ISBLANK(Document),
+			        VAR Lignes =
+			            CALCULATETABLE(
+			                'Pièces achats',
+			                'Pièces achats'[Document] = Document,
+			                'Pièces achats'[Produit_SK] = Produit,
+			                'Pièces achats'[Fournisseur_SK] = Fournisseur,
+			                'Pièces achats'[Quantité] > 0, 'Pièces achats'[Net HT] > 0
+			            )
+			        VAR Qte = SUMX(Lignes, 'Pièces achats'[Quantité])
+			        VAR Net = SUMX(Lignes, 'Pièces achats'[Net HT])
+			        VAR Brut = SUMX(Lignes, 'Pièces achats'[Brut] * 'Pièces achats'[Quantité])
+			        VAR TarifsComplets = ISEMPTY(FILTER(Lignes, ISBLANK('Pièces achats'[Brut])))
+			        VAR Remise = IF(TarifsComplets, DIVIDE(SUMX(Lignes, 'Pièces achats'[Remise] * 'Pièces achats'[Brut] * 'Pièces achats'[Quantité]), Brut))
+			        RETURN
+			            SWITCH(SELECTEDVALUE('Comparatif achats'[Indicateur]),
+			                "Prix avant remise", IF(TarifsComplets, FORMAT(DIVIDE(Brut, Qte), "0.00 €", "fr-FR"), "—"),
+			                "Remise", IF(NOT ISBLANK(Remise), FORMAT(Remise, IF(ABS(Remise - ROUND(Remise, 0)) < 0.0000001, "0", IF(ABS(Remise - ROUND(Remise, 2)) < 0.0000001, "0.00", "0.000")), "fr-FR") & " %", "—"),
+			                "Prix net HT", FORMAT(ROUND(DIVIDE(Net, Qte), 2), "0.00 €", "fr-FR"),
+			                "Quantité", FORMAT(Qte, IF(Qte = INT(Qte), "#,0", "#,0.00"), "fr-FR")
+			            ),
+			        "—"
+			    )
+		displayFolder: Achats
+		lineageTag: 35100b61-cd5e-484f-8040-b5e3b0ff2cca
+
+	measure 'Achat récent' =
+			VAR Document = [Dernier document]
+			VAR Produit = [Référence suivie]
+			VAR Fournisseur = [Code fournisseur suivi]
+			RETURN
+			    IF(NOT ISBLANK(Document),
+			        VAR Lignes =
+			            CALCULATETABLE(
+			                'Pièces achats',
+			                'Pièces achats'[Document] = Document,
+			                'Pièces achats'[Produit_SK] = Produit,
+			                'Pièces achats'[Fournisseur_SK] = Fournisseur,
+			                'Pièces achats'[Quantité] > 0, 'Pièces achats'[Net HT] > 0
+			            )
+			        VAR Qte = SUMX(Lignes, 'Pièces achats'[Quantité])
+			        VAR Net = SUMX(Lignes, 'Pièces achats'[Net HT])
+			        VAR Brut = SUMX(Lignes, 'Pièces achats'[Brut] * 'Pièces achats'[Quantité])
+			        VAR TarifsComplets = ISEMPTY(FILTER(Lignes, ISBLANK('Pièces achats'[Brut])))
+			        VAR Remise = IF(TarifsComplets, DIVIDE(SUMX(Lignes, 'Pièces achats'[Remise] * 'Pièces achats'[Brut] * 'Pièces achats'[Quantité]), Brut))
+			        RETURN
+			            SWITCH(SELECTEDVALUE('Comparatif achats'[Indicateur]),
+			                "Prix avant remise", IF(TarifsComplets, FORMAT(DIVIDE(Brut, Qte), "0.00 €", "fr-FR"), "—"),
+			                "Remise", IF(NOT ISBLANK(Remise), FORMAT(Remise, IF(ABS(Remise - ROUND(Remise, 0)) < 0.0000001, "0", IF(ABS(Remise - ROUND(Remise, 2)) < 0.0000001, "0.00", "0.000")), "fr-FR") & " %", "—"),
+			                "Prix net HT", FORMAT(ROUND(DIVIDE(Net, Qte), 2), "0.00 €", "fr-FR"),
+			                "Quantité", FORMAT(Qte, IF(Qte = INT(Qte), "#,0", "#,0.00"), "fr-FR")
+			            ),
+			        "—"
+			    )
+		displayFolder: Achats
+		lineageTag: 965c8fab-6a6d-4693-8fde-eeeb3c16c12c
+
+	measure 'Impact de l’achat' =
+			VAR Document = [Dernier document]
+			VAR Precedent = [Document précédent]
+			VAR Produit = [Référence suivie]
+			VAR Fournisseur = [Code fournisseur suivi]
+			RETURN
+			    IF(ISBLANK(Document), "Aucun achat comparable pour cette sélection",
+			        IF(ISBLANK(Precedent), "Aucun achat précédent chez ce fournisseur",
+			            VAR Historique =
+			                CALCULATETABLE(
+			                    SUMMARIZE(fait_achats, fait_achats[Document_Id],
+			                        "@Qté", [Quantité achetée],
+			                        "@Prix", ROUND(DIVIDE([Montant achats HT], [Quantité achetée]), 2)),
+			                    REMOVEFILTERS(dim_temps),
+			                    fait_achats[Produit_SK] = Produit, fait_achats[Fournisseur_SK] = Fournisseur,
+			                    fait_achats[Document_Id] IN {Document, Precedent},
+			                    fait_achats[QuantiteAchetee] > 0, fait_achats[MontantAchat_HT] > 0
+			                )
+			            VAR Qte = MAXX(FILTER(Historique, fait_achats[Document_Id] = Document), [@Qté])
+			            VAR Ecart = MAXX(FILTER(Historique, fait_achats[Document_Id] = Document), [@Prix]) -
+			                MAXX(FILTER(Historique, fait_achats[Document_Id] = Precedent), [@Prix])
+			            RETURN FORMAT(Ecart, "+0.00 €;-0.00 €;0.00 €", "fr-FR") & " / unité   ·   " &
+			                IF(Ecart < 0, "Économie", "Surcoût") & " estimé " & FORMAT(ABS(Ecart) * Qte, "#,0.00 €", "fr-FR")
+			        )
+			    )
+		displayFolder: Achats
+		lineageTag: 01157ea5-fd6d-452e-9a0b-6f80d4dd8834
+
+	measure 'Ligne visible' =
+			VAR Jour = SELECTEDVALUE('Pièces achats'[Jour])
+			RETURN IF(NOT ISBLANK(Jour) && Jour IN VALUES(dim_temps[DateKey]), 1)
+		isHidden
+		displayFolder: Achats
+		lineageTag: 9c9dd857-deb1-4b0d-8536-da08f974f15d
+
+	measure 'Surcoût par fournisseur' =
+			VAR Impact = [Surcoût lié aux hausses]
+			RETURN IF(Impact > 0, Impact)
+		displayFolder: Achats
+		lineageTag: 8ba1695e-0ad9-4526-9ab1-53c0a8b9a6c7
+
+		formatStringDefinition =
+				VAR N = [Produits en hausse de prix]
+				VAR Detail = FORMAT(N, "#,0", "fr-FR") & IF(N = 1, " produit", " produits")
+				RETURN "#,0.00 €" & IF(N > 0, " " & UNICHAR(34) & "· " & Detail & UNICHAR(34))
+
+	measure 'Produits concernés' = IF([Surcoût par fournisseur] > 0, [Produits en hausse de prix])
+		formatString: #,0
+		displayFolder: Achats
+		lineageTag: d4432adb-ea83-4642-a254-457cba53b159
+
+	measure 'Titre fournisseurs achats' = IF([Surcoût lié aux hausses] > 0, "Surcoût par fournisseur", "Aucune hausse de prix pour cette sélection")
+		displayFolder: Achats
+		lineageTag: 0b0f6a69-7613-44fb-b31a-b1e9ad89f79a
+
+	measure 'Surcoût des 10 produits' =
+			VAR Impact = [Surcoût lié aux hausses]
+			RETURN
+			    IF(Impact > 0,
+			        VAR Produits = CALCULATETABLE(
+			            SUMMARIZE(fait_achats, dim_produit[Libelle]), ALLSELECTED(dim_produit[Libelle]))
+			        VAR Classement = TOPN(10, Produits, [Surcoût lié aux hausses], DESC, dim_produit[Libelle], ASC)
+			        RETURN IF(SELECTEDVALUE(dim_produit[Libelle]) IN Classement, Impact)
+			    )
+		formatString: #,0.00 €
+		displayFolder: Achats
+		lineageTag: 25ef48d7-c156-4953-bc07-a9730a614520
+
+	measure 'Surcoût du top 10' =
+			VAR Produits = SUMMARIZE(fait_achats, dim_produit[Libelle])
+			VAR Classement = TOPN(10, Produits, [Surcoût lié aux hausses], DESC, dim_produit[Libelle], ASC)
+			RETURN IF(NOT ISBLANK([Lignes d’achat]), COALESCE(SUMX(Classement, [Surcoût lié aux hausses]), 0))
+		formatString: #,0.00 €
+		displayFolder: Achats
+		lineageTag: 2218d0db-5c51-4456-825f-7978b9429989
+
+	measure 'Part du surcoût total' = DIVIDE([Surcoût du top 10], [Surcoût lié aux hausses], 0)
+		formatString: 0.0 %
+		displayFolder: Achats
+		lineageTag: ddad8787-cb6f-442b-a535-9d3f2caa3baa
+
+	measure 'Autres produits en hausse' =
+			VAR Produits = SUMMARIZE(fait_achats, dim_produit[Libelle])
+			VAR Nombre = COUNTROWS(FILTER(Produits, [Surcoût lié aux hausses] > 0))
+			RETURN MAX(0, Nombre - 10)
+		formatString: #,0
+		displayFolder: Achats
+		lineageTag: 335012cc-1af8-4944-b1a1-662b0d826fc6
+
+	measure 'Surcoût hors top 10' =
+			VAR Impact = [Surcoût lié aux hausses]
+			RETURN IF(Impact > 0 && ISBLANK([Surcoût des 10 produits]), Impact)
+		formatString: #,0.00 €
+		displayFolder: Achats
+		lineageTag: e86f624e-71c8-49bf-a01f-a57fb4765190
+
+	measure 'Bouton autres produits' =
+			VAR Nombre = [Autres produits en hausse]
+			RETURN FORMAT(Nombre, "#,0", "fr-FR") & IF(Nombre > 0, "   ·   Voir la liste  →", "   ·   Aucun autre produit")
+		displayFolder: Achats
+		lineageTag: 483d18f5-41ab-41db-a31d-5c8896473a0b
+
+	measure 'Titre autres produits' = IF([Autres produits en hausse] > 0, "Autres produits en hausse", "Aucun autre produit en hausse pour cette sélection")
+		displayFolder: Achats
+		lineageTag: 8f8cde70-0602-43ab-971f-24fb2e2411cc
+
+	measure 'Bilan des prix' =
+			VAR DatesChoisies = VALUES(dim_temps[DateKey])
+			VAR Fin = MAX(dim_temps[DateKey])
+			VAR Historique =
+			    CALCULATETABLE(
+			        SUMMARIZE(
+			            fait_achats, fait_achats[Produit_SK], fait_achats[Fournisseur_SK],
+			            fait_achats[DateKey], fait_achats[Document_Id],
+			            "@Qte", SUM(fait_achats[QuantiteAchetee]),
+			            "@Prix", ROUND(DIVIDE(SUM(fait_achats[MontantAchat_HT]), SUM(fait_achats[QuantiteAchetee])), 2)
+			        ),
+			        REMOVEFILTERS(dim_temps),
+			        fait_achats[DateKey] <= Fin,
+			        fait_achats[QuantiteAchetee] > 0, fait_achats[MontantAchat_HT] > 0,
+			        fait_achats[Produit_SK] > 0, fait_achats[Fournisseur_SK] > 0
+			    )
+			VAR Derniers =
+			    INDEX(
+			        -1, FILTER(Historique, fait_achats[DateKey] IN DatesChoisies),
+			        ORDERBY(fait_achats[DateKey], ASC, fait_achats[Document_Id], ASC),
+			        DEFAULT, PARTITIONBY(fait_achats[Produit_SK], fait_achats[Fournisseur_SK])
+			    )
+			VAR Comparaisons =
+			    ADDCOLUMNS(
+			        Derniers, "@Ecart",
+			        VAR Precedent =
+			            OFFSET(
+			                -1, Historique,
+			                ORDERBY(fait_achats[DateKey], ASC, fait_achats[Document_Id], ASC),
+			                DEFAULT, PARTITIONBY(fait_achats[Produit_SK], fait_achats[Fournisseur_SK])
+			            )
+			        RETURN IF(NOT ISEMPTY(Precedent), [@Prix] - MAXX(Precedent, [@Prix]))
+			    )
+			VAR Groupe = SELECTEDVALUE('Comparatif achats'[Ordre])
+			VAR Resultats =
+			    FILTER(Comparaisons,
+			        SWITCH(Groupe,
+			            1, [@Ecart] > 0,
+			            2, [@Ecart] < 0,
+			            3, [@Ecart] == 0,
+			            4, ISBLANK([@Ecart]),
+			            FALSE()
+			        )
+			    )
+			VAR Nombre = COALESCE(COUNTROWS(Resultats), 0)
+			VAR Impact = COALESCE(SUMX(Resultats, [@Ecart] * [@Qte]), 0)
+			RETURN
+			    IF(SELECTEDVALUE('Comparatif achats'[Position]) = 1,
+			        FORMAT(Nombre, "#,0", "fr-FR"),
+			        IF(Groupe = 4, "Pas de comparaison", FORMAT(Impact, "+#,0.00 €;-#,0.00 €;0.00 €", "fr-FR"))
+			    )
+		displayFolder: Achats
+		lineageTag: 8d20a733-62e1-4034-941b-57a68e14da81
+
+	measure 'Valeur comparée' =
+			VAR ModeActif = IF(ISBLANK([Produit suivi]), 0, 1)
+			VAR ModeLigne = SELECTEDVALUE('Comparatif achats'[Mode])
+			RETURN
+			    IF(ModeLigne == ModeActif,
+			        IF(ModeActif = 0,
+			            [Bilan des prix],
+			            IF(SELECTEDVALUE('Comparatif achats'[Position]) = 1, [Achat antérieur], [Achat récent])
+			        )
+			    )
+		displayFolder: Achats
+		lineageTag: f8d03f80-5abd-44b6-8c63-0540b535ff10
+
+	measure 'Impact de la sélection' =
+			VAR DatesChoisies = VALUES(dim_temps[DateKey])
+			VAR Fin = MAX(dim_temps[DateKey])
+			VAR Historique =
+			    CALCULATETABLE(
+			        SUMMARIZE(
+			            fait_achats, fait_achats[Produit_SK], fait_achats[Fournisseur_SK],
+			            fait_achats[DateKey], fait_achats[Document_Id],
+			            "@Qte", SUM(fait_achats[QuantiteAchetee]),
+			            "@Prix", ROUND(DIVIDE(SUM(fait_achats[MontantAchat_HT]), SUM(fait_achats[QuantiteAchetee])), 2)
+			        ),
+			        REMOVEFILTERS(dim_temps),
+			        fait_achats[DateKey] <= Fin,
+			        fait_achats[QuantiteAchetee] > 0, fait_achats[MontantAchat_HT] > 0,
+			        fait_achats[Produit_SK] > 0, fait_achats[Fournisseur_SK] > 0
+			    )
+			VAR Derniers =
+			    INDEX(
+			        -1, FILTER(Historique, fait_achats[DateKey] IN DatesChoisies),
+			        ORDERBY(fait_achats[DateKey], ASC, fait_achats[Document_Id], ASC),
+			        DEFAULT, PARTITIONBY(fait_achats[Produit_SK], fait_achats[Fournisseur_SK])
+			    )
+			VAR Comparaisons =
+			    ADDCOLUMNS(
+			        Derniers, "@Ecart",
+			        VAR Precedent =
+			            OFFSET(
+			                -1, Historique,
+			                ORDERBY(fait_achats[DateKey], ASC, fait_achats[Document_Id], ASC),
+			                DEFAULT, PARTITIONBY(fait_achats[Produit_SK], fait_achats[Fournisseur_SK])
+			            )
+			        RETURN IF(NOT ISEMPTY(Precedent), [@Prix] - MAXX(Precedent, [@Prix]))
+			    )
+			VAR Total = SUMX(Comparaisons, [@Ecart] * [@Qte])
+			RETURN
+			    IF(ISBLANK([Produit suivi]),
+			        IF(ISBLANK(Total), "Aucun achat précédent dans l’historique",
+			            "Impact net estimé  ·  " & FORMAT(Total, "+#,0.00 €;-#,0.00 €;0.00 €", "fr-FR")),
+			        [Impact de l’achat]
+			    )
+		displayFolder: Achats
+		lineageTag: c0143164-0ede-4227-aba4-1c4691f4151a
+
+	measure 'Couleur surcoût' = IF([Surcoût lié aux hausses] > 0, "#C62828", "#137377")
+		displayFolder: Achats
+		lineageTag: d6d60fc3-efed-401f-b6a9-652f320f4f15
+
+	measure 'Couleur impact' =
+			VAR t = [Impact de la sélection]
+			RETURN IF(CONTAINSSTRING(t, "+"), "#C62828", IF(CONTAINSSTRING(t, "-"), "#2E7D32", "#0F2A43"))
+		displayFolder: Achats
+		lineageTag: 6c91b612-996f-4f4c-938d-5a76224ff496
+
+	measure 'Couleur comparaison' =
+			VAR t = [Valeur comparée]
+			RETURN IF(CONTAINSSTRING(t, "+"), "#C62828", IF(CONTAINSSTRING(t, "-"), "#2E7D32", IF(SELECTEDVALUE('Comparatif achats'[Indicateur]) = "Prix net HT" && SELECTEDVALUE('Comparatif achats'[Position]) = 2, [Couleur impact], "#0F2A43")))
+		displayFolder: Achats
+		lineageTag: d18fa95f-112d-4f3b-91ca-40796e7c0159
+
+	measure 'Couleur flux net' = IF([Flux net (mois)] < 0, "#C62828", "#17807F")
+
+	column x
+		dataType: int64
+		isHidden
+		lineageTag: 0a179dbb-75bc-4db0-bf2c-fdda5b319f9b
+		isNameInferred
+		sourceColumn: [x]
+
+	partition _Mesures = calculated
+		source = ROW("x", 0)
+

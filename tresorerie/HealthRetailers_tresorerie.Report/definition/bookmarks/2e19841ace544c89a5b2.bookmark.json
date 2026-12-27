@@ -1,0 +1,76 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.3.0/schema.json",
+  "displayName": "Achats · Tous les achats",
+  "name": "2e19841ace544c89a5b2",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "b276ccd12cae48c88e1c",
+      "b09918764f5a431f81b2",
+      "35a33c9d85264e6e9e12",
+      "80b1ac471b8a48268359",
+      "66a06214507940b2addd",
+      "7a8340f6583c49acb310",
+      "25217fbcc229481abf7b"
+    ],
+    "suppressActiveSection": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "page10",
+    "sections": {
+      "page10": {
+        "visualContainers": {
+          "b276ccd12cae48c88e1c": {
+            "singleVisual": {
+              "visualType": "card",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "b09918764f5a431f81b2": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "35a33c9d85264e6e9e12": {
+            "singleVisual": {
+              "visualType": "tableEx"
+            }
+          },
+          "80b1ac471b8a48268359": {
+            "singleVisual": {
+              "visualType": "textbox"
+            }
+          },
+          "66a06214507940b2addd": {
+            "singleVisual": {
+              "visualType": "actionButton"
+            }
+          },
+          "7a8340f6583c49acb310": {
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "25217fbcc229481abf7b": {
+            "singleVisual": {
+              "visualType": "card",
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

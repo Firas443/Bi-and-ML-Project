@@ -1,0 +1,113 @@
+table anomalie_caisse
+	lineageTag: 9fcb9070-c8da-45a4-8330-6be78efac6a2
+
+	column Operation_Id
+		dataType: string
+		isHidden
+		lineageTag: 4572c467-918c-4494-b050-b5a6c94fd644
+		summarizeBy: none
+		sourceColumn: Operation_Id
+
+	column Score
+		dataType: double
+		formatString: 0.000
+		lineageTag: 32c4b6a8-6c47-4c32-b12b-04441f4de0c0
+		summarizeBy: none
+		sourceColumn: Score
+
+	column EstAnomalie
+		dataType: boolean
+		lineageTag: bbfd8637-5066-4a5e-9e09-2a7979c37120
+		summarizeBy: none
+		sourceColumn: EstAnomalie
+
+	column Motif
+		dataType: string
+		lineageTag: aa68d505-756c-47d3-bf11-d7d7f3dcb32e
+		summarizeBy: none
+		sourceColumn: Motif
+
+	column DateKey
+		dataType: int64
+		isHidden
+		lineageTag: 829b619c-0dcb-4ab4-9263-85c2808dd852
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column DateOperation
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: aa9e26de-c19f-48ab-815f-393234ce8188
+		summarizeBy: none
+		sourceColumn: DateOperation
+
+	column Heure
+		dataType: string
+		lineageTag: 9ddf73e0-d052-4487-be1a-51be72d41845
+		summarizeBy: none
+		sourceColumn: Heure
+
+	column Caisse
+		dataType: string
+		lineageTag: ed384d7c-e512-4684-b743-0e3860f25355
+		summarizeBy: none
+		sourceColumn: Caisse
+
+	column Montant
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7179843c-2f74-4f63-8a61-7a2f367270ba
+		summarizeBy: none
+		sourceColumn: Montant
+
+	column Annulee
+		dataType: string
+		lineageTag: af4e6d7b-4caf-4b26-8fd5-604c903663c8
+		summarizeBy: none
+		sourceColumn: Annulee
+
+	partition anomalie_caisse = m
+		mode: import
+		source =
+				let
+				    // Isolation Forest (notebook cash_anomaly v2) : 35 alertes, integrees au fichier
+				    T = #table(type table [Operation_Id = text, Score = number, EstAnomalie = logical, Motif = text, DateKey = Int64.Type, DateOperation = date, Heure = text, Caisse = text, Montant = number, Annulee = text], {
+				        {"6C36E9EE-1FD4-5FE2-AA26-54FD5522BF54", 0.1432, true, "Montant très éloigné des habitudes de la caisse ; Heure enregistrée à minuit pile (à confirmer)", 20250329, #date(2025, 3, 29), "00:00", "Caisse B", 1185.255, "Non"},
+				        {"A100FFA9-D0E5-5287-8432-4EFCB062C03B", 0.1429, true, "Heure inhabituelle ; Caisse peu utilisée", 20250426, #date(2025, 4, 26), "02:40", "Caisse C", 189.315, "Non"},
+				        {"0D969A59-5EA2-5837-A4B6-2D31B4D4AA9C", 0.1232, true, "Montant très éloigné des habitudes de la caisse ; Heure enregistrée à minuit pile (à confirmer)", 20250419, #date(2025, 4, 19), "00:00", "Caisse B", 2737.424, "Non"},
+				        {"8C54FEF2-AAE0-5788-B37C-743F1174679C", 0.0957, true, "Montant supérieur aux habitudes de la caisse ; Heure enregistrée à minuit pile (à confirmer)", 20250412, #date(2025, 4, 12), "00:00", "Caisse B", 300.000, "Non"},
+				        {"AED89029-6417-5199-A930-B65C03BD8E3D", 0.0868, true, "Caisse peu utilisée", 20250418, #date(2025, 4, 18), "14:00", "Caisse C", 30.000, "Non"},
+				        {"4553B7FA-28DF-5B5C-9934-DB01AEDB8F40", 0.0829, true, "Montant très éloigné des habitudes de la caisse ; Heure inhabituelle", 20250404, #date(2025, 4, 4), "01:00", "Caisse B", 663.039, "Non"},
+				        {"969116EF-82B8-56C8-8F5D-9828397F9396", 0.0774, true, "Montant supérieur aux habitudes de la caisse ; Heure enregistrée à minuit pile (à confirmer)", 20250419, #date(2025, 4, 19), "00:00", "Caisse B", 307.910, "Non"},
+				        {"DF70C022-F907-570A-8967-75BB3ECEFFB0", 0.0700, true, "Montant négatif ; Caisse peu utilisée", 20250422, #date(2025, 4, 22), "10:25", "Caisse E", -4760.900, "Non"},
+				        {"E53854BC-0234-5807-BD81-E8D54F6E5A28", 0.0687, true, "Montant supérieur aux habitudes de la caisse ; Heure enregistrée à minuit pile (à confirmer)", 20250410, #date(2025, 4, 10), "00:00", "Caisse B", 290.000, "Non"},
+				        {"1369C333-54A4-529F-B95F-F0DBDAFCEB5C", 0.0648, true, "Montant supérieur aux habitudes de la caisse", 20250329, #date(2025, 3, 29), "10:25", "Caisse B", 413.772, "Non"},
+				        {"3055ED86-DB9D-5651-B278-8CA983F2D108", 0.0628, true, "Heure inhabituelle", 20250426, #date(2025, 4, 26), "01:00", "Caisse A", 174.180, "Non"},
+				        {"0F639AC9-5F04-532B-A367-13DE99A814B0", 0.0597, true, "Montant supérieur aux habitudes de la caisse ; Heure enregistrée à minuit pile (à confirmer)", 20250422, #date(2025, 4, 22), "00:00", "Caisse B", 370.138, "Non"},
+				        {"449CE82B-4F37-5303-BD44-B3C453486793", 0.0525, true, "Heure enregistrée à minuit pile (à confirmer)", 20250407, #date(2025, 4, 7), "00:00", "Caisse B", 100.000, "Non"},
+				        {"00A84EDC-8C24-5392-BCEE-C612FD36E2A0", 0.0505, true, "Heure enregistrée à minuit pile (à confirmer)", 20250419, #date(2025, 4, 19), "00:00", "Caisse B", 80.000, "Oui"},
+				        {"D545570C-8A0F-5A16-97B3-17A0360755D5", 0.0487, true, "Heure enregistrée à minuit pile (à confirmer)", 20250412, #date(2025, 4, 12), "00:00", "Caisse B", 4.588, "Non"},
+				        {"B8F53140-E480-52EF-81CB-3ED84A1E59B9", 0.0457, true, "Montant très éloigné des habitudes de la caisse", 20250411, #date(2025, 4, 11), "13:08", "Caisse B", 1654.688, "Non"},
+				        {"A555F6EB-0728-5DB6-A4D3-39EC2B7B1D83", 0.0423, true, "Montant très éloigné des habitudes de la caisse", 20250405, #date(2025, 4, 5), "13:35", "Caisse A", 600.086, "Non"},
+				        {"2BAFA0E7-019C-5FC8-BAB4-0B576B76CFF2", 0.0340, true, "Heure enregistrée à minuit pile (à confirmer)", 20250402, #date(2025, 4, 2), "00:00", "Caisse B", 50.000, "Non"},
+				        {"9774DCEA-C78D-5F69-8B48-550FCC67C343", 0.0309, true, "Heure enregistrée à minuit pile (à confirmer)", 20250419, #date(2025, 4, 19), "00:00", "Caisse B", 80.000, "Non"},
+				        {"2F8C3DFD-9316-53BF-B9F7-8CF9E859169B", 0.0280, true, "Heure inhabituelle", 20250402, #date(2025, 4, 2), "01:00", "Caisse A", 50.000, "Oui"},
+				        {"EC8EC57E-6F88-5337-AAEF-60185284B3FE", 0.0273, true, "Heure enregistrée à minuit pile (à confirmer)", 20250412, #date(2025, 4, 12), "00:00", "Caisse B", 50.000, "Non"},
+				        {"22B7D875-4AE4-5311-84E0-3A34E3863811", 0.0247, true, "Montant négatif ; Montant très éloigné des habitudes de la caisse", 20250410, #date(2025, 4, 10), "09:29", "Caisse B", -475.399, "Non"},
+				        {"B870B6B5-7437-5551-BD09-69314D904344", 0.0170, true, "Montant supérieur aux habitudes de la caisse", 20250419, #date(2025, 4, 19), "13:20", "Caisse B", 399.075, "Non"},
+				        {"8BDF7C20-E1C1-5D27-8D66-B50973F6F34D", 0.0126, true, "Montant supérieur aux habitudes de la caisse", 20250419, #date(2025, 4, 19), "14:25", "Caisse B", 306.236, "Non"},
+				        {"BE694AF8-295A-54B0-8E1C-A4671ACF2C2F", 0.0104, true, "Montant négatif ; Montant très éloigné des habitudes de la caisse", 20250410, #date(2025, 4, 10), "09:29", "Caisse B", -1558.991, "Non"},
+				        {"8AE8F84B-54AB-5FED-8D68-FA97933B2F47", 0.0100, true, "Montant très éloigné des habitudes de la caisse ; Heure inhabituelle", 20250418, #date(2025, 4, 18), "20:00", "Caisse B", 624.798, "Non"},
+				        {"459A65C4-6489-56AD-BD4A-D441C034E897", 0.0098, true, "Caisse peu utilisée", 20250418, #date(2025, 4, 18), "13:34", "Caisse E", 188.494, "Non"},
+				        {"0DD3D215-2AE7-565F-B2C4-54996A7AABF7", 0.0086, true, "Heure inhabituelle", 20250418, #date(2025, 4, 18), "01:00", "Caisse B", 133.800, "Non"},
+				        {"2A9DA823-3566-50D0-8C74-24725487420E", 0.0082, true, "Heure enregistrée à minuit pile (à confirmer)", 20250429, #date(2025, 4, 29), "00:00", "Caisse B", 130.000, "Non"},
+				        {"F42A2F9B-5872-5C8D-BB9C-DFD7BB68CE18", 0.0077, true, "Heure enregistrée à minuit pile (à confirmer)", 20250415, #date(2025, 4, 15), "00:00", "Caisse B", 200.000, "Non"},
+				        {"3C29D36E-83AD-5EA8-B59F-CD3BCECDC99C", 0.0030, true, "Combinaison de signaux inhabituelle", 20250405, #date(2025, 4, 5), "10:03", "Caisse A", 84.441, "Non"},
+				        {"299F1DFE-DB3C-59C6-9EC2-5F4CA05C22C7", 0.0028, true, "Combinaison de signaux inhabituelle", 20250329, #date(2025, 3, 29), "13:50", "Caisse B", 239.784, "Non"},
+				        {"DC006328-9624-5B1C-A91A-103C8CE31F91", 0.0021, true, "Montant négatif ; Montant très éloigné des habitudes de la caisse", 20250410, #date(2025, 4, 10), "09:32", "Caisse B", -1952.600, "Non"},
+				        {"2CA1871E-4D73-54A6-885A-4BF9CE89147B", 0.0002, true, "Montant très éloigné des habitudes de la caisse", 20250402, #date(2025, 4, 2), "14:19", "Caisse B", 998.693, "Non"},
+				        {"8DEC4054-DD2D-5125-AE17-1731229972C1", 0.0000, true, "Montant très éloigné des habitudes de la caisse", 20250328, #date(2025, 3, 28), "14:22", "Caisse A", 452.344, "Non"}
+				    })
+				in
+				    T
+

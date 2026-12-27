@@ -1,0 +1,25 @@
+table segment_client
+	lineageTag: b7d35b2d-fbb9-4a6a-9f3d-d1e4b83a6f80
+
+	column Company_Id
+		dataType: int64
+		isHidden
+		lineageTag: 3dcf3f54-3c4b-47ef-9e4d-45d6393fab70
+		summarizeBy: none
+		sourceColumn: Company_Id
+
+	column Segment
+		dataType: string
+		lineageTag: 70d95549-f174-4c8a-99c5-1e3822ad064d
+		summarizeBy: none
+		sourceColumn: Segment
+
+	partition segment_client = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Serveur, "DW_Health_Dimensions"),
+				    T = Source{[Schema="ml", Item="segment_client"]}[Data]
+				in
+				    T
+

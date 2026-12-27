@@ -1,0 +1,73 @@
+table fait_achats
+	lineageTag: f6dd304e-99dc-42bf-adbf-e2dbbe4f7e00
+
+	column Id
+		dataType: int64
+		isHidden
+		lineageTag: 49c2e0b7-76e1-4fca-90aa-ab30a159b909
+		summarizeBy: none
+		sourceColumn: Id
+
+	column Document_Id
+		dataType: int64
+		isHidden
+		lineageTag: 39fb2b0e-1891-408d-93fe-31a54033d9b0
+		summarizeBy: none
+		sourceColumn: Document_Id
+
+	column DateKey
+		dataType: int64
+		isHidden
+		lineageTag: 4ba99f62-c086-44e8-9951-189ac6588943
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column Product_Id
+		dataType: int64
+		isHidden
+		lineageTag: 7a2196ab-dd27-45b6-83d2-dd36561e1d0e
+		summarizeBy: none
+		sourceColumn: Product_Id
+
+	column Fournisseur_Id
+		dataType: int64
+		isHidden
+		lineageTag: 152f78fb-0c48-438c-bef2-dfd3bde03daa
+		summarizeBy: none
+		sourceColumn: Fournisseur_Id
+
+	column QuantiteAchetee
+		dataType: double
+		lineageTag: 718558a3-baf9-400e-a707-613eb444e9e6
+		summarizeBy: none
+		sourceColumn: QuantiteAchetee
+
+	column MontantAchat_HT
+		dataType: double
+		lineageTag: 71b0e172-fbf7-4b91-b4f5-001bc0a243e9
+		summarizeBy: none
+		sourceColumn: MontantAchat_HT
+
+	column Produit_SK
+		dataType: int64
+		isHidden
+		lineageTag: beefe8e7-5d47-4c8a-87c1-a6a25bc9d6a4
+		summarizeBy: none
+		sourceColumn: Produit_SK
+
+	column Fournisseur_SK
+		dataType: int64
+		isHidden
+		lineageTag: 5774d551-6987-49cd-ad8c-50419a10690a
+		summarizeBy: none
+		sourceColumn: Fournisseur_SK
+
+	partition fait_achats = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Serveur, "DW_Health_Dimensions"),
+				    T = Source{[Schema="pbi", Item="fait_achats"]}[Data]
+				in
+				    T
+

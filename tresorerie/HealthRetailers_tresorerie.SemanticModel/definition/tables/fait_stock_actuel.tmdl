@@ -1,0 +1,71 @@
+table fait_stock_actuel
+	lineageTag: f424aa7c-da70-4000-b837-55a66d408daf
+
+	/// Nombre de produits dont le stock dépasse le seuil d’alerte.
+	measure 'Produits disponibles' = COUNTROWS(FILTER(fait_stock_actuel, fait_stock_actuel[QuantiteActuelle] > fait_stock_actuel[QuantiteAlerte])) + 0
+		formatString: #,0
+		lineageTag: 95111bab-f1b0-4135-89d7-c53290b7e6ac
+
+	/// Quantité achetée, seulement pour les produits en rupture ou en stock faible.
+	measure 'Achats des produits en alerte' = IF([Produits en rupture] + [Produits en stock faible] > 0, [Quantité achetée])
+		formatString: #,0
+		lineageTag: 23b0fe30-9dfa-4adb-8e3b-746027fbd452
+
+	/// Aide à la commande : à commander, à surveiller ou à vérifier.
+	measure Décision = SWITCH(TRUE(), [Produits en rupture] + [Produits en stock faible] = 0, BLANK(), NOT([Quantité achetée] > 0), "À vérifier", [Produits en rupture] > 0, "À commander", "À surveiller")
+		lineageTag: 4899a884-3e63-4d42-a162-0eca973a19cc
+
+	column Product_Id
+		dataType: int64
+		isHidden
+		lineageTag: 5a7ba354-2690-4729-8169-750701995ae2
+		summarizeBy: count
+		sourceColumn: Product_Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		isHidden
+		lineageTag: 17b9b79b-5b05-4c9f-b031-c0ffd7f8967e
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column QuantiteActuelle
+		dataType: double
+		lineageTag: 06ad663e-79f1-4320-8ea5-fd228f8b8836
+		summarizeBy: sum
+		sourceColumn: QuantiteActuelle
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuantiteAlerte
+		dataType: double
+		lineageTag: afc771a5-5233-4750-918d-8102a910ff2d
+		summarizeBy: sum
+		sourceColumn: QuantiteAlerte
+
+		annotation SummarizationSetBy = Automatic
+
+	column EstSousSeuil
+		dataType: boolean
+		lineageTag: c9a5ae4f-5b23-4688-80bd-b22959d76d84
+		summarizeBy: none
+		sourceColumn: EstSousSeuil
+
+	column Produit_SK
+		dataType: int64
+		isHidden
+		lineageTag: e736339b-c05f-43da-990d-78d43cdbfdf9
+		summarizeBy: none
+		sourceColumn: Produit_SK
+
+	partition fait_stock_actuel = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Serveur, "DW_Health_Dimensions"),
+				    T = Source{[Schema="pbi", Item="fait_stock_actuel"]}[Data]
+				in
+				    T
+

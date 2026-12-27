@@ -1,0 +1,5 @@
+expression Serveur = "DESKTOP-2OSBDQE\MSSQLSERVER01" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 4a9ba6f1-ebbe-484e-a501-83e404b6778f
+
+	annotation PBI_ResultType = Text
+

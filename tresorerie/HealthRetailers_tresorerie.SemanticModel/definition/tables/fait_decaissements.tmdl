@@ -1,0 +1,74 @@
+table fait_decaissements
+	lineageTag: 8e790f1c-a4d6-4413-9f93-db53f1840929
+
+	column Id
+		dataType: int64
+		isHidden
+		lineageTag: 1bc69514-f051-4a82-a9be-648c45f1d343
+		summarizeBy: none
+		sourceColumn: Id
+
+	column Payment_Id
+		dataType: int64
+		isHidden
+		lineageTag: 6a42e10d-a0f3-44db-82fb-2a9acaf6a4b6
+		summarizeBy: none
+		sourceColumn: Payment_Id
+
+	column Document_Id
+		dataType: int64
+		isHidden
+		lineageTag: 3950a8db-35a9-4405-91fc-6a12ba4242a7
+		summarizeBy: none
+		sourceColumn: Document_Id
+
+	column DateKey
+		dataType: int64
+		isHidden
+		lineageTag: 072ee704-965b-4fea-aa1e-b5a9e927c749
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column PaymentMode_Id
+		dataType: int64
+		isHidden
+		lineageTag: 67e399a3-9d66-4f4a-91f3-5881c494a852
+		summarizeBy: none
+		sourceColumn: PaymentMode_Id
+
+	column Fournisseur_Id
+		dataType: int64
+		isHidden
+		lineageTag: 9bfd7c81-f1af-444e-84f6-60e4c14715f6
+		summarizeBy: none
+		sourceColumn: Fournisseur_Id
+
+	column Amount
+		dataType: double
+		lineageTag: 84eaabe3-313a-4c5d-a0a9-6eec079321be
+		summarizeBy: none
+		sourceColumn: Amount
+
+	column Paiement_SK
+		dataType: int64
+		isHidden
+		lineageTag: 89c3d3d8-c523-4e8f-bdcc-1f7f199a274c
+		summarizeBy: none
+		sourceColumn: Paiement_SK
+
+	column Fournisseur_SK
+		dataType: int64
+		isHidden
+		lineageTag: 8d3b3dd4-15b3-4a21-88fb-a7b92c7f3d99
+		summarizeBy: none
+		sourceColumn: Fournisseur_SK
+
+	partition fait_decaissements = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Serveur, "DW_Health_Dimensions"),
+				    T = Source{[Schema="pbi", Item="fait_decaissements"]}[Data]
+				in
+				    T
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "HealthRetailers_tresorerie"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0fc67b84-52c6-4427-94df-5e920fb45640"
+  }
+}

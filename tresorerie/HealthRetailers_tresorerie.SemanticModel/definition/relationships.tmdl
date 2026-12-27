@@ -1,0 +1,98 @@
+relationship fait_ventes_dim_temps
+	fromColumn: fait_ventes.DateKey
+	toColumn: dim_temps.DateKey
+
+relationship fait_stock_actuel_dim_temps
+	fromColumn: fait_stock_actuel.DateKey
+	toColumn: dim_temps.DateKey
+
+relationship fait_achats_dim_temps
+	fromColumn: fait_achats.DateKey
+	toColumn: dim_temps.DateKey
+
+relationship fait_encaissements_dim_temps
+	fromColumn: fait_encaissements.DateKey
+	toColumn: dim_temps.DateKey
+
+relationship fait_decaissements_dim_temps
+	fromColumn: fait_decaissements.DateKey
+	toColumn: dim_temps.DateKey
+
+relationship fait_ventes_dim_produit
+	fromColumn: fait_ventes.Produit_SK
+	toColumn: dim_produit.Produit_SK
+
+relationship fait_achats_dim_produit
+	fromColumn: fait_achats.Produit_SK
+	toColumn: dim_produit.Produit_SK
+
+relationship fait_stock_actuel_dim_produit
+	fromColumn: fait_stock_actuel.Produit_SK
+	toColumn: dim_produit.Produit_SK
+
+relationship fait_ventes_dim_client
+	fromColumn: fait_ventes.Client_SK
+	toColumn: dim_client.Client_SK
+
+relationship fait_encaissements_dim_client
+	isActive: false
+	fromColumn: fait_encaissements.Client_SK
+	toColumn: dim_client.Client_SK
+
+relationship fait_encaissements_dim_paiement
+	fromColumn: fait_encaissements.Paiement_SK
+	toColumn: dim_paiement.Paiement_SK
+
+relationship fait_decaissements_dim_paiement
+	fromColumn: fait_decaissements.Paiement_SK
+	toColumn: dim_paiement.Paiement_SK
+
+relationship fait_achats_dim_fournisseur
+	fromColumn: fait_achats.Fournisseur_SK
+	toColumn: dim_fournisseur.Fournisseur_SK
+
+relationship fait_decaissements_dim_fournisseur
+	fromColumn: fait_decaissements.Fournisseur_SK
+	toColumn: dim_fournisseur.Fournisseur_SK
+
+relationship segment_client_dim_client
+	fromColumn: segment_client.Company_Id
+	toColumn: dim_client.Company_Id
+
+relationship anomalie_vente_fait_ventes
+	fromColumn: anomalie_vente.LigneVente_Id
+	toColumn: fait_ventes.Id
+
+relationship AutoDetected_c9fa5a82-52fc-47e9-aaff-cb1ef33f1e76
+	fromColumn: previsions_demande.DateKey
+	toColumn: dim_temps.DateKey
+
+relationship AutoDetected_5f4d55b4-0682-4ac4-9773-41708d507bdc
+	crossFilteringBehavior: bothDirections
+	fromColumn: risque_rupture.Product_Id
+	toColumn: dim_produit.Product_Id
+
+relationship AutoDetected_f45e16d5-9cbd-4781-a696-97fd808a8ae1
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: risque_rupture.Product_Id
+	toColumn: fait_stock_actuel.Product_Id
+
+relationship AutoDetected_c4de2cb7-c033-40c7-b219-3ef224a44097
+	isActive: false
+	fromColumn: anomalie_vente.Produit
+	toColumn: risque_rupture.Produit
+
+relationship 9f4ed9d4-5b68-4c82-910b-30dab81db9d3
+	fromColumn: anomalie_caisse.DateKey
+	toColumn: dim_temps.DateKey
+
+relationship e31bbea4-7af0-4532-ae5f-d02e08b6513e
+	fromColumn: 'Pièces achats'.Produit_SK
+	toColumn: dim_produit.Produit_SK
+
+relationship 270f988a-f50f-4d10-a441-cba3cc06c238
+	fromColumn: 'Pièces achats'.Fournisseur_SK
+	toColumn: dim_fournisseur.Fournisseur_SK
+

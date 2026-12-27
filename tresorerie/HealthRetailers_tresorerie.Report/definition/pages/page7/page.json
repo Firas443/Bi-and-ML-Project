@@ -1,0 +1,51 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "page7",
+  "displayName": "Achats",
+  "displayOption": "FitToPage",
+  "width": 1280,
+  "height": 720,
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "v0122",
+      "target": "6833ee0fdd4b4e0daeaf",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v0122",
+      "target": "71308f3a99ef44b4b7f6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v0122",
+      "target": "dd9c2068155a4aa5b03f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v0122",
+      "target": "v0117",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v0122",
+      "target": "v0118",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v0122",
+      "target": "v0119",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v0122",
+      "target": "v0120",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v0122",
+      "target": "v0121",
+      "type": "NoFilter"
+    }
+  ]
+}

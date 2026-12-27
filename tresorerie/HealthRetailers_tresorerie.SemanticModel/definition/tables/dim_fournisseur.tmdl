@@ -1,0 +1,32 @@
+table dim_fournisseur
+	lineageTag: 25c7816a-cfa2-4591-9fe5-36ad4fb1002d
+
+	column Fournisseur_SK
+		dataType: int64
+		isHidden
+		lineageTag: 7ce01571-9f7f-46a8-a44f-f836f6a5b96b
+		summarizeBy: none
+		sourceColumn: Fournisseur_SK
+
+	column Fournisseur_Id
+		dataType: int64
+		isHidden
+		lineageTag: ce8b6822-3a8b-4194-84d8-387e640aec98
+		summarizeBy: none
+		sourceColumn: Fournisseur_Id
+
+	column Nom
+		dataType: string
+		lineageTag: 72d85955-4a6a-4ab1-8336-8c50c17cb83b
+		summarizeBy: none
+		sourceColumn: Nom
+
+	partition dim_fournisseur = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Serveur, "DW_Health_Dimensions"),
+				    T = Source{[Schema="pbi", Item="dim_fournisseur"]}[Data]
+				in
+				    T
+

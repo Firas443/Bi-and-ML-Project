@@ -1,0 +1,38 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["dim_temps","dim_produit","dim_client","dim_paiement","dim_fournisseur","fait_ventes","fait_stock_actuel","fait_achats","fait_encaissements","fait_decaissements","Securite","prevision_demande","anomalie_vente","anomalie_caisse","segment_client","Serveur","previsions_demande","risque_rupture"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_temps
+ref table dim_produit
+ref table dim_client
+ref table dim_paiement
+ref table dim_fournisseur
+ref table fait_ventes
+ref table fait_stock_actuel
+ref table fait_achats
+ref table fait_encaissements
+ref table fait_decaissements
+ref table Securite
+ref table prevision_demande
+ref table anomalie_vente
+ref table anomalie_caisse
+ref table segment_client
+ref table _Mesures
+ref table previsions_demande
+ref table risque_rupture
+ref table 'Pièces achats'
+ref table 'Comparatif achats'
+
+ref role RLS_Complet
+ref role RLS_SansCout
+

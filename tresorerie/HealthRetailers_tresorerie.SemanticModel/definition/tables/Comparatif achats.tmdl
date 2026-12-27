@@ -1,0 +1,66 @@
+table 'Comparatif achats'
+	lineageTag: 5b69e902-8a48-4e81-9502-e41c63c14c58
+
+	column Indicateur
+		dataType: string
+		lineageTag: d41ec938-40d0-4026-9ea0-6bace4a4c0a2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Indicateur]
+		sortByColumn: Ordre
+
+	column Ordre
+		dataType: int64
+		isHidden
+		lineageTag: 6b839cc6-121d-43b2-99a5-55f6501f877f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ordre]
+
+	column Colonne
+		dataType: string
+		lineageTag: b893ba40-4390-40f5-8226-a5881d6d8c0e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Colonne]
+		sortByColumn: Position
+
+	column Position
+		dataType: int64
+		isHidden
+		lineageTag: e275f0a3-852b-40e3-ad96-e69f697c294e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Position]
+
+	column Mode
+		dataType: int64
+		isHidden
+		lineageTag: d5b7aadd-97cc-4c1d-8904-a440870573f1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mode]
+
+	partition 'Comparatif achats' = calculated
+		mode: import
+		source =
+				DATATABLE("Indicateur", STRING, "Ordre", INTEGER, "Colonne", STRING, "Position", INTEGER, "Mode", INTEGER,
+				    {
+				        {"En hausse",1,"Produit × fournisseur",1,0},
+				        {"En hausse",1,"Impact estimé HT",2,0},
+				        {"En baisse",2,"Produit × fournisseur",1,0},
+				        {"En baisse",2,"Impact estimé HT",2,0},
+				        {"Stable",3,"Produit × fournisseur",1,0},
+				        {"Stable",3,"Impact estimé HT",2,0},
+				        {"Sans achat précédent",4,"Produit × fournisseur",1,0},
+				        {"Sans achat précédent",4,"Impact estimé HT",2,0},
+				        {"Prix avant remise",1,"Achat précédent",1,1},
+				        {"Prix avant remise",1,"Dernier achat",2,1},
+				        {"Remise",2,"Achat précédent",1,1},
+				        {"Remise",2,"Dernier achat",2,1},
+				        {"Prix net HT",3,"Achat précédent",1,1},
+				        {"Prix net HT",3,"Dernier achat",2,1},
+				        {"Quantité",4,"Achat précédent",1,1},
+				        {"Quantité",4,"Dernier achat",2,1}
+				    })
+

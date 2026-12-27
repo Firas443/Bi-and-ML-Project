@@ -1,0 +1,106 @@
+table anomalie_vente
+	lineageTag: e4e3cdf4-bef5-4ccb-afaf-b99d4f4b3e9f
+
+	column LigneVente_Id
+		dataType: int64
+		isHidden
+		lineageTag: 35547fd1-742d-4b69-9e40-37889bb08ea0
+		summarizeBy: none
+		sourceColumn: LigneVente_Id
+
+	column Score
+		dataType: double
+		lineageTag: 7450cbdc-aef9-43be-a7d4-5abf879306c8
+		summarizeBy: sum
+		sourceColumn: Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column EstAnomalie
+		dataType: boolean
+		lineageTag: 0c66f622-a63c-42db-b8c7-b098b42681eb
+		summarizeBy: none
+		sourceColumn: EstAnomalie
+
+	column Motif
+		dataType: string
+		lineageTag: 4d992e61-0b27-4508-8ed0-135cd036e6af
+		summarizeBy: none
+		sourceColumn: Motif
+
+	column Vendeur
+		dataType: string
+		lineageTag: 43467d87-d445-4643-9fe6-a64cc0594c57
+		summarizeBy: none
+		sourceColumn: Vendeur
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateVente
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5e53fc10-5aff-4787-a561-f566455cdaf2
+		summarizeBy: none
+		sourceColumn: DateVente
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Heure
+		dataType: string
+		lineageTag: 8a452531-d47d-402d-bf38-67d92ca95e9a
+		summarizeBy: none
+		sourceColumn: Heure
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produit
+		dataType: string
+		lineageTag: 380fe3b1-61eb-4a8b-9a9d-1a005639fd76
+		summarizeBy: none
+		sourceColumn: Produit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantite
+		dataType: double
+		lineageTag: a29de3b9-4d50-4ab5-9a43-24b64e6bd12c
+		summarizeBy: sum
+		sourceColumn: Quantite
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Montant_HT
+		dataType: double
+		lineageTag: 57e7a90a-b4f9-4c07-8341-206ef449624e
+		summarizeBy: sum
+		sourceColumn: Montant_HT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Priorite
+		dataType: string
+		lineageTag: d6abffd9-4106-4acf-816f-3f17fd102a67
+		summarizeBy: none
+		sourceColumn: Priorite
+
+		annotation SummarizationSetBy = Automatic
+
+	partition anomalie_vente = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Serveur, "DW_Health_Dimensions"),
+				    T = Source{[Schema="ml", Item="anomalie_vente"]}[Data]
+				in
+				    T
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

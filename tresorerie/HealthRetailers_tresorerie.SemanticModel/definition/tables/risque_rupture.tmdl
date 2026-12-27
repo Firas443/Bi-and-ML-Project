@@ -1,0 +1,70 @@
+table risque_rupture
+	lineageTag: 8a1b5617-7b0b-4bec-88ab-c930d18b4833
+
+	column Product_Id
+		dataType: int64
+		formatString: 0
+		lineageTag: 801f1d8c-ac6f-4d77-a024-2468f286fafc
+		summarizeBy: none
+		sourceColumn: Product_Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produit
+		dataType: string
+		lineageTag: b185ff97-98f2-450f-80d8-a7f9b88d43cb
+		summarizeBy: none
+		sourceColumn: Produit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Niveau
+		dataType: string
+		lineageTag: e4f597bf-dcdc-407b-8632-d914db0dc901
+		summarizeBy: none
+		sourceColumn: Niveau
+
+		annotation SummarizationSetBy = Automatic
+
+	column Score_Risque
+		dataType: double
+		lineageTag: 367bf58b-82b0-4d97-b503-7d70d4a034aa
+		summarizeBy: sum
+		sourceColumn: Score_Risque
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Stock_Actuel
+		dataType: double
+		formatString: 0
+		lineageTag: 44f7cf74-b04b-4404-8a1d-bd80ce1db151
+		summarizeBy: sum
+		sourceColumn: Stock_Actuel
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateAnalyse
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 1ec1d8c8-0f62-4030-ba46-13c3f4a7cf1e
+		summarizeBy: none
+		sourceColumn: DateAnalyse
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition risque_rupture = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("DESKTOP-2OSBDQE\MSSQLSERVER01"),
+				    DW_Health_Dimensions = Source{[Name="DW_Health_Dimensions"]}[Data],
+				    ml_risque_rupture = DW_Health_Dimensions{[Schema="ml",Item="risque_rupture"]}[Data]
+				in
+				    ml_risque_rupture
+
+	changedProperty = Name
+

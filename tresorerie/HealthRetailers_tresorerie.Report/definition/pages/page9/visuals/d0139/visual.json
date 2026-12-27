@@ -1,0 +1,225 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "d0139",
+  "position": {
+    "x": 214,
+    "y": 466,
+    "z": 17000,
+    "height": 202,
+    "width": 1046,
+    "tabOrder": 17000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "anomalie_caisse"
+                    }
+                  },
+                  "Property": "DateOperation"
+                }
+              },
+              "queryRef": "anomalie_caisse.DateOperation",
+              "nativeQueryRef": "Date",
+              "displayName": "Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "anomalie_caisse"
+                    }
+                  },
+                  "Property": "Heure"
+                }
+              },
+              "queryRef": "anomalie_caisse.Heure",
+              "nativeQueryRef": "Heure"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "anomalie_caisse"
+                    }
+                  },
+                  "Property": "Caisse"
+                }
+              },
+              "queryRef": "anomalie_caisse.Caisse",
+              "nativeQueryRef": "Caisse"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "anomalie_caisse"
+                    }
+                  },
+                  "Property": "Montant"
+                }
+              },
+              "queryRef": "anomalie_caisse.Montant",
+              "nativeQueryRef": "Montant (€)",
+              "displayName": "Montant (€)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "anomalie_caisse"
+                    }
+                  },
+                  "Property": "Annulee"
+                }
+              },
+              "queryRef": "anomalie_caisse.Annulee",
+              "nativeQueryRef": "Annulée",
+              "displayName": "Annulée"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "anomalie_caisse"
+                    }
+                  },
+                  "Property": "Score"
+                }
+              },
+              "queryRef": "anomalie_caisse.Score",
+              "nativeQueryRef": "Score d'anomalie",
+              "displayName": "Score d'anomalie"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "anomalie_caisse"
+                    }
+                  },
+                  "Property": "Motif"
+                }
+              },
+              "queryRef": "anomalie_caisse.Motif",
+              "nativeQueryRef": "Motif"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "anomalie_caisse"
+                  }
+                },
+                "Property": "Score"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

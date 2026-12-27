@@ -1,0 +1,85 @@
+table dim_temps
+	lineageTag: 97614b4a-5da7-4bac-8683-a682cf439351
+	dataCategory: Time
+
+	column DateKey
+		dataType: int64
+		isHidden
+		lineageTag: 85c45b1a-0259-4c1b-9aa9-e24a916040bf
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd/MM/yyyy
+		lineageTag: 5fbb9dec-acf3-4e84-9b78-62c2695c4a76
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Annee
+		dataType: int64
+		lineageTag: 0df60196-fef0-48cd-8b67-e79273e38435
+		summarizeBy: sum
+		sourceColumn: Annee
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: int64
+		lineageTag: 4148a4a0-3003-479c-97a2-bdeab8610d64
+		summarizeBy: sum
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mois
+		dataType: int64
+		lineageTag: 2b753d6d-cccf-41ea-b4b2-814ff629252d
+		summarizeBy: sum
+		sourceColumn: Mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column SemaineISO
+		dataType: int64
+		lineageTag: 1127473d-14d8-4352-945a-4e0dcfd8da42
+		summarizeBy: sum
+		sourceColumn: SemaineISO
+
+		annotation SummarizationSetBy = Automatic
+
+	column EstFerie
+		dataType: boolean
+		lineageTag: d5933c6e-6d1f-4f8f-b71d-c8025087d5b3
+		summarizeBy: none
+		sourceColumn: EstFerie
+
+	column MoisAnnee = DATE(dim_temps[Annee], dim_temps[Mois], 1)
+		dataType: dateTime
+		formatString: MMM yyyy
+		lineageTag: 76244eba-f7ca-43fe-9a88-cc554177bb68
+		summarizeBy: none
+
+	column NomMois = SWITCH(dim_temps[Mois], 1,"Janvier", 2,"Février", 3,"Mars", 4,"Avril", 5,"Mai", 6,"Juin", 7,"Juillet", 8,"Août", 9,"Septembre", 10,"Octobre", 11,"Novembre", 12,"Décembre")
+		dataType: string
+		lineageTag: 5a9aef8e-27ae-45a4-94bb-3db5735de5c7
+		sortByColumn: Mois
+
+	column JourAvecAchats = COUNTROWS(RELATEDTABLE(fait_achats)) > 0
+		dataType: boolean
+		isHidden
+		lineageTag: c1579fac-abfa-4c49-b198-6224ea29cda9
+		summarizeBy: none
+
+	partition dim_temps = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Serveur, "DW_Health_Dimensions"),
+				    T = Source{[Schema="pbi", Item="dim_temps"]}[Data]
+				in
+				    T
+

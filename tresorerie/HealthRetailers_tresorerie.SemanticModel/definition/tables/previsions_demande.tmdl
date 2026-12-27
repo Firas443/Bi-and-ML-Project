@@ -1,0 +1,104 @@
+table previsions_demande
+	lineageTag: c61cad75-98e3-4311-83d2-f592e38165b7
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: b2671a49-d636-4298-b54b-8285bc5e0dad
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semaine
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4e3fe135-ca4d-4dfc-9989-dc498add2b63
+		summarizeBy: none
+		sourceColumn: Semaine
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Famille
+		dataType: string
+		lineageTag: 076e397d-9810-4e0d-9ff0-4b54b308e5c0
+		summarizeBy: none
+		sourceColumn: Famille
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		lineageTag: 5847c123-d2b4-4d9f-9516-dd7d525ebfea
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantite_Reelle
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a9e4b9a-9351-4c96-9320-4e3cb77a093d
+		summarizeBy: sum
+		sourceColumn: Quantite_Reelle
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantite_Prevue
+		dataType: int64
+		formatString: 0
+		lineageTag: 92f6d1e4-210c-41e0-bada-bf9d447f6d3f
+		summarizeBy: sum
+		sourceColumn: Quantite_Prevue
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prevision_Naive
+		dataType: int64
+		formatString: 0
+		lineageTag: b94373e9-8ae5-42db-b8db-0acb10d1867d
+		summarizeBy: sum
+		sourceColumn: Prevision_Naive
+
+		annotation SummarizationSetBy = Automatic
+
+	column Borne_Basse
+		dataType: int64
+		formatString: 0
+		lineageTag: 87867af4-d512-4507-84db-a49b41cb9337
+		summarizeBy: sum
+		sourceColumn: Borne_Basse
+
+		annotation SummarizationSetBy = Automatic
+
+	column Borne_Haute
+		dataType: int64
+		formatString: 0
+		lineageTag: a0d9f840-4709-418b-bd2d-82c59cc90745
+		summarizeBy: sum
+		sourceColumn: Borne_Haute
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modele
+		dataType: string
+		lineageTag: 707cb451-2570-4bf3-834b-ae17f528ee1d
+		summarizeBy: none
+		sourceColumn: Modele
+
+		annotation SummarizationSetBy = Automatic
+
+	partition previsions_demande = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\USER\Desktop\3IA\python for data engineering projet\health-retailers\previsions_demande.csv"),[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"En-têtes promus" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"DateKey", Int64.Type}, {"Semaine", type date}, {"Famille", type text}, {"Type", type text}, {"Quantite_Reelle", Int64.Type}, {"Quantite_Prevue", Int64.Type}, {"Prevision_Naive", Int64.Type}, {"Borne_Basse", Int64.Type}, {"Borne_Haute", Int64.Type}, {"Modele", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

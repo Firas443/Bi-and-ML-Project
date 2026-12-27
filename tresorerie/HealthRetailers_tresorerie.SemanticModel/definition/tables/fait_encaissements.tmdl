@@ -1,0 +1,74 @@
+table fait_encaissements
+	lineageTag: 7e7d2c15-83a7-4a40-ac12-6e0e463587b8
+
+	column Id
+		dataType: int64
+		isHidden
+		lineageTag: 96cb8791-5151-414d-85d6-a1a24a4f1e16
+		summarizeBy: none
+		sourceColumn: Id
+
+	column Payment_Id
+		dataType: int64
+		isHidden
+		lineageTag: 93d716d0-54b8-416c-859b-9f5db572be1a
+		summarizeBy: none
+		sourceColumn: Payment_Id
+
+	column Document_Id
+		dataType: int64
+		isHidden
+		lineageTag: 449e22d4-0aa7-44ae-9cdb-e9647a9dd553
+		summarizeBy: none
+		sourceColumn: Document_Id
+
+	column DateKey
+		dataType: int64
+		isHidden
+		lineageTag: ff9f7b78-387f-4de1-83e8-171f75c2b991
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column PaymentMode_Id
+		dataType: int64
+		isHidden
+		lineageTag: c08e6c81-e3e2-47e2-b0bb-997df37468d6
+		summarizeBy: none
+		sourceColumn: PaymentMode_Id
+
+	column Company_Id
+		dataType: int64
+		isHidden
+		lineageTag: 4930751c-00df-4961-857a-8a93d385fa08
+		summarizeBy: none
+		sourceColumn: Company_Id
+
+	column Amount
+		dataType: double
+		lineageTag: 6208984b-6501-4769-aab0-67bf6cf2035c
+		summarizeBy: none
+		sourceColumn: Amount
+
+	column Client_SK
+		dataType: int64
+		isHidden
+		lineageTag: 641d2ea1-d589-4bf7-94b6-0b36b7d17ef0
+		summarizeBy: none
+		sourceColumn: Client_SK
+
+	column Paiement_SK
+		dataType: int64
+		isHidden
+		lineageTag: 9eb878d6-66f5-4ea1-be5d-21440916cee6
+		summarizeBy: none
+		sourceColumn: Paiement_SK
+
+	partition fait_encaissements = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Serveur, "DW_Health_Dimensions"),
+				    T = Source{[Schema="pbi", Item="fait_encaissements"]}[Data]
+				in
+				    T
+

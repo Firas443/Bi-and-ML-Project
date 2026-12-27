@@ -1,0 +1,40 @@
+table Securite
+	isHidden
+	lineageTag: a769623f-0c6d-44b8-a983-9a8a7ccc948b
+
+	column Email
+		dataType: string
+		lineageTag: d6b731ea-459b-453d-ac06-7f87f2fd1abf
+		summarizeBy: none
+		sourceColumn: Email
+
+	column NomComplet
+		dataType: string
+		lineageTag: a2626253-53c3-4b6d-bdbd-e71f2da83320
+		summarizeBy: none
+		sourceColumn: NomComplet
+
+	column Role
+		dataType: string
+		lineageTag: f04d4f7d-8a68-4752-ac45-022ed3377034
+		summarizeBy: none
+		sourceColumn: Role
+
+	partition Securite = m
+		mode: import
+		source =
+				let
+				    // Copie de travail : liste integree au fichier (remplace la vue SQL pbi.Securite)
+				    T = #table(type table [Email = text, NomComplet = text, Role = text], {
+				        {"amal.mahsni@esprit.tn", "Amal Mahsni", "Admin"},
+				        {"client@example.com", "Responsable clients", "Client"},
+				        {"commercial@example.com", "Responsable commercial", "Commercial"},
+				        {"direction@example.com", "Direction générale", "Direction"},
+				        {"finance@example.com", "Responsable financier", "Finance"},
+				        {"stock@example.com", "Responsable stock", "Stock"},
+				        {"rabiiyoussef.benali@esprit.tn", "Rabii Youssef Benali", "Finance"},
+				        {"BenAbdallah.Firas@esprit.tn", "Firas Ben Abdallah", "Achats"}
+				    })
+				in
+				    T
+

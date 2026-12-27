@@ -1,0 +1,49 @@
+table dim_produit
+	lineageTag: e68e1a5c-7683-454d-8742-f482f257e5af
+
+	column Produit_SK
+		dataType: int64
+		isHidden
+		lineageTag: ccccec0e-6783-49fd-b3bd-18ceb70e7525
+		summarizeBy: none
+		sourceColumn: Produit_SK
+
+	column Product_Id
+		dataType: int64
+		isHidden
+		lineageTag: c6723806-8378-436f-9799-0ca8c5969d4f
+		summarizeBy: none
+		sourceColumn: Product_Id
+
+	column Libelle
+		dataType: string
+		lineageTag: d8f2ce96-3176-458a-b5cc-da24db88d84b
+		summarizeBy: none
+		sourceColumn: Libelle
+
+	column Famille
+		dataType: string
+		lineageTag: 2ab60135-23e2-4a28-bcd0-b0eb0cd4039f
+		summarizeBy: none
+		sourceColumn: Famille
+
+	column Marque
+		dataType: string
+		lineageTag: cd102d0b-9f02-4aa0-989c-d481f5231837
+		summarizeBy: none
+		sourceColumn: Marque
+
+	column GroupeFamille = SWITCH(TRUE(), dim_produit[Famille] = "TOILETTE", "Toilette", LEFT(dim_produit[Famille], 11) = "COMPLEMENTS", "Compléments", dim_produit[Famille] = "NON RENSEIGNE", "Non renseigné", "Autres")
+		dataType: string
+		lineageTag: 914321e9-f930-4482-a85c-9b4927a6a82d
+		summarizeBy: none
+
+	partition dim_produit = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Serveur, "DW_Health_Dimensions"),
+				    T = Source{[Schema="pbi", Item="dim_produit"]}[Data]
+				in
+				    T
+

@@ -1,0 +1,85 @@
+table fait_ventes
+	lineageTag: f72f032e-ccba-448c-8f45-49effc6557db
+
+	column Id
+		dataType: int64
+		isHidden
+		lineageTag: bba6f08e-7e00-4689-892b-6e4990aab521
+		summarizeBy: none
+		sourceColumn: Id
+
+	column Document_Id
+		dataType: int64
+		isHidden
+		lineageTag: a9c9e6ce-c0de-4e70-9979-0c61e86f066d
+		summarizeBy: none
+		sourceColumn: Document_Id
+
+	column DateKey
+		dataType: int64
+		isHidden
+		lineageTag: 93863144-bf27-4ce7-8535-e8ba441647bf
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column Product_Id
+		dataType: int64
+		isHidden
+		lineageTag: d5f508b0-94fc-4200-b5ea-4a80dbc6eedd
+		summarizeBy: none
+		sourceColumn: Product_Id
+
+	column Company_Id
+		dataType: int64
+		isHidden
+		lineageTag: 3ad9a83a-a58b-4ce1-9dc0-257a2845476f
+		summarizeBy: none
+		sourceColumn: Company_Id
+
+	column QuantiteVendue
+		dataType: double
+		lineageTag: e61a4ca7-3f98-444d-9801-218e6abe842f
+		summarizeBy: none
+		sourceColumn: QuantiteVendue
+
+	column Remise_HT
+		dataType: double
+		lineageTag: 3167ea9a-912a-4345-97a7-a18816c70462
+		summarizeBy: none
+		sourceColumn: Remise_HT
+
+	column CA_HT
+		dataType: double
+		lineageTag: 849c9728-73d0-4e23-b9be-8c3791e6eb1a
+		summarizeBy: none
+		sourceColumn: CA_HT
+
+	column Cout_HT
+		dataType: double
+		lineageTag: 69868768-ef19-46b8-b9e8-a2b3c87ecd7c
+		summarizeBy: none
+		sourceColumn: Cout_HT
+
+	column Produit_SK
+		dataType: int64
+		isHidden
+		lineageTag: 2d9ea9a1-f3f1-49e2-9b8b-781b4e643c67
+		summarizeBy: none
+		sourceColumn: Produit_SK
+
+	column Client_SK
+		dataType: int64
+		isHidden
+		lineageTag: c7a9af5e-3c15-430c-bd3d-12fcb6baabcb
+		summarizeBy: none
+		sourceColumn: Client_SK
+
+	partition fait_ventes = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Serveur, "DW_Health_Dimensions"),
+				    T = Source{[Schema="pbi", Item="fait_ventes"]}[Data]
+				in
+				    T
+

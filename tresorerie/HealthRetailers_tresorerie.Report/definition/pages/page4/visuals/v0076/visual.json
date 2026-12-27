@@ -1,0 +1,276 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "v0076",
+  "position": {
+    "x": 751,
+    "y": 488,
+    "z": 19000,
+    "height": 186,
+    "width": 509,
+    "tabOrder": 19000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "anomalie_vente"
+                    }
+                  },
+                  "Property": "Priorite"
+                }
+              },
+              "queryRef": "anomalie_vente.Priorite",
+              "nativeQueryRef": "Priorite"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "anomalie_vente"
+                    }
+                  },
+                  "Property": "DateVente"
+                }
+              },
+              "queryRef": "anomalie_vente.DateVente",
+              "nativeQueryRef": "DateVente",
+              "format": "d"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "anomalie_vente"
+                    }
+                  },
+                  "Property": "Heure"
+                }
+              },
+              "queryRef": "anomalie_vente.Heure",
+              "nativeQueryRef": "Heure"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "anomalie_vente"
+                    }
+                  },
+                  "Property": "Vendeur"
+                }
+              },
+              "queryRef": "anomalie_vente.Vendeur",
+              "nativeQueryRef": "Vendeur"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "anomalie_vente"
+                    }
+                  },
+                  "Property": "Produit"
+                }
+              },
+              "queryRef": "anomalie_vente.Produit",
+              "nativeQueryRef": "Produit"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "anomalie_vente"
+                        }
+                      },
+                      "Property": "Montant_HT"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(anomalie_vente.Montant_HT)",
+              "nativeQueryRef": "Montant_HT"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "anomalie_vente"
+                    }
+                  },
+                  "Property": "Motif"
+                }
+              },
+              "queryRef": "anomalie_vente.Motif",
+              "nativeQueryRef": "Motif"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "anomalie_vente"
+                  }
+                },
+                "Property": "Priorite"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "46.048354327509145D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "anomalie_vente.Vendeur"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "194.44840992874566D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "anomalie_vente.Produit"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "49.02763104429094D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(anomalie_vente.Montant_HT)"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

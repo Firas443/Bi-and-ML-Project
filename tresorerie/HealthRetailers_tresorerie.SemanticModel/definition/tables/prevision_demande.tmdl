@@ -1,0 +1,51 @@
+table prevision_demande
+	lineageTag: 89d80ad7-50ec-4d21-a1d9-04a56d19be8f
+
+	column Semaine
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8f036175-3745-465e-b2e6-3874ad7b0608
+		summarizeBy: none
+		sourceColumn: Semaine
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Niveau
+		dataType: string
+		lineageTag: 9f2b399b-832a-4352-bc7e-0dddcaf329b6
+		summarizeBy: none
+		sourceColumn: Niveau
+
+	column Libelle
+		dataType: string
+		lineageTag: dea13012-caae-4541-8d4c-b4b1ef6ea299
+		summarizeBy: none
+		sourceColumn: Libelle
+
+	column QuantitePrevue
+		dataType: double
+		lineageTag: 50792213-c709-49e9-a0d6-c12f7e64363b
+		summarizeBy: none
+		sourceColumn: QuantitePrevue
+
+	column QuantiteReelle
+		dataType: double
+		lineageTag: 2b877932-0f68-4b06-8300-71f8128ef0e5
+		summarizeBy: none
+		sourceColumn: QuantiteReelle
+
+	column Modele
+		dataType: string
+		lineageTag: 5b2c4851-2643-43a4-9642-330cfc3fecee
+		summarizeBy: none
+		sourceColumn: Modele
+
+	partition prevision_demande = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Serveur, "DW_Health_Dimensions"),
+				    T = Source{[Schema="ml", Item="prevision_demande"]}[Data]
+				in
+				    T
+
