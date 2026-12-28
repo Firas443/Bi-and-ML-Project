@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "stk_famille",
   "position": {
-    "x": 214,
-    "y": 483,
+    "x": 187.0,
+    "y": 466.62,
     "z": 15000,
-    "height": 189,
-    "width": 510,
+    "height": 168.38,
+    "width": 521.87,
     "tabOrder": 15000
   },
   "visual": {
@@ -234,7 +234,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#5B6B7A'"
+                      "Value": "'#4F635A'"
                     }
                   }
                 }
@@ -279,7 +279,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#5B6B7A'"
+                      "Value": "'#4F635A'"
                     }
                   }
                 }

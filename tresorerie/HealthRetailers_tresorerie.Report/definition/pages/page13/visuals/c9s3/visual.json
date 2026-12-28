@@ -3,9 +3,9 @@
   "name": "c9s3",
   "position": {
     "x": 952,
-    "y": 34,
+    "y": 22,
     "z": 9003,
-    "width": 192,
+    "width": 190,
     "height": 38,
     "tabOrder": 9003
   },
@@ -67,7 +67,7 @@
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "10D"
                 }
               }
             },
@@ -76,9 +76,16 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F2A43'"
+                      "Value": "'#0B1F18'"
                     }
                   }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             }

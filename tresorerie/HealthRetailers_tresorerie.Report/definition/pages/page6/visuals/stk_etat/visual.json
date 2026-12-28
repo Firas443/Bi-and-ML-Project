@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "stk_etat",
   "position": {
-    "x": 214,
-    "y": 238,
+    "x": 187.0,
+    "y": 240.0,
     "z": 14000,
-    "height": 189,
-    "width": 510,
+    "height": 168.38,
+    "width": 521.87,
     "tabOrder": 14000
   },
   "visual": {
@@ -135,7 +135,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#5B6B7A'"
+                      "Value": "'#4F635A'"
                     }
                   }
                 }
@@ -197,6 +197,19 @@
           },
           "selector": {
             "metadata": "fait_stock_actuel.Produits disponibles"
+          }
+        }
+      ],
+      "slices": [
+        {
+          "properties": {
+            "innerRadiusRatio": {
+              "expr": {
+                "Literal": {
+                  "Value": "74L"
+                }
+              }
+            }
           }
         }
       ]

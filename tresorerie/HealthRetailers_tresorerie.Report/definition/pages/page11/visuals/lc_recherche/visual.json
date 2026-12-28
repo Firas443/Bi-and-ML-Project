@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "lc_recherche",
   "position": {
-    "x": 606,
-    "y": 34,
+    "x": 608,
+    "y": 22,
     "z": 8500,
     "height": 38,
-    "width": 222,
+    "width": 220,
     "tabOrder": 8500
   },
   "visual": {
@@ -80,7 +80,7 @@
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "10D"
                 }
               }
             },
@@ -89,9 +89,16 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F2A43'"
+                      "Value": "'#0B1F18'"
                     }
                   }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             }

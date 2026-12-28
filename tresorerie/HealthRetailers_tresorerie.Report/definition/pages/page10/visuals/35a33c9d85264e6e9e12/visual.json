@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "35a33c9d85264e6e9e12",
   "position": {
-    "x": 216,
-    "y": 532,
+    "x": 188.26,
+    "y": 527.3,
     "z": 17000,
-    "height": 144,
-    "width": 1042,
+    "height": 111.0,
+    "width": 1069.47,
     "tabOrder": 17000
   },
   "visual": {
@@ -186,7 +186,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#5B6B7A'"
+                      "Value": "'#4F635A'"
                     }
                   }
                 }
@@ -197,7 +197,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F5F7FA'"
+                      "Value": "'#EAF4EF'"
                     }
                   }
                 }
@@ -355,7 +355,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F2A43'"
+                      "Value": "'#0B1F18'"
                     }
                   }
                 }
@@ -366,7 +366,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F2A43'"
+                      "Value": "'#0B1F18'"
                     }
                   }
                 }
@@ -377,7 +377,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#F8FBFA'"
                     }
                   }
                 }
@@ -388,7 +388,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#F8FBFA'"
                     }
                   }
                 }
@@ -471,7 +471,7 @@
                           },
                           "Value": {
                             "Literal": {
-                              "Value": "'#0F2A43'"
+                              "Value": "'#0B1F18'"
                             }
                           }
                         }
@@ -561,7 +561,7 @@
                           },
                           "Value": {
                             "Literal": {
-                              "Value": "'#0F2A43'"
+                              "Value": "'#0B1F18'"
                             }
                           }
                         }
@@ -651,7 +651,7 @@
                           },
                           "Value": {
                             "Literal": {
-                              "Value": "'#0F2A43'"
+                              "Value": "'#0B1F18'"
                             }
                           }
                         }
@@ -703,7 +703,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E6EBF0'"
+                      "Value": "'#E4ECE7'"
                     }
                   }
                 }
@@ -714,7 +714,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D5DCE3'"
+                      "Value": "'#D8E3DC'"
                     }
                   }
                 }

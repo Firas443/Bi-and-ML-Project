@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "c9tab",
   "position": {
-    "x": 214,
-    "y": 380,
+    "x": 186.21,
+    "y": 382.44,
     "z": 15000,
-    "width": 684,
-    "height": 292,
+    "width": 702.03,
+    "height": 252.44,
     "tabOrder": 15000
   },
   "visual": {
@@ -140,7 +140,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F2A43'"
+                      "Value": "'#0B1F18'"
                     }
                   }
                 }
@@ -151,7 +151,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F2A43'"
+                      "Value": "'#0B1F18'"
                     }
                   }
                 }
@@ -162,7 +162,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#F8FBFA'"
                     }
                   }
                 }
@@ -173,7 +173,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#F8FBFA'"
                     }
                   }
                 }
@@ -269,7 +269,7 @@
                           },
                           "Value": {
                             "Literal": {
-                              "Value": "'#0F2A43'"
+                              "Value": "'#0B1F18'"
                             }
                           }
                         }
@@ -349,7 +349,7 @@
                           },
                           "Value": {
                             "Literal": {
-                              "Value": "'#0F2A43'"
+                              "Value": "'#0B1F18'"
                             }
                           }
                         }
@@ -394,7 +394,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#5B6B7A'"
+                      "Value": "'#4F635A'"
                     }
                   }
                 }
@@ -405,7 +405,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F5F7FA'"
+                      "Value": "'#EAF4EF'"
                     }
                   }
                 }
@@ -443,7 +443,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E6EBF0'"
+                      "Value": "'#E4ECE7'"
                     }
                   }
                 }
@@ -461,7 +461,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D5DCE3'"
+                      "Value": "'#D8E3DC'"
                     }
                   }
                 }

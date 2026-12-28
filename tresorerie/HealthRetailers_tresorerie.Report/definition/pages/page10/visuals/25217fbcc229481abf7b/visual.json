@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "25217fbcc229481abf7b",
   "position": {
-    "x": 838,
-    "y": 534,
-    "width": 420,
-    "height": 138,
+    "x": 826.66,
+    "y": 529.15,
+    "width": 431.07,
+    "height": 105.45,
     "z": 16600,
     "tabOrder": 16600
   },
@@ -80,6 +80,13 @@
                   "Value": "1D"
                 }
               }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
             }
           }
         }
@@ -114,7 +121,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E8F2F3'"
+                      "Value": "'#E6F2EC'"
                     }
                   }
                 }

@@ -43,11 +43,6 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "bg0.png",
-          "path": "bg0.png",
-          "type": "Image"
-        },
-        {
           "name": "bg1.png",
           "path": "bg1.png",
           "type": "Image"

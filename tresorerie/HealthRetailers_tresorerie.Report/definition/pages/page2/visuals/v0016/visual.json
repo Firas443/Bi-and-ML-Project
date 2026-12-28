@@ -3,10 +3,10 @@
   "name": "v0016",
   "position": {
     "x": 10,
-    "y": 146,
+    "y": 179,
     "z": 2000,
-    "height": 40,
-    "width": 176,
+    "height": 34,
+    "width": 146,
     "tabOrder": 2000
   },
   "visual": {
@@ -121,7 +121,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             },
@@ -135,7 +135,14 @@
             "leftMargin": {
               "expr": {
                 "Literal": {
-                  "Value": "14L"
+                  "Value": "37L"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             }

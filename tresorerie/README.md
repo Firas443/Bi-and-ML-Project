@@ -12,8 +12,7 @@ Les adresses de la table `Securite` sont des exemples : remettre les vraies en l
 
 ## Achats
 
-- **Rôle Achats** (table `Securite`) : accès à Accueil et Achats, avec `RLS_Complet` ou `RLS_SansCout`.
-- **Alertes sur Accueil** : produits en hausse de prix et fournisseur au surcoût le plus élevé, sur le dernier mois de données.
+- **Rôle Achats** (table `Securite`) : accès à Vue d’ensemble et Achats, avec `RLS_Complet` ou `RLS_SansCout`.
 - **Détail des achats** (nouvelle page) : surcoûts par produit et par fournisseur, comparaison des prix.
 
 ## Clients
@@ -28,7 +27,7 @@ Les adresses de la table `Securite` sont des exemples : remettre les vraies en l
 - **Trésorerie** : vue d'ensemble avec 4 KPI, la courbe mensuelle et un bouton « Vue détaillée ».
 - **Trésorerie détail** (nouvelle page) : 4 KPI, flux net par mois, moyens de paiement, top 5 des fournisseurs et 35 opérations de caisse à vérifier, issues du notebook d'anomalies de caisse.
 - **Filtres** Année et Mois communs aux deux pages, avec les mois en lettres.
-- **Rôle Trésorier** (rôle `Finance` dans la table `Securite`) : accès à Accueil et Trésorerie seulement.
+- **Rôle Trésorier** (rôle `Finance` dans la table `Securite`) : accès à Vue d’ensemble et Trésorerie seulement.
 - **Modèle** : relation `fait_encaissements` → `dim_client` désactivée, car la sécurité sur les clients masquait une partie des encaissements au rôle Finance.
 
 ## Tester le rôle

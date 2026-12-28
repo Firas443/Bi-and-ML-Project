@@ -2,9 +2,9 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "6833ee0fdd4b4e0daeaf",
   "position": {
-    "x": 460,
-    "y": 684,
-    "width": 808,
+    "x": 438.7,
+    "y": 645.7,
+    "width": 829.3,
     "height": 26,
     "z": 20000,
     "tabOrder": 20000
@@ -73,6 +73,13 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             }

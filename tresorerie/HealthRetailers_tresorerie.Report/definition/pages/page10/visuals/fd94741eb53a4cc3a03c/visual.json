@@ -3,7 +3,7 @@
   "name": "fd94741eb53a4cc3a03c",
   "position": {
     "x": 1156,
-    "y": 43,
+    "y": 42,
     "z": 9101,
     "width": 112,
     "height": 31,
@@ -57,7 +57,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#17807F'"
+                      "Value": "'#0E7A4B'"
                     }
                   }
                 }
@@ -112,6 +112,13 @@
               "expr": {
                 "Literal": {
                   "Value": "10D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             },
