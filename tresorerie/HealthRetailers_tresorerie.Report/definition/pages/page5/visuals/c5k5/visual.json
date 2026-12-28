@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "c5k5",
   "position": {
-    "x": 1137.33,
-    "y": 134,
+    "x": 1102.33,
+    "y": 141,
     "z": 11005,
-    "width": 125.67,
-    "height": 38,
+    "width": 163.67,
+    "height": 42,
     "tabOrder": 11005
   },
   "visual": {
@@ -47,7 +47,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "15D"
+                  "Value": "21D"
                 }
               }
             },
