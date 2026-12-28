@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "page15",
+  "displayName": "Infobulle clients simple",
+  "displayOption": "ActualSize",
+  "height": 188,
+  "width": 320,
+  "pageBinding": {
+    "name": "c11tooltipclients",
+    "type": "Tooltip",
+    "parameters": []
+  },
+  "visibility": "HiddenInViewMode",
+  "type": "Tooltip"
+}

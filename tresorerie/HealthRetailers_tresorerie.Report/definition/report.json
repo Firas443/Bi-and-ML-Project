@@ -101,6 +101,11 @@
           "name": "bg11.png",
           "path": "bg11.png",
           "type": "Image"
+        },
+        {
+          "name": "bg12.png",
+          "path": "bg12.png",
+          "type": "Image"
         }
       ]
     }

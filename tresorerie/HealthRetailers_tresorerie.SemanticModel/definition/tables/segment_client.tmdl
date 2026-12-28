@@ -13,13 +13,109 @@ table segment_client
 		lineageTag: 70d95549-f174-4c8a-99c5-1e3822ad064d
 		summarizeBy: none
 		sourceColumn: Segment
+		sortByColumn: Ordre
+
+	column Ordre
+		dataType: int64
+		isHidden
+		lineageTag: 26494919-21e0-57e2-bed6-9a96947650a3
+		summarizeBy: none
+		sourceColumn: Ordre
+
+	column Action
+		dataType: string
+		lineageTag: b3122c81-d227-5443-a544-a0fb97800f8b
+		summarizeBy: none
+		sourceColumn: Action
 
 	partition segment_client = m
 		mode: import
 		source =
 				let
-				    Source = Sql.Database(Serveur, "DW_Health_Dimensions"),
-				    T = Source{[Schema="ml", Item="segment_client"]}[Data]
+				    // Résultats du modèle K-Means (k = 6) du notebook customer_segmentation : customer_segments.csv.
+				    // Source d'origine, vide à ce jour : DW_Health_Dimensions, ml.segment_client.
+				    T = #table(type table [Company_Id = Int64.Type, Segment = text, Ordre = Int64.Type, Action = text], {
+				        {7, "Grands comptes", 1, "Fidéliser : suivi personnalisé"},
+				        {10, "Grands comptes", 1, "Fidéliser : suivi personnalisé"},
+				        {12, "Grands comptes", 1, "Fidéliser : suivi personnalisé"},
+				        {14, "Achat isolé ancien", 6, "Relancer une dernière fois"},
+				        {15, "Grands comptes", 1, "Fidéliser : suivi personnalisé"},
+				        {19, "Particuliers occasionnels", 3, "Proposer une offre de réachat"},
+				        {23, "Non segmenté", 7, "Compléter la fiche client"},
+				        {33, "Non segmenté", 7, "Compléter la fiche client"},
+				        {35, "Non segmenté", 7, "Compléter la fiche client"},
+				        {40, "Particuliers occasionnels", 3, "Proposer une offre de réachat"},
+				        {41, "Non segmenté", 7, "Compléter la fiche client"},
+				        {42, "Particuliers occasionnels", 3, "Proposer une offre de réachat"},
+				        {44, "Non segmenté", 7, "Compléter la fiche client"},
+				        {47, "Non segmenté", 7, "Compléter la fiche client"},
+				        {52, "Particuliers occasionnels", 3, "Proposer une offre de réachat"},
+				        {56, "Non segmenté", 7, "Compléter la fiche client"},
+				        {57, "Non segmenté", 7, "Compléter la fiche client"},
+				        {58, "Particuliers occasionnels", 3, "Proposer une offre de réachat"},
+				        {62, "Particuliers occasionnels", 3, "Proposer une offre de réachat"},
+				        {63, "Particuliers occasionnels", 3, "Proposer une offre de réachat"},
+				        {66, "Particuliers occasionnels", 3, "Proposer une offre de réachat"},
+				        {67, "Particuliers occasionnels", 3, "Proposer une offre de réachat"},
+				        {72, "Particuliers occasionnels", 3, "Proposer une offre de réachat"},
+				        {73, "Particuliers occasionnels", 3, "Proposer une offre de réachat"},
+				        {75, "Particuliers occasionnels", 3, "Proposer une offre de réachat"},
+				        {87, "Particuliers occasionnels", 3, "Proposer une offre de réachat"},
+				        {90, "Particuliers occasionnels", 3, "Proposer une offre de réachat"},
+				        {91, "Non segmenté", 7, "Compléter la fiche client"},
+				        {94, "Particuliers occasionnels", 3, "Proposer une offre de réachat"},
+				        {95, "Particuliers occasionnels", 3, "Proposer une offre de réachat"},
+				        {97, "Achat isolé ancien", 6, "Relancer une dernière fois"},
+				        {104, "Particuliers occasionnels", 3, "Proposer une offre de réachat"},
+				        {108, "Achat isolé ancien", 6, "Relancer une dernière fois"},
+				        {113, "Ponctuels, type inconnu", 5, "Compléter la fiche, puis relancer"},
+				        {114, "Petits laboratoires", 4, "Proposer un réassort régulier"},
+				        {116, "Petits laboratoires", 4, "Proposer un réassort régulier"},
+				        {117, "Ponctuels, type inconnu", 5, "Compléter la fiche, puis relancer"},
+				        {119, "Non segmenté", 7, "Compléter la fiche client"},
+				        {122, "Petits laboratoires", 4, "Proposer un réassort régulier"},
+				        {129, "Petits laboratoires", 4, "Proposer un réassort régulier"},
+				        {133, "Petits laboratoires", 4, "Proposer un réassort régulier"},
+				        {135, "Ponctuels, type inconnu", 5, "Compléter la fiche, puis relancer"},
+				        {139, "Achat isolé ancien", 6, "Relancer une dernière fois"},
+				        {140, "Ponctuels, type inconnu", 5, "Compléter la fiche, puis relancer"},
+				        {144, "Ponctuels, type inconnu", 5, "Compléter la fiche, puis relancer"},
+				        {145, "Ponctuels, type inconnu", 5, "Compléter la fiche, puis relancer"},
+				        {150, "Petits laboratoires", 4, "Proposer un réassort régulier"},
+				        {155, "Gros paniers récents", 2, "Transformer en client régulier"},
+				        {156, "Non segmenté", 7, "Compléter la fiche client"},
+				        {157, "Ponctuels, type inconnu", 5, "Compléter la fiche, puis relancer"},
+				        {162, "Ponctuels, type inconnu", 5, "Compléter la fiche, puis relancer"},
+				        {163, "Ponctuels, type inconnu", 5, "Compléter la fiche, puis relancer"},
+				        {164, "Ponctuels, type inconnu", 5, "Compléter la fiche, puis relancer"},
+				        {165, "Petits laboratoires", 4, "Proposer un réassort régulier"},
+				        {166, "Achat isolé ancien", 6, "Relancer une dernière fois"},
+				        {167, "Non segmenté", 7, "Compléter la fiche client"},
+				        {169, "Petits laboratoires", 4, "Proposer un réassort régulier"},
+				        {170, "Petits laboratoires", 4, "Proposer un réassort régulier"},
+				        {171, "Petits laboratoires", 4, "Proposer un réassort régulier"},
+				        {172, "Petits laboratoires", 4, "Proposer un réassort régulier"},
+				        {173, "Petits laboratoires", 4, "Proposer un réassort régulier"},
+				        {174, "Gros paniers récents", 2, "Transformer en client régulier"},
+				        {175, "Non segmenté", 7, "Compléter la fiche client"},
+				        {181, "Petits laboratoires", 4, "Proposer un réassort régulier"},
+				        {182, "Non segmenté", 7, "Compléter la fiche client"},
+				        {184, "Gros paniers récents", 2, "Transformer en client régulier"},
+				        {190, "Petits laboratoires", 4, "Proposer un réassort régulier"},
+				        {196, "Petits laboratoires", 4, "Proposer un réassort régulier"},
+				        {199, "Ponctuels, type inconnu", 5, "Compléter la fiche, puis relancer"},
+				        {200, "Non segmenté", 7, "Compléter la fiche client"},
+				        {201, "Ponctuels, type inconnu", 5, "Compléter la fiche, puis relancer"},
+				        {204, "Non segmenté", 7, "Compléter la fiche client"},
+				        {205, "Gros paniers récents", 2, "Transformer en client régulier"},
+				        {207, "Petits laboratoires", 4, "Proposer un réassort régulier"},
+				        {208, "Gros paniers récents", 2, "Transformer en client régulier"},
+				        {211, "Non segmenté", 7, "Compléter la fiche client"},
+				        {217, "Non segmenté", 7, "Compléter la fiche client"},
+				        {218, "Non segmenté", 7, "Compléter la fiche client"},
+				        {219, "Gros paniers récents", 2, "Transformer en client régulier"},
+				        {220, "Non segmenté", 7, "Compléter la fiche client"}
+				    })
 				in
 				    T
 

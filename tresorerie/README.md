@@ -2,7 +2,7 @@
 
 `HealthRetailers_tresorerie.pbix` est une copie du rapport du groupe (`HealthRetailers_final.pbix`), avec la partie Trésorerie retravaillée.
 
-**Version à jour : `HealthRetailers_tresorerie.pbip`**, qui réunit Stock, Achats et Trésorerie. Le `.pbix` ne contient pas les changements Achats. Le projet ne contient pas les données en cache : après un clonage, il faut l'actualiser depuis SQL Server.
+**Version à jour : `HealthRetailers_tresorerie.pbip`**, qui réunit Stock, Achats, Clients et Trésorerie. Le `.pbix` ne contient pas les changements Achats et Clients. Le projet ne contient pas les données en cache : après un clonage, il faut l'actualiser depuis SQL Server.
 
 ## Stock
 
@@ -13,6 +13,13 @@
 - **Rôle Achats** (table `Securite`) : accès à Accueil et Achats, avec `RLS_Complet` ou `RLS_SansCout`.
 - **Alertes sur Accueil** : produits en hausse de prix et fournisseur au surcoût le plus élevé, sur le dernier mois de données.
 - **Détail des achats** (nouvelle page) : surcoûts par produit et par fournisseur, comparaison des prix.
+
+## Clients
+
+- **Clients** (page refaite) : 6 KPI, clients par CA, évolution des clients actifs, CA et fréquence d’achat par type. Bouton « Voir détail ».
+- **Détail clients** (nouvelle page) : segments K-Means, action conseillée, clients à suivre, valeur et récence.
+- **Filtres** Année, Mois, Type de client et Client communs aux deux pages, avec un bouton « Effacer ». Une infobulle s’affiche au survol des graphiques et tableaux.
+- **Modèle** : 22 mesures (dossier `Clients`), colonnes `Client` et `Type de client` dans `dim_client`. `segment_client` est enregistrée dans le fichier (60 clients segmentés, 20 non segmentés) et ne suit plus la base SQL ; sa relation avec `dim_client` filtre dans les deux sens.
 
 ## Changements
 

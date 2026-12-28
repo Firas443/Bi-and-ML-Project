@@ -33,6 +33,14 @@ table dim_client
 		summarizeBy: none
 		sourceColumn: EstClientIdentifie
 
+	column Client = IF(dim_client[Nom] = "NON RENSEIGNE", IF(dim_client[Company_Id] > 0, "Client n° " & dim_client[Company_Id], "Non renseigné"), dim_client[Nom])
+		lineageTag: 99506f8f-bba6-5613-9470-3592102f14b0
+		summarizeBy: none
+
+	column 'Type de client' = SWITCH(dim_client[TypeClient], "PARTICULIER", "Particulier", "B2B - LABORATOIRE", "Laboratoire", "COMPTOIR_ANONYME", "Comptoir anonyme", "NON RENSEIGNE", "Non renseigné", dim_client[TypeClient])
+		lineageTag: 7b557442-705a-5116-95ff-783d7fa589e2
+		summarizeBy: none
+
 	partition dim_client = m
 		mode: import
 		source =
