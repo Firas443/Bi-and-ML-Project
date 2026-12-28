@@ -1,1 +1,578 @@
-{"$schema":"https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json","name":"ia_risque","position":{"x":214,"y":128,"z":14000,"height":544,"width":509,"tabOrder":14000},"visual":{"visualType":"tableEx","query":{"queryState":{"Values":{"projections":[{"field":{"Column":{"Expression":{"SourceRef":{"Entity":"risque_rupture"}},"Property":"Niveau"}},"queryRef":"risque_rupture.Niveau","nativeQueryRef":"Niveau","displayName":"Niveau"},{"field":{"Column":{"Expression":{"SourceRef":{"Entity":"risque_rupture"}},"Property":"Produit"}},"queryRef":"risque_rupture.Produit","nativeQueryRef":"Produit","displayName":"Produit"},{"field":{"Aggregation":{"Expression":{"Column":{"Expression":{"SourceRef":{"Entity":"risque_rupture"}},"Property":"Stock_Actuel"}},"Function":0}},"queryRef":"Sum(risque_rupture.Stock_Actuel)","nativeQueryRef":"Stock","displayName":"Stock"},{"field":{"Column":{"Expression":{"SourceRef":{"Entity":"risque_rupture"}},"Property":"DateAnalyse"}},"queryRef":"risque_rupture.DateAnalyse","nativeQueryRef":"Date d'analyse","displayName":"Date d'analyse"}]}},"sortDefinition":{"sort":[{"field":{"Column":{"Expression":{"SourceRef":{"Entity":"risque_rupture"}},"Property":"Niveau"}},"direction":"Ascending"},{"field":{"Aggregation":{"Expression":{"Column":{"Expression":{"SourceRef":{"Entity":"risque_rupture"}},"Property":"Stock_Actuel"}},"Function":0}},"direction":"Ascending"}]}},"objects":{"total":[{"properties":{"totals":{"expr":{"Literal":{"Value":"false"}}}}}],"values":[{"properties":{"backColor":{"solid":{"color":{"expr":{"Conditional":{"Cases":[{"Condition":{"Comparison":{"ComparisonKind":0,"Left":{"Aggregation":{"Expression":{"Column":{"Expression":{"SourceRef":{"Entity":"risque_rupture"}},"Property":"Niveau"}},"Function":3}},"Right":{"Literal":{"Value":"'Élevé'"}}}},"Value":{"Literal":{"Value":"'#C62828'"}}},{"Condition":{"Comparison":{"ComparisonKind":0,"Left":{"Aggregation":{"Expression":{"Column":{"Expression":{"SourceRef":{"Entity":"risque_rupture"}},"Property":"Niveau"}},"Function":3}},"Right":{"Literal":{"Value":"'Modéré'"}}}},"Value":{"Literal":{"Value":"'#F08C00'"}}}]}}}}},"fontColor":{"solid":{"color":{"expr":{"Conditional":{"Cases":[{"Condition":{"Comparison":{"ComparisonKind":0,"Left":{"Aggregation":{"Expression":{"Column":{"Expression":{"SourceRef":{"Entity":"risque_rupture"}},"Property":"Niveau"}},"Function":3}},"Right":{"Literal":{"Value":"'Élevé'"}}}},"Value":{"Literal":{"Value":"'#FFFFFF'"}}},{"Condition":{"Comparison":{"ComparisonKind":0,"Left":{"Aggregation":{"Expression":{"Column":{"Expression":{"SourceRef":{"Entity":"risque_rupture"}},"Property":"Niveau"}},"Function":3}},"Right":{"Literal":{"Value":"'Modéré'"}}}},"Value":{"Literal":{"Value":"'#0F2A43'"}}}]}}}}}},"selector":{"data":[{"dataViewWildcard":{"matchingOption":1}}],"metadata":"risque_rupture.Niveau"}}]},"visualContainerObjects":{"background":[{"properties":{"show":{"expr":{"Literal":{"Value":"false"}}}}}],"border":[{"properties":{"show":{"expr":{"Literal":{"Value":"false"}}}}}],"dropShadow":[{"properties":{"show":{"expr":{"Literal":{"Value":"false"}}}}}],"title":[{"properties":{"show":{"expr":{"Literal":{"Value":"false"}}}}}],"visualHeader":[{"properties":{"show":{"expr":{"Literal":{"Value":"false"}}}}}]},"drillFilterOtherVisuals":true}}
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "ia_risque",
+  "position": {
+    "x": 214,
+    "y": 124,
+    "z": 14000,
+    "height": 548,
+    "width": 510,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "risque_rupture"
+                    }
+                  },
+                  "Property": "Niveau"
+                }
+              },
+              "queryRef": "risque_rupture.Niveau",
+              "nativeQueryRef": "Niveau",
+              "displayName": "Niveau"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "risque_rupture"
+                    }
+                  },
+                  "Property": "Produit"
+                }
+              },
+              "queryRef": "risque_rupture.Produit",
+              "nativeQueryRef": "Produit",
+              "displayName": "Produit"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "risque_rupture"
+                        }
+                      },
+                      "Property": "Stock_Actuel"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(risque_rupture.Stock_Actuel)",
+              "nativeQueryRef": "Stock",
+              "displayName": "Stock"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "risque_rupture"
+                    }
+                  },
+                  "Property": "DateAnalyse"
+                }
+              },
+              "queryRef": "risque_rupture.DateAnalyse",
+              "nativeQueryRef": "Date d'analyse",
+              "displayName": "Date d'analyse"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "risque_rupture"
+                  }
+                },
+                "Property": "Niveau"
+              }
+            },
+            "direction": "Ascending"
+          },
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "risque_rupture"
+                      }
+                    },
+                    "Property": "Stock_Actuel"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "fontColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F2A43'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F2A43'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Aggregation": {
+                                  "Expression": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "risque_rupture"
+                                        }
+                                      },
+                                      "Property": "Niveau"
+                                    }
+                                  },
+                                  "Function": 3
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "'Élevé'"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#C62828'"
+                            }
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Aggregation": {
+                                  "Expression": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "risque_rupture"
+                                        }
+                                      },
+                                      "Property": "Niveau"
+                                    }
+                                  },
+                                  "Function": 3
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "'Modéré'"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#F08C00'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Aggregation": {
+                                  "Expression": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "risque_rupture"
+                                        }
+                                      },
+                                      "Property": "Niveau"
+                                    }
+                                  },
+                                  "Function": 3
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "'Élevé'"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#FFFFFF'"
+                            }
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Aggregation": {
+                                  "Expression": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "risque_rupture"
+                                        }
+                                      },
+                                      "Property": "Niveau"
+                                    }
+                                  },
+                                  "Function": 3
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "'Modéré'"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#0F2A43'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "risque_rupture.Niveau"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5B6B7A'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F5F7FA'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E6EBF0'"
+                    }
+                  }
+                }
+              }
+            },
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D5DCE3'"
+                    }
+                  }
+                }
+              }
+            },
+            "outlineWeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "56D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "risque_rupture.Niveau"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "285D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "risque_rupture.Produit"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "48D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(risque_rupture.Stock_Actuel)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "92D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "risque_rupture.DateAnalyse"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

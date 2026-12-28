@@ -1,1 +1,346 @@
-{"$schema":"https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json","name":"ia_demande","position":{"x":751,"y":128,"z":15000,"height":544,"width":509,"tabOrder":15000},"visual":{"visualType":"lineChart","query":{"queryState":{"Category":{"projections":[{"field":{"Column":{"Expression":{"SourceRef":{"Entity":"previsions_demande"}},"Property":"Semaine"}},"queryRef":"previsions_demande.Semaine","nativeQueryRef":"Semaine","displayName":"Semaine","active":true}]},"Y":{"projections":[{"field":{"Aggregation":{"Expression":{"Column":{"Expression":{"SourceRef":{"Entity":"previsions_demande"}},"Property":"Quantite_Reelle"}},"Function":0}},"queryRef":"Sum(previsions_demande.Quantite_Reelle)","nativeQueryRef":"Quantité réelle","displayName":"Quantité réelle"},{"field":{"Aggregation":{"Expression":{"Column":{"Expression":{"SourceRef":{"Entity":"previsions_demande"}},"Property":"Quantite_Prevue"}},"Function":0}},"queryRef":"Sum(previsions_demande.Quantite_Prevue)","nativeQueryRef":"Quantité prévue","displayName":"Quantité prévue"}]}},"sortDefinition":{"sort":[{"field":{"Column":{"Expression":{"SourceRef":{"Entity":"previsions_demande"}},"Property":"Semaine"}},"direction":"Ascending"}],"isDefaultSort":true}},"objects":{"legend":[{"properties":{"show":{"expr":{"Literal":{"Value":"true"}}},"position":{"expr":{"Literal":{"Value":"'Top'"}}},"showTitle":{"expr":{"Literal":{"Value":"false"}}},"fontSize":{"expr":{"Literal":{"Value":"10D"}}}}}],"dataPoint":[{"properties":{"fill":{"solid":{"color":{"expr":{"Literal":{"Value":"'#0F2A43'"}}}}}},"selector":{"metadata":"Sum(previsions_demande.Quantite_Reelle)"}},{"properties":{"fill":{"solid":{"color":{"expr":{"Literal":{"Value":"'#17A2A0'"}}}}}},"selector":{"metadata":"Sum(previsions_demande.Quantite_Prevue)"}}],"lineStyles":[{"properties":{"showMarker":{"expr":{"Literal":{"Value":"true"}}},"strokeWidth":{"expr":{"Literal":{"Value":"3L"}}}}},{"properties":{"lineStyle":{"expr":{"Literal":{"Value":"'dashed'"}}}},"selector":{"metadata":"Sum(previsions_demande.Quantite_Prevue)"}}],"valueAxis":[{"properties":{"start":{"expr":{"Literal":{"Value":"0D"}}},"showAxisTitle":{"expr":{"Literal":{"Value":"false"}}}}}],"categoryAxis":[{"properties":{"showAxisTitle":{"expr":{"Literal":{"Value":"false"}}}}}]},"visualContainerObjects":{"background":[{"properties":{"show":{"expr":{"Literal":{"Value":"false"}}}}}],"border":[{"properties":{"show":{"expr":{"Literal":{"Value":"false"}}}}}],"dropShadow":[{"properties":{"show":{"expr":{"Literal":{"Value":"false"}}}}}],"title":[{"properties":{"show":{"expr":{"Literal":{"Value":"false"}}}}}],"visualHeader":[{"properties":{"show":{"expr":{"Literal":{"Value":"false"}}}}}]},"drillFilterOtherVisuals":true}}
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "ia_demande",
+  "position": {
+    "x": 750,
+    "y": 124,
+    "z": 15000,
+    "height": 548,
+    "width": 510,
+    "tabOrder": 15000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "previsions_demande"
+                    }
+                  },
+                  "Property": "Semaine"
+                }
+              },
+              "queryRef": "previsions_demande.Semaine",
+              "nativeQueryRef": "Semaine",
+              "displayName": "Semaine",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "previsions_demande"
+                        }
+                      },
+                      "Property": "Quantite_Reelle"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(previsions_demande.Quantite_Reelle)",
+              "nativeQueryRef": "Quantité réelle",
+              "displayName": "Quantité réelle"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "previsions_demande"
+                        }
+                      },
+                      "Property": "Quantite_Prevue"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(previsions_demande.Quantite_Prevue)",
+              "nativeQueryRef": "Quantité prévue",
+              "displayName": "Quantité prévue"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "previsions_demande"
+                  }
+                },
+                "Property": "Semaine"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F2A43'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(previsions_demande.Quantite_Reelle)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#17807F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(previsions_demande.Quantite_Prevue)"
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "3L"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(previsions_demande.Quantite_Prevue)"
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5B6B7A'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5B6B7A'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

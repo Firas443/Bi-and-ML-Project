@@ -1,1 +1,361 @@
-{"$schema":"https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json","name":"stk_famille","position":{"x":214,"y":480,"z":15000,"height":192,"width":509,"tabOrder":15000},"visual":{"visualType":"hundredPercentStackedBarChart","query":{"queryState":{"Category":{"projections":[{"field":{"Column":{"Expression":{"SourceRef":{"Entity":"dim_produit"}},"Property":"GroupeFamille"}},"queryRef":"dim_produit.GroupeFamille","nativeQueryRef":"Famille","displayName":"Famille","active":true}]},"Y":{"projections":[{"field":{"Measure":{"Expression":{"SourceRef":{"Entity":"_Mesures"}},"Property":"Produits en rupture"}},"queryRef":"_Mesures.Produits en rupture","nativeQueryRef":"Rupture","displayName":"Rupture"},{"field":{"Measure":{"Expression":{"SourceRef":{"Entity":"_Mesures"}},"Property":"Produits en stock faible"}},"queryRef":"_Mesures.Produits en stock faible","nativeQueryRef":"Stock faible","displayName":"Stock faible"},{"field":{"Measure":{"Expression":{"SourceRef":{"Entity":"fait_stock_actuel"}},"Property":"Produits disponibles"}},"queryRef":"fait_stock_actuel.Produits disponibles","nativeQueryRef":"Disponible","displayName":"Disponible"}]}},"sortDefinition":{"sort":[{"field":{"Measure":{"Expression":{"SourceRef":{"Entity":"_Mesures"}},"Property":"Produits en rupture"}},"direction":"Descending"}]}},"objects":{"legend":[{"properties":{"show":{"expr":{"Literal":{"Value":"true"}}},"position":{"expr":{"Literal":{"Value":"'Top'"}}},"showTitle":{"expr":{"Literal":{"Value":"false"}}},"fontSize":{"expr":{"Literal":{"Value":"10D"}}}}}],"labels":[{"properties":{"show":{"expr":{"Literal":{"Value":"true"}}},"fontSize":{"expr":{"Literal":{"Value":"10D"}}}}}],"dataPoint":[{"properties":{"fill":{"solid":{"color":{"expr":{"Literal":{"Value":"'#C62828'"}}}}}},"selector":{"metadata":"_Mesures.Produits en rupture"}},{"properties":{"fill":{"solid":{"color":{"expr":{"Literal":{"Value":"'#F08C00'"}}}}}},"selector":{"metadata":"_Mesures.Produits en stock faible"}},{"properties":{"fill":{"solid":{"color":{"expr":{"Literal":{"Value":"'#2E7D32'"}}}}}},"selector":{"metadata":"fait_stock_actuel.Produits disponibles"}}],"categoryAxis":[{"properties":{"showAxisTitle":{"expr":{"Literal":{"Value":"false"}}},"fontSize":{"expr":{"Literal":{"Value":"10D"}}}}}],"valueAxis":[{"properties":{"show":{"expr":{"Literal":{"Value":"false"}}},"showAxisTitle":{"expr":{"Literal":{"Value":"false"}}},"gridlineShow":{"expr":{"Literal":{"Value":"false"}}}}}]},"visualContainerObjects":{"background":[{"properties":{"show":{"expr":{"Literal":{"Value":"false"}}}}}],"border":[{"properties":{"show":{"expr":{"Literal":{"Value":"false"}}}}}],"dropShadow":[{"properties":{"show":{"expr":{"Literal":{"Value":"false"}}}}}],"title":[{"properties":{"show":{"expr":{"Literal":{"Value":"false"}}}}}],"visualHeader":[{"properties":{"show":{"expr":{"Literal":{"Value":"false"}}}}}]},"drillFilterOtherVisuals":true}}
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "stk_famille",
+  "position": {
+    "x": 214,
+    "y": 483,
+    "z": 15000,
+    "height": 189,
+    "width": 510,
+    "tabOrder": 15000
+  },
+  "visual": {
+    "visualType": "hundredPercentStackedBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_produit"
+                    }
+                  },
+                  "Property": "GroupeFamille"
+                }
+              },
+              "queryRef": "dim_produit.GroupeFamille",
+              "nativeQueryRef": "Famille",
+              "displayName": "Famille",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Produits en rupture"
+                }
+              },
+              "queryRef": "_Mesures.Produits en rupture",
+              "nativeQueryRef": "Rupture",
+              "displayName": "Rupture"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Produits en stock faible"
+                }
+              },
+              "queryRef": "_Mesures.Produits en stock faible",
+              "nativeQueryRef": "Stock faible",
+              "displayName": "Stock faible"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fait_stock_actuel"
+                    }
+                  },
+                  "Property": "Produits disponibles"
+                }
+              },
+              "queryRef": "fait_stock_actuel.Produits disponibles",
+              "nativeQueryRef": "Disponible",
+              "displayName": "Disponible"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Mesures"
+                  }
+                },
+                "Property": "Produits en rupture"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#C62828'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Mesures.Produits en rupture"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F08C00'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Mesures.Produits en stock faible"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2E7D32'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fait_stock_actuel.Produits disponibles"
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5B6B7A'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5B6B7A'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1115,11 +1115,11 @@ table _Mesures
 		displayFolder: Clients
 		lineageTag: 15aa33a9-e17a-5b79-a59e-6956282e97ad
 
-	measure 'Couleur action' = IF(LEFT([Action segment], 1) = "●", "#B83B64", "#0F2A43")
+	measure 'Couleur action' = IF(LEFT([Action segment], 1) = "●", "#C62828", "#0F2A43")
 		displayFolder: Clients
 		lineageTag: ef8f068b-d78b-50b2-a85d-4ef5fb10b8a0
 
-	measure 'Couleur client' = IF(RANKX(ALLSELECTED(dim_client[Client]), [CA identifié]) = 1, "#B83B64", "#B4BEC8")
+	measure 'Couleur client' = IF(RANKX(ALLSELECTED(dim_client[Client]), [CA identifié]) = 1, "#17807F", "#B4BEC8")
 		displayFolder: Clients
 		lineageTag: 3acb525e-abbb-5f0a-a112-3a6b7a2b2504
 

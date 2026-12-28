@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "c9ret",
   "position": {
-    "x": 1176,
+    "x": 1156,
     "y": 43,
     "z": 9101,
-    "width": 92,
+    "width": 112,
     "height": 31,
     "tabOrder": 9101
   },
@@ -57,7 +57,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#B83B64'"
+                      "Value": "'#17807F'"
                     }
                   }
                 }

@@ -3,10 +3,10 @@
   "name": "35a33c9d85264e6e9e12",
   "position": {
     "x": 216,
-    "y": 502,
+    "y": 532,
     "z": 17000,
-    "height": 176,
-    "width": 1040,
+    "height": 144,
+    "width": 1042,
     "tabOrder": 17000
   },
   "visual": {
@@ -170,7 +170,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             },
@@ -186,7 +186,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#5B6B7A'"
                     }
                   }
                 }
@@ -197,9 +197,16 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#06404A'"
+                      "Value": "'#F5F7FA'"
                     }
                   }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -339,7 +346,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             },
@@ -381,7 +388,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#EFF6F3'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -410,7 +417,7 @@
             "gridHorizontal": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -418,6 +425,35 @@
               "expr": {
                 "Literal": {
                   "Value": "3D"
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E6EBF0'"
+                    }
+                  }
+                }
+              }
+            },
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D5DCE3'"
+                    }
+                  }
+                }
+              }
+            },
+            "outlineWeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }

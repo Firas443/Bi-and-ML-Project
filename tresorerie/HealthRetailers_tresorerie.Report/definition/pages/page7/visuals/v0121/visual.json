@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "v0121",
   "position": {
-    "x": 216,
-    "y": 295,
-    "width": 566,
-    "height": 339,
+    "x": 214,
+    "y": 238,
+    "width": 604,
+    "height": 434,
     "z": 15000,
     "tabOrder": 15000
   },
@@ -79,12 +79,15 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2E7D4F'"
+                      "Value": "'#17807F'"
                     }
                   }
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "_Mesures.Montant achats HT"
           }
         }
       ],
@@ -117,6 +120,24 @@
                   "Value": "false"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5B6B7A'"
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -135,6 +156,24 @@
               "expr": {
                 "Literal": {
                   "Value": "'Categorical'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5B6B7A'"
+                    }
+                  }
                 }
               }
             }

@@ -26,14 +26,14 @@ table Securite
 				let
 				    // Copie de travail : liste integree au fichier (remplace la vue SQL pbi.Securite)
 				    T = #table(type table [Email = text, NomComplet = text, Role = text], {
-				        {"amal.mahsni@esprit.tn", "Amal Mahsni", "Admin"},
+				        {"admin@example.com", "Amal Mahsni", "Admin"},
 				        {"client@example.com", "Responsable clients", "Client"},
 				        {"commercial@example.com", "Responsable commercial", "Commercial"},
 				        {"direction@example.com", "Direction générale", "Direction"},
 				        {"finance@example.com", "Responsable financier", "Finance"},
 				        {"stock@example.com", "Responsable stock", "Stock"},
-				        {"rabiiyoussef.benali@esprit.tn", "Rabii Youssef Benali", "Finance"},
-				        {"BenAbdallah.Firas@esprit.tn", "Firas Ben Abdallah", "Achats"}
+				        {"finance2@example.com", "Rabii Youssef Benali", "Finance"},
+				        {"achats@example.com", "Firas Ben Abdallah", "Achats"}
 				    })
 				in
 				    T

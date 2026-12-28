@@ -5,7 +5,7 @@
     "x": 214,
     "y": 238,
     "z": 15000,
-    "width": 506,
+    "width": 504,
     "height": 434,
     "tabOrder": 15000
   },
@@ -92,6 +92,24 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5B6B7A'"
+                    }
+                  }
                 }
               }
             }

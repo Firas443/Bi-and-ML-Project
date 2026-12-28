@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "d0200",
   "position": {
-    "x": 1104,
-    "y": 684,
-    "z": 20000,
-    "height": 28,
-    "width": 160,
-    "tabOrder": 20000
+    "x": 1156,
+    "y": 43,
+    "z": 9101,
+    "width": 112,
+    "height": 31,
+    "tabOrder": 9101
   },
   "visual": {
     "visualType": "actionButton",
@@ -66,38 +66,13 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "100D"
                 }
               }
             }
           },
           "selector": {
             "id": "default"
-          }
-        },
-        {
-          "properties": {
-            "fillColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#06404A'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "hover"
           }
         }
       ],
@@ -118,7 +93,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'←  Vue d’ensemble'"
+                  "Value": "'Retour'"
                 }
               }
             },
@@ -136,7 +111,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10D"
                 }
               }
             },
@@ -150,6 +125,26 @@
           },
           "selector": {
             "id": "default"
+          }
+        }
+      ],
+      "shape": [
+        {
+          "properties": {
+            "tileShape": {
+              "expr": {
+                "Literal": {
+                  "Value": "'rectangleRounded'"
+                }
+              }
+            },
+            "roundEdge": {
+              "expr": {
+                "Literal": {
+                  "Value": "6L"
+                }
+              }
+            }
           }
         }
       ]
@@ -214,6 +209,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Retour'"
                 }
               }
             }

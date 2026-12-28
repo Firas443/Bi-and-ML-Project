@@ -1,8 +1,10 @@
 # Trésorerie et rôle Trésorier
 
-`HealthRetailers_tresorerie.pbix` est une copie du rapport du groupe (`HealthRetailers_final.pbix`), avec la partie Trésorerie retravaillée.
+`HealthRetailers_tresorerie.pbip` est le rapport final du groupe : Stock, Achats, Clients et Trésorerie, avec un design commun à toutes les pages.
 
-**Version à jour : `HealthRetailers_tresorerie.pbip`**, qui réunit Stock, Achats, Clients et Trésorerie. Le `.pbix` ne contient pas les changements Achats et Clients. Le projet ne contient pas les données en cache : après un clonage, il faut l'actualiser depuis SQL Server.
+L'ancien `.pbix` n'est pas dans cette branche : il reste sur les branches du groupe. Le projet ne contient pas les données en cache : après un clonage, il faut l'actualiser depuis SQL Server.
+
+Les adresses de la table `Securite` sont des exemples : remettre les vraies en local avant de publier le rapport, sans les pousser sur GitHub.
 
 ## Stock
 

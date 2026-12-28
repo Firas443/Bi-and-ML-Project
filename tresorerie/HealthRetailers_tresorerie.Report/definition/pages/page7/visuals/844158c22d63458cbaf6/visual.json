@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "844158c22d63458cbaf6",
   "position": {
-    "x": 565,
-    "y": 24,
-    "width": 171,
-    "height": 36,
-    "z": 19000,
-    "tabOrder": 19000
+    "x": 1156,
+    "y": 8,
+    "z": 9102,
+    "width": 112,
+    "height": 31,
+    "tabOrder": 9102
   },
   "visual": {
     "visualType": "actionButton",
@@ -57,7 +57,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#06404A'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -66,7 +66,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "100D"
                 }
               }
             }
@@ -93,7 +93,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Effacer les filtres'"
+                  "Value": "'Effacer'"
                 }
               }
             },
@@ -102,7 +102,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#17807F'"
                     }
                   }
                 }
@@ -111,7 +111,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             },
@@ -141,7 +141,7 @@
             "roundEdge": {
               "expr": {
                 "Literal": {
-                  "Value": "7L"
+                  "Value": "6L"
                 }
               }
             }
@@ -209,6 +209,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Effacer'"
                 }
               }
             }
