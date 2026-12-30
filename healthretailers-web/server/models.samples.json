@@ -1,0 +1,738 @@
+{
+ "demand": [
+  {
+   "features": {
+    "log_qty": 3.81430073,
+    "r_lag1": -0.74823531,
+    "r_lag3": 1.80958813,
+    "r_ma4": -1.41291143,
+    "r_docs": -1.69266064,
+    "log_price": 2.52912266,
+    "discount_rate_pct": 26.83988488,
+    "counter_share_pct": 83.12748347,
+    "next_holidays": 0.10592124,
+    "next_working_days": 5.99614119,
+    "next_week_sin": 0.20811542,
+    "next_week_cos": 0.98172885,
+    "w_temp_mean": 7.21875532,
+    "w_temp_min": -1.95879793,
+    "w_temp_max": 8.65828865,
+    "w_rain_mm": 31.3258671,
+    "w_rainy_days": 1.81348429,
+    "w_sunshine_h": 39.59111103,
+    "w_radiation_mj": 14.93636429,
+    "e_flu": 75.52200055,
+    "e_resp_infection": 182.72166448,
+    "e_diarrhoea": 75.92141841,
+    "e_chickenpox": 9.60978677
+   },
+   "group": "ACCESSOIRE",
+   "units": 50.278372
+  },
+  {
+   "features": {
+    "log_qty": 7.08323798,
+    "r_lag1": 1.26748527,
+    "r_lag3": 0.9674426,
+    "r_ma4": -0.28695564,
+    "r_docs": 0.18810421,
+    "log_price": 1.63323753,
+    "discount_rate_pct": 12.68075553,
+    "counter_share_pct": 6.27179226,
+    "next_holidays": 0.63315995,
+    "next_working_days": 5.24321546,
+    "next_week_sin": 0.65318176,
+    "next_week_cos": 0.85456933,
+    "w_temp_mean": 10.71049595,
+    "w_temp_min": 0.37440625,
+    "w_temp_max": 20.6209273,
+    "w_rain_mm": 18.62001783,
+    "w_rainy_days": 3.80394392,
+    "w_sunshine_h": 34.16638701,
+    "w_radiation_mj": 21.14569132,
+    "e_flu": 135.82303174,
+    "e_resp_infection": 315.42460881,
+    "e_diarrhoea": 94.33465847,
+    "e_chickenpox": 3.49477548
+   },
+   "group": "ANIMALERIE",
+   "units": 1239.527354
+  },
+  {
+   "features": {
+    "log_qty": 1.07433545,
+    "r_lag1": -0.86485032,
+    "r_lag3": 0.31481194,
+    "r_ma4": -0.44641744,
+    "r_docs": -0.19364559,
+    "log_price": 3.77642625,
+    "discount_rate_pct": 17.68401361,
+    "counter_share_pct": 82.54878134,
+    "next_holidays": 0.38042427,
+    "next_working_days": 5.25686747,
+    "next_week_sin": 0.45415682,
+    "next_week_cos": 0.86519887,
+    "w_temp_mean": 4.5775092,
+    "w_temp_min": -1.45634139,
+    "w_temp_max": 17.1262491,
+    "w_rain_mm": 8.90609137,
+    "w_rainy_days": 0.13242274,
+    "w_sunshine_h": 28.67300308,
+    "w_radiation_mj": 40.95913635,
+    "e_flu": 143.76179943,
+    "e_resp_infection": 169.28559547,
+    "e_diarrhoea": 56.25695879,
+    "e_chickenpox": 3.74393594
+   },
+   "group": "AUTRES",
+   "units": 2.274907
+  },
+  {
+   "features": {
+    "log_qty": 7.06971747,
+    "r_lag1": -0.20435116,
+    "r_lag3": -0.62499331,
+    "r_ma4": -1.36051219,
+    "r_docs": 0.09702124,
+    "log_price": 4.02539696,
+    "discount_rate_pct": 0.73467678,
+    "counter_share_pct": 16.45072665,
+    "next_holidays": 0.72529394,
+    "next_working_days": 5.07319007,
+    "next_week_sin": -0.18130106,
+    "next_week_cos": 0.84463307,
+    "w_temp_mean": 10.50634374,
+    "w_temp_min": 5.48999912,
+    "w_temp_max": 11.06876128,
+    "w_rain_mm": 37.84810695,
+    "w_rainy_days": 2.23406476,
+    "w_sunshine_h": 15.45024494,
+    "w_radiation_mj": 36.73062832,
+    "e_flu": 305.30293324,
+    "e_resp_infection": 446.53941123,
+    "e_diarrhoea": 72.76736482,
+    "e_chickenpox": 10.70545373
+   },
+   "group": "COMPLEMENTS ALIMENTAIRES",
+   "units": 1590.026567
+  },
+  {
+   "features": {
+    "log_qty": 2.32389348,
+    "r_lag1": -1.60818515,
+    "r_lag3": -1.0382641,
+    "r_ma4": -0.02736471,
+    "r_docs": -1.57031735,
+    "log_price": 4.41354222,
+    "discount_rate_pct": 20.20259907,
+    "counter_share_pct": 37.51469965,
+    "next_holidays": 0.65386601,
+    "next_working_days": 5.25780312,
+    "next_week_sin": -0.03470311,
+    "next_week_cos": 0.73989785,
+    "w_temp_mean": 7.46359232,
+    "w_temp_min": 0.34684989,
+    "w_temp_max": 15.35100656,
+    "w_rain_mm": 0.90001504,
+    "w_rainy_days": 1.85927285,
+    "w_sunshine_h": 36.28734655,
+    "w_radiation_mj": 19.99891993,
+    "e_flu": 265.08619873,
+    "e_resp_infection": 260.67959385,
+    "e_diarrhoea": 46.42805847,
+    "e_chickenpox": 9.02692335
+   },
+   "group": "NON CLASSE",
+   "units": 11.0481
+  },
+  {
+   "features": {
+    "log_qty": 3.15479907,
+    "r_lag1": -0.42576505,
+    "r_lag3": 1.83898453,
+    "r_ma4": 0.45918227,
+    "r_docs": 0.13976926,
+    "log_price": 2.55539764,
+    "discount_rate_pct": 27.57102427,
+    "counter_share_pct": 31.67381666,
+    "next_holidays": 0.43122675,
+    "next_working_days": 5.76312853,
+    "next_week_sin": -0.17656798,
+    "next_week_cos": 0.94687899,
+    "w_temp_mean": 2.75094384,
+    "w_temp_min": 7.01149807,
+    "w_temp_max": 11.3909194,
+    "w_rain_mm": 12.82597135,
+    "w_rainy_days": 2.38537003,
+    "w_sunshine_h": 13.9206169,
+    "w_radiation_mj": 52.2219086,
+    "e_flu": 502.01376387,
+    "e_resp_infection": 262.85817156,
+    "e_diarrhoea": 50.89377579,
+    "e_chickenpox": 5.70283362
+   },
+   "group": "NON RENSEIGNE",
+   "units": 21.695642
+  },
+  {
+   "features": {
+    "log_qty": 6.16837284,
+    "r_lag1": -1.30315087,
+    "r_lag3": 0.22536553,
+    "r_ma4": -0.13878025,
+    "r_docs": -1.57113588,
+    "log_price": 2.33169309,
+    "discount_rate_pct": 24.80328963,
+    "counter_share_pct": 69.13370353,
+    "next_holidays": 0.86732051,
+    "next_working_days": 5.69789357,
+    "next_week_sin": -0.63007031,
+    "next_week_cos": 0.79968882,
+    "w_temp_mean": 12.96159634,
+    "w_temp_min": 3.02798092,
+    "w_temp_max": 11.39869258,
+    "w_rain_mm": 41.7594767,
+    "w_rainy_days": 0.63810343,
+    "w_sunshine_h": 6.51166099,
+    "w_radiation_mj": 19.82830102,
+    "e_flu": 500.54282565,
+    "e_resp_infection": 276.00373778,
+    "e_diarrhoea": 60.58465776,
+    "e_chickenpox": 4.05743073
+   },
+   "group": "TOILETTE",
+   "units": 544.79104
+  },
+  {
+   "features": {
+    "log_qty": 3.04951665,
+    "r_lag1": -1.04450194,
+    "r_lag3": -1.19749533,
+    "r_ma4": -0.90518089,
+    "r_docs": -1.87849419,
+    "log_price": 3.75498354,
+    "discount_rate_pct": 26.56403337,
+    "counter_share_pct": 17.85718782,
+    "next_holidays": 0.63213512,
+    "next_working_days": 5.12867321,
+    "next_week_sin": -0.46568521,
+    "next_week_cos": 0.67753248,
+    "w_temp_mean": 5.91190474,
+    "w_temp_min": 3.80730032,
+    "w_temp_max": 13.25780484,
+    "w_rain_mm": 11.10530672,
+    "w_rainy_days": 1.11253433,
+    "w_sunshine_h": 43.86663882,
+    "w_radiation_mj": 34.28341497,
+    "e_flu": 426.7835797,
+    "e_resp_infection": 171.54818036,
+    "e_diarrhoea": 74.8548116,
+    "e_chickenpox": 6.09384459
+   },
+   "group": "ACCESSOIRE",
+   "units": 25.26871
+  },
+  {
+   "features": {
+    "log_qty": 4.09579335,
+    "r_lag1": 1.10021482,
+    "r_lag3": 0.60728518,
+    "r_ma4": 0.42982127,
+    "r_docs": 0.28778449,
+    "log_price": 4.31113836,
+    "discount_rate_pct": 19.80948717,
+    "counter_share_pct": 39.62561622,
+    "next_holidays": 0.81027435,
+    "next_working_days": 5.3762385,
+    "next_week_sin": -0.32405203,
+    "next_week_cos": 0.4043544,
+    "w_temp_mean": 4.58036011,
+    "w_temp_min": 1.84538639,
+    "w_temp_max": 5.85418689,
+    "w_rain_mm": 35.52025211,
+    "w_rainy_days": 2.81025795,
+    "w_sunshine_h": 26.07176843,
+    "w_radiation_mj": 19.40795675,
+    "e_flu": 368.3030127,
+    "e_resp_infection": 524.03756037,
+    "e_diarrhoea": 78.35328261,
+    "e_chickenpox": 5.71355914
+   },
+   "group": "ANIMALERIE",
+   "units": 57.660601
+  },
+  {
+   "features": {
+    "log_qty": 0.2053816,
+    "r_lag1": -0.96498255,
+    "r_lag3": 1.15194089,
+    "r_ma4": -0.33091978,
+    "r_docs": 0.30474268,
+    "log_price": 4.84344127,
+    "discount_rate_pct": 7.36613138,
+    "counter_share_pct": 0.58245951,
+    "next_holidays": 0.34179472,
+    "next_working_days": 5.42092139,
+    "next_week_sin": -0.27073644,
+    "next_week_cos": 0.66984763,
+    "w_temp_mean": 11.4852939,
+    "w_temp_min": -0.57776253,
+    "w_temp_max": 13.10228771,
+    "w_rain_mm": 25.39641898,
+    "w_rainy_days": 1.93884558,
+    "w_sunshine_h": 35.91423293,
+    "w_radiation_mj": 42.6924658,
+    "e_flu": 449.47080685,
+    "e_resp_infection": 474.56849142,
+    "e_diarrhoea": 108.68555028,
+    "e_chickenpox": 9.99552961
+   },
+   "group": "AUTRES",
+   "units": 0.371129
+  },
+  {
+   "features": {
+    "log_qty": 5.61548294,
+    "r_lag1": -0.06507751,
+    "r_lag3": 0.57000219,
+    "r_ma4": -0.32771227,
+    "r_docs": 0.34745257,
+    "log_price": 2.11458736,
+    "discount_rate_pct": 23.05414339,
+    "counter_share_pct": 26.24947128,
+    "next_holidays": 0.54366929,
+    "next_working_days": 5.66498425,
+    "next_week_sin": -0.2726457,
+    "next_week_cos": 0.49196497,
+    "w_temp_mean": 2.44324645,
+    "w_temp_min": 0.4093432,
+    "w_temp_max": 20.36829588,
+    "w_rain_mm": 33.73108543,
+    "w_rainy_days": 3.95828103,
+    "w_sunshine_h": 25.61776204,
+    "w_radiation_mj": 24.7810715,
+    "e_flu": 493.33585573,
+    "e_resp_infection": 450.36643367,
+    "e_diarrhoea": 67.79940784,
+    "e_chickenpox": 6.35002414
+   },
+   "group": "COMPLEMENTS ALIMENTAIRES",
+   "units": 308.104435
+  },
+  {
+   "features": {
+    "log_qty": 4.01046055,
+    "r_lag1": 2.11257518,
+    "r_lag3": 1.6518747,
+    "r_ma4": 0.22983873,
+    "r_docs": -0.78549911,
+    "log_price": 3.22770461,
+    "discount_rate_pct": 6.34986588,
+    "counter_share_pct": 42.11888142,
+    "next_holidays": 0.19629689,
+    "next_working_days": 5.45592896,
+    "next_week_sin": 0.1908543,
+    "next_week_cos": 0.44024643,
+    "w_temp_mean": 10.06607491,
+    "w_temp_min": 6.62664974,
+    "w_temp_max": 9.93907148,
+    "w_rain_mm": 26.42121863,
+    "w_rainy_days": 3.02568295,
+    "w_sunshine_h": 29.08357515,
+    "w_radiation_mj": 19.00718073,
+    "e_flu": 64.58509712,
+    "e_resp_infection": 136.65697909,
+    "e_diarrhoea": 46.54539909,
+    "e_chickenpox": 3.65636005
+   },
+   "group": "NON CLASSE",
+   "units": 49.824919
+  }
+ ],
+ "segments": [
+  {
+   "features": {
+    "n_documents": 28.53600341,
+    "revenue_ht": 7461.6240155,
+    "avg_basket_ht": 108.11016384,
+    "purchases_per_month": 7.09110098,
+    "n_products": 19.95460531,
+    "recency_days": 99.88407106,
+    "tenure_days": 108.75543896,
+    "discount_rate_pct": 4.57394028,
+    "margin_rate_pct": 15.33169969,
+    "is_laboratory": 0.03389225,
+    "type_unknown": 0.11810523
+   },
+   "segment": "Particuliers occasionnels"
+  },
+  {
+   "features": {
+    "n_documents": 52.13494686,
+    "revenue_ht": 5631.95449152,
+    "avg_basket_ht": 457.36271727,
+    "purchases_per_month": 3.4389773,
+    "n_products": 114.30397234,
+    "recency_days": 142.99828799,
+    "tenure_days": 166.51265557,
+    "discount_rate_pct": 22.46512092,
+    "margin_rate_pct": 28.20416229,
+    "is_laboratory": 0.18679368,
+    "type_unknown": 0.36026388
+   },
+   "segment": "Particuliers occasionnels"
+  },
+  {
+   "features": {
+    "n_documents": 8.75578716,
+    "revenue_ht": 4214.03040674,
+    "avg_basket_ht": 386.47289166,
+    "purchases_per_month": 4.72948866,
+    "n_products": 69.0769231,
+    "recency_days": 123.71845584,
+    "tenure_days": 65.06633366,
+    "discount_rate_pct": 17.23852161,
+    "margin_rate_pct": 4.46013947,
+    "is_laboratory": 0.6746894,
+    "type_unknown": 0.09358685
+   },
+   "segment": "Gros paniers récents"
+  },
+  {
+   "features": {
+    "n_documents": 52.03734026,
+    "revenue_ht": 2172.18257951,
+    "avg_basket_ht": 440.44887379,
+    "purchases_per_month": 0.35767506,
+    "n_products": 130.79135022,
+    "recency_days": 62.16073698,
+    "tenure_days": 163.1357543,
+    "discount_rate_pct": 8.17901459,
+    "margin_rate_pct": 18.05162744,
+    "is_laboratory": 0.5705646,
+    "type_unknown": 0.59952447
+   },
+   "segment": "Gros paniers récents"
+  },
+  {
+   "features": {
+    "n_documents": 17.77653212,
+    "revenue_ht": 1274.29859393,
+    "avg_basket_ht": 130.82895591,
+    "purchases_per_month": 5.37911798,
+    "n_products": 118.00932268,
+    "recency_days": 76.36189148,
+    "tenure_days": 112.80531129,
+    "discount_rate_pct": 14.5834899,
+    "margin_rate_pct": 15.62781801,
+    "is_laboratory": 0.15855503,
+    "type_unknown": 0.26036422
+   },
+   "segment": "Particuliers occasionnels"
+  },
+  {
+   "features": {
+    "n_documents": 23.77496295,
+    "revenue_ht": 7525.49147353,
+    "avg_basket_ht": 448.38705787,
+    "purchases_per_month": 7.27968683,
+    "n_products": 78.16802669,
+    "recency_days": 62.61923672,
+    "tenure_days": 34.85294084,
+    "discount_rate_pct": 8.66083045,
+    "margin_rate_pct": 19.03013079,
+    "is_laboratory": 0.95202927,
+    "type_unknown": 0.26433973
+   },
+   "segment": "Gros paniers récents"
+  },
+  {
+   "features": {
+    "n_documents": 45.53039955,
+    "revenue_ht": 4019.69657911,
+    "avg_basket_ht": 130.67695752,
+    "purchases_per_month": 6.56579341,
+    "n_products": 156.20700448,
+    "recency_days": 18.68781328,
+    "tenure_days": 203.748323,
+    "discount_rate_pct": 8.67245592,
+    "margin_rate_pct": 7.73041715,
+    "is_laboratory": 0.15435363,
+    "type_unknown": 0.28832799
+   },
+   "segment": "Grands comptes"
+  },
+  {
+   "features": {
+    "n_documents": 23.01491354,
+    "revenue_ht": 928.3482635,
+    "avg_basket_ht": 73.60141405,
+    "purchases_per_month": 7.01994944,
+    "n_products": 114.12057928,
+    "recency_days": 34.61203496,
+    "tenure_days": 87.13869834,
+    "discount_rate_pct": 11.4529222,
+    "margin_rate_pct": 10.79859993,
+    "is_laboratory": 0.51030325,
+    "type_unknown": 0.09771566
+   },
+   "segment": "Gros paniers récents"
+  },
+  {
+   "features": {
+    "n_documents": 30.5681404,
+    "revenue_ht": 4849.46615917,
+    "avg_basket_ht": 475.87305422,
+    "purchases_per_month": 5.27772098,
+    "n_products": 145.99859531,
+    "recency_days": 48.33224507,
+    "tenure_days": 65.11349092,
+    "discount_rate_pct": 0.3801589,
+    "margin_rate_pct": 21.77791517,
+    "is_laboratory": 0.14400288,
+    "type_unknown": 0.74094445
+   },
+   "segment": "Gros paniers récents"
+  },
+  {
+   "features": {
+    "n_documents": 2.48268029,
+    "revenue_ht": 6032.80077577,
+    "avg_basket_ht": 479.0221401,
+    "purchases_per_month": 2.06815398,
+    "n_products": 62.16416585,
+    "recency_days": 53.49700242,
+    "tenure_days": 179.32866272,
+    "discount_rate_pct": 11.22033262,
+    "margin_rate_pct": 16.14242125,
+    "is_laboratory": 0.71737173,
+    "type_unknown": 0.65067243
+   },
+   "segment": "Gros paniers récents"
+  },
+  {
+   "features": {
+    "n_documents": 41.53900525,
+    "revenue_ht": 4768.46405377,
+    "avg_basket_ht": 486.95324281,
+    "purchases_per_month": 6.11462878,
+    "n_products": 98.28961939,
+    "recency_days": 53.31205036,
+    "tenure_days": 29.76328883,
+    "discount_rate_pct": 22.08728837,
+    "margin_rate_pct": 29.20227276,
+    "is_laboratory": 0.27631301,
+    "type_unknown": 0.60650809
+   },
+   "segment": "Gros paniers récents"
+  },
+  {
+   "features": {
+    "n_documents": 29.95211025,
+    "revenue_ht": 7118.97131066,
+    "avg_basket_ht": 276.56741682,
+    "purchases_per_month": 1.80602436,
+    "n_products": 36.12732759,
+    "recency_days": 98.21196168,
+    "tenure_days": 155.85322544,
+    "discount_rate_pct": 6.4894639,
+    "margin_rate_pct": 23.17108595,
+    "is_laboratory": 0.13413398,
+    "type_unknown": 0.03404558
+   },
+   "segment": "Particuliers occasionnels"
+  },
+  {
+   "features": {
+    "n_documents": 18.73956635,
+    "revenue_ht": 339.18324168,
+    "avg_basket_ht": 173.68950529,
+    "purchases_per_month": 6.60022176,
+    "n_products": 179.25946597,
+    "recency_days": 165.47880285,
+    "tenure_days": 42.87972171,
+    "discount_rate_pct": 17.00919392,
+    "margin_rate_pct": 31.45315561,
+    "is_laboratory": 0.04598718,
+    "type_unknown": 0.42946414
+   },
+   "segment": "Gros paniers récents"
+  },
+  {
+   "features": {
+    "n_documents": 43.41746424,
+    "revenue_ht": 4116.41194247,
+    "avg_basket_ht": 34.88555982,
+    "purchases_per_month": 0.65346094,
+    "n_products": 44.52340734,
+    "recency_days": 131.92530218,
+    "tenure_days": 85.24579763,
+    "discount_rate_pct": 10.06589324,
+    "margin_rate_pct": 27.28493318,
+    "is_laboratory": 0.17483554,
+    "type_unknown": 0.68520359
+   },
+   "segment": "Particuliers occasionnels"
+  },
+  {
+   "features": {
+    "n_documents": 17.31188182,
+    "revenue_ht": 3581.46758879,
+    "avg_basket_ht": 366.94046113,
+    "purchases_per_month": 6.55544429,
+    "n_products": 46.96643326,
+    "recency_days": 134.73011137,
+    "tenure_days": 52.00327484,
+    "discount_rate_pct": 4.75757337,
+    "margin_rate_pct": 23.06395418,
+    "is_laboratory": 0.19179872,
+    "type_unknown": 0.15634665
+   },
+   "segment": "Gros paniers récents"
+  },
+  {
+   "features": {
+    "n_documents": 25.39818645,
+    "revenue_ht": 514.96627837,
+    "avg_basket_ht": 405.51473266,
+    "purchases_per_month": 1.44106284,
+    "n_products": 14.09736345,
+    "recency_days": 129.30342564,
+    "tenure_days": 178.13419449,
+    "discount_rate_pct": 20.57336908,
+    "margin_rate_pct": 12.90391711,
+    "is_laboratory": 0.53697208,
+    "type_unknown": 0.38565784
+   },
+   "segment": "Particuliers occasionnels"
+  },
+  {
+   "features": {
+    "n_documents": 8.21144331,
+    "revenue_ht": 4987.25811364,
+    "avg_basket_ht": 465.65201174,
+    "purchases_per_month": 3.07090192,
+    "n_products": 47.13386814,
+    "recency_days": 101.66701051,
+    "tenure_days": 84.74543225,
+    "discount_rate_pct": 0.38253365,
+    "margin_rate_pct": 28.91462551,
+    "is_laboratory": 0.45103889,
+    "type_unknown": 0.01983415
+   },
+   "segment": "Gros paniers récents"
+  },
+  {
+   "features": {
+    "n_documents": 22.68747867,
+    "revenue_ht": 6619.47070973,
+    "avg_basket_ht": 177.76041851,
+    "purchases_per_month": 2.61895967,
+    "n_products": 137.5618509,
+    "recency_days": 156.2829914,
+    "tenure_days": 205.76141227,
+    "discount_rate_pct": 6.8996502,
+    "margin_rate_pct": 11.72858913,
+    "is_laboratory": 0.95729437,
+    "type_unknown": 0.081858
+   },
+   "segment": "Particuliers occasionnels"
+  },
+  {
+   "features": {
+    "n_documents": 11.94589195,
+    "revenue_ht": 4613.49392918,
+    "avg_basket_ht": 143.10075763,
+    "purchases_per_month": 5.51744362,
+    "n_products": 125.88805447,
+    "recency_days": 117.44401547,
+    "tenure_days": 133.42912727,
+    "discount_rate_pct": 22.71079537,
+    "margin_rate_pct": 6.03573248,
+    "is_laboratory": 0.95415134,
+    "type_unknown": 0.21645358
+   },
+   "segment": "Particuliers occasionnels"
+  },
+  {
+   "features": {
+    "n_documents": 15.11245772,
+    "revenue_ht": 2042.46002929,
+    "avg_basket_ht": 363.61823536,
+    "purchases_per_month": 1.54988872,
+    "n_products": 24.02607134,
+    "recency_days": 85.21070015,
+    "tenure_days": 147.57992678,
+    "discount_rate_pct": 5.95936737,
+    "margin_rate_pct": 34.73836437,
+    "is_laboratory": 0.79654611,
+    "type_unknown": 0.41465016
+   },
+   "segment": "Gros paniers récents"
+  },
+  {
+   "features": {
+    "n_documents": 41.36961939,
+    "revenue_ht": 6520.97378099,
+    "avg_basket_ht": 449.78607159,
+    "purchases_per_month": 3.23423551,
+    "n_products": 68.32787983,
+    "recency_days": 13.12737259,
+    "tenure_days": 111.95570028,
+    "discount_rate_pct": 19.30127812,
+    "margin_rate_pct": 21.06523045,
+    "is_laboratory": 0.67158763,
+    "type_unknown": 0.46324004
+   },
+   "segment": "Gros paniers récents"
+  },
+  {
+   "features": {
+    "n_documents": 16.08599118,
+    "revenue_ht": 3968.92604794,
+    "avg_basket_ht": 532.25841138,
+    "purchases_per_month": 0.21324499,
+    "n_products": 76.32388357,
+    "recency_days": 83.18290337,
+    "tenure_days": 67.95641721,
+    "discount_rate_pct": 13.76895864,
+    "margin_rate_pct": 28.62793432,
+    "is_laboratory": 0.84502309,
+    "type_unknown": 0.88452153
+   },
+   "segment": "Gros paniers récents"
+  },
+  {
+   "features": {
+    "n_documents": 27.10327442,
+    "revenue_ht": 3979.68623114,
+    "avg_basket_ht": 109.46348576,
+    "purchases_per_month": 2.1992473,
+    "n_products": 119.99893089,
+    "recency_days": 36.24511851,
+    "tenure_days": 85.88017916,
+    "discount_rate_pct": 18.32356132,
+    "margin_rate_pct": 20.71638328,
+    "is_laboratory": 0.93875183,
+    "type_unknown": 0.31665844
+   },
+   "segment": "Gros paniers récents"
+  },
+  {
+   "features": {
+    "n_documents": 53.76366135,
+    "revenue_ht": 5850.09505387,
+    "avg_basket_ht": 281.92428493,
+    "purchases_per_month": 3.42715358,
+    "n_products": 82.58848794,
+    "recency_days": 22.59817947,
+    "tenure_days": 198.77337685,
+    "discount_rate_pct": 14.32897567,
+    "margin_rate_pct": 23.3794275,
+    "is_laboratory": 0.02261773,
+    "type_unknown": 0.02146388
+   },
+   "segment": "Particuliers occasionnels"
+  }
+ ]
+}

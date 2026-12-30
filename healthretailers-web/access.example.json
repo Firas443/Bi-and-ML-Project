@@ -1,0 +1,4 @@
+{
+  "direction@example.com": { "role": "Direction" },
+  "stock@example.com": { "role": "Stock" }
+}

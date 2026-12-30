@@ -1,0 +1,503 @@
+{
+ "demand": {
+  "features": [
+   "log_qty",
+   "r_lag1",
+   "r_lag3",
+   "r_ma4",
+   "r_docs",
+   "log_price",
+   "discount_rate_pct",
+   "counter_share_pct",
+   "next_holidays",
+   "next_working_days",
+   "next_week_sin",
+   "next_week_cos",
+   "w_temp_mean",
+   "w_temp_min",
+   "w_temp_max",
+   "w_rain_mm",
+   "w_rainy_days",
+   "w_sunshine_h",
+   "w_radiation_mj",
+   "e_flu",
+   "e_resp_infection",
+   "e_diarrhoea",
+   "e_chickenpox"
+  ],
+  "mean": [
+   2.85571834,
+   0.01139438,
+   0.0327857,
+   -0.07481851,
+   -0.57082664,
+   3.24461062,
+   8.02891886,
+   53.15813172,
+   0.21052632,
+   5.78947368,
+   0.09581433,
+   0.789102,
+   6.39849624,
+   0.23157895,
+   13.06315789,
+   16.48421053,
+   2.47368421,
+   24.83790863,
+   29.17263158,
+   244.68421053,
+   356.21052632,
+   76.52631579,
+   5.84210526
+  ],
+  "scale": [
+   2.58781948,
+   0.68924563,
+   0.60943896,
+   0.404956,
+   0.65835227,
+   0.53408395,
+   7.30258191,
+   28.86037737,
+   0.40768246,
+   0.40768246,
+   0.57632625,
+   0.18969896,
+   2.96247166,
+   3.26723006,
+   3.83051605,
+   13.98372223,
+   1.60159201,
+   12.23753599,
+   12.50367855,
+   146.75796495,
+   165.46126242,
+   20.57686084,
+   2.64103564
+  ],
+  "coef": [
+   -0.00710581,
+   -0.0324544,
+   -0.02013088,
+   -0.04111596,
+   0.01180347,
+   0.00126199,
+   -0.00455935,
+   -0.00216316,
+   0.01218209,
+   -0.01218209,
+   -0.00272111,
+   -0.0004637,
+   0.00751052,
+   0.00557738,
+   0.00763783,
+   0.01672252,
+   0.01402804,
+   0.00116877,
+   -2.465e-05,
+   -0.0007541,
+   -0.0015385,
+   -0.00871193,
+   0.00146474
+  ],
+  "groups": {
+   "ACCESSOIRE": 0.00081865,
+   "ANIMALERIE": -0.00072685,
+   "AUTRES": -0.00220735,
+   "COMPLEMENTS ALIMENTAIRES": 0.00053996,
+   "NON CLASSE": 0.00079165,
+   "NON RENSEIGNE": 0.00036467,
+   "TOILETTE": 0.00041927
+  },
+  "intercept": 0.01455119,
+  "factor": 1.03699138,
+  "accuracy": 0.761,
+  "naive": 0.733,
+  "testWeeks": 7,
+  "linked": {
+   "w_temp_min": [
+    "w_temp_mean",
+    0.8525131,
+    -5.51537385
+   ],
+   "w_temp_max": [
+    "w_temp_mean",
+    1.236042,
+    5.41885365
+   ],
+   "w_rainy_days": [
+    "w_rain_mm",
+    0.0968446,
+    0.95475153
+   ],
+   "w_radiation_mj": [
+    "w_sunshine_h",
+    1.5949121,
+    -7.64585093
+   ],
+   "e_resp_infection": [
+    "e_flu",
+    1.17060112,
+    62.99516028
+   ]
+  },
+  "limits": {
+   "log_qty": [
+    0.0,
+    7.45240245
+   ],
+   "r_lag1": [
+    -2.19722458,
+    2.19722458
+   ],
+   "r_lag3": [
+    -1.60943791,
+    1.94591015
+   ],
+   "r_ma4": [
+    -1.5040774,
+    0.7985077
+   ],
+   "w_temp_mean": [
+    0.88571429,
+    13.4
+   ],
+   "w_temp_min": [
+    -4.1,
+    7.3
+   ],
+   "w_temp_max": [
+    5.6,
+    23.9
+   ],
+   "w_rain_mm": [
+    0.0,
+    41.8
+   ],
+   "w_rainy_days": [
+    0.0,
+    5.0
+   ],
+   "w_sunshine_h": [
+    3.34656389,
+    84.22149167
+   ],
+   "w_radiation_mj": [
+    13.56,
+    140.58
+   ],
+   "e_flu": [
+    53.0,
+    522.0
+   ],
+   "e_resp_infection": [
+    110.0,
+    666.0
+   ],
+   "e_diarrhoea": [
+    45.0,
+    117.0
+   ],
+   "e_chickenpox": [
+    3.0,
+    11.0
+   ]
+  },
+  "months": {
+   "1": {
+    "w_temp_mean": 4.8,
+    "w_temp_min": -2.4,
+    "w_temp_max": 12.4,
+    "w_rain_mm": 27.2,
+    "w_rainy_days": 4.5,
+    "w_sunshine_h": 23.7,
+    "w_radiation_mj": 22.8,
+    "e_flu": 380.5,
+    "e_resp_infection": 502.0,
+    "e_diarrhoea": 95.5,
+    "e_chickenpox": 9.0,
+    "next_week_sin": 0.5681,
+    "next_week_cos": 0.823
+   },
+   "2": {
+    "w_temp_mean": 5.0,
+    "w_temp_min": -2.0,
+    "w_temp_max": 10.0,
+    "w_rain_mm": 10.2,
+    "w_rainy_days": 2.0,
+    "w_sunshine_h": 38.6,
+    "w_radiation_mj": 48.7,
+    "e_flu": 360.0,
+    "e_resp_infection": 464.5,
+    "e_diarrhoea": 91.5,
+    "e_chickenpox": 4.5,
+    "next_week_sin": 0.8855,
+    "next_week_cos": 0.4647
+   },
+   "3": {
+    "w_temp_mean": 9.6,
+    "w_temp_min": 0.8,
+    "w_temp_max": 17.9,
+    "w_rain_mm": 3.7,
+    "w_rainy_days": 1.0,
+    "w_sunshine_h": 69.4,
+    "w_radiation_mj": 93.0,
+    "e_flu": 89.0,
+    "e_resp_infection": 143.0,
+    "e_diarrhoea": 97.0,
+    "e_chickenpox": 6.0,
+    "next_week_sin": 1.0,
+    "next_week_cos": -0.0
+   },
+   "4": {
+    "w_temp_mean": 12.8,
+    "w_temp_min": 5.0,
+    "w_temp_max": 21.2,
+    "w_rain_mm": 8.6,
+    "w_rainy_days": 2.5,
+    "w_sunshine_h": 74.8,
+    "w_radiation_mj": 126.9,
+    "e_flu": 54.5,
+    "e_resp_infection": 115.5,
+    "e_diarrhoea": 78.0,
+    "e_chickenpox": 7.5,
+    "next_week_sin": 0.8855,
+    "next_week_cos": -0.4647
+   },
+   "10": {
+    "w_temp_mean": 12.4,
+    "w_temp_min": 6.5,
+    "w_temp_max": 19.2,
+    "w_rain_mm": 6.8,
+    "w_rainy_days": 2.0,
+    "w_sunshine_h": 31.2,
+    "w_radiation_mj": 42.7,
+    "e_flu": 86.0,
+    "e_resp_infection": 175.0,
+    "e_diarrhoea": 54.0,
+    "e_chickenpox": 3.5,
+    "next_week_sin": -0.7485,
+    "next_week_cos": 0.6631
+   },
+   "11": {
+    "w_temp_mean": 7.7,
+    "w_temp_min": 2.0,
+    "w_temp_max": 16.2,
+    "w_rain_mm": 10.8,
+    "w_rainy_days": 2.0,
+    "w_sunshine_h": 28.4,
+    "w_radiation_mj": 25.0,
+    "e_flu": 78.0,
+    "e_resp_infection": 154.5,
+    "e_diarrhoea": 59.5,
+    "e_chickenpox": 3.0,
+    "next_week_sin": -0.4647,
+    "next_week_cos": 0.8855
+   },
+   "12": {
+    "w_temp_mean": 4.9,
+    "w_temp_min": -0.7,
+    "w_temp_max": 12.8,
+    "w_rain_mm": 20.7,
+    "w_rainy_days": 3.0,
+    "w_sunshine_h": 14.7,
+    "w_radiation_mj": 17.4,
+    "e_flu": 205.0,
+    "e_resp_infection": 337.0,
+    "e_diarrhoea": 85.0,
+    "e_chickenpox": 7.0,
+    "next_week_sin": 0.0,
+    "next_week_cos": 1.0
+   }
+  },
+  "usual": {
+   "ACCESSOIRE": {
+    "r_docs": 0.0,
+    "log_price": 3.63968921,
+    "counter_share_pct": 100.0
+   },
+   "ANIMALERIE": {
+    "r_docs": 0.0,
+    "log_price": 2.61878173,
+    "counter_share_pct": 100.0
+   },
+   "AUTRES": {
+    "r_docs": 0.0,
+    "log_price": 2.44723363,
+    "counter_share_pct": 100.0
+   },
+   "COMPLEMENTS ALIMENTAIRES": {
+    "r_docs": -1.52706692,
+    "log_price": 2.67457346,
+    "counter_share_pct": 16.55172414
+   },
+   "NON CLASSE": {
+    "r_docs": 0.0,
+    "log_price": 3.45471445,
+    "counter_share_pct": 75.0
+   },
+   "NON RENSEIGNE": {
+    "r_docs": -1.18755977,
+    "log_price": 3.25770422,
+    "counter_share_pct": 25.0
+   },
+   "TOILETTE": {
+    "r_docs": -1.03618489,
+    "log_price": 3.29047619,
+    "counter_share_pct": 60.45627376
+   }
+  }
+ },
+ "segments": {
+  "features": [
+   "n_documents",
+   "revenue_ht",
+   "avg_basket_ht",
+   "purchases_per_month",
+   "n_products",
+   "recency_days",
+   "tenure_days",
+   "discount_rate_pct",
+   "margin_rate_pct",
+   "is_laboratory",
+   "type_unknown"
+  ],
+  "log": [
+   "n_documents",
+   "revenue_ht",
+   "avg_basket_ht",
+   "purchases_per_month",
+   "n_products"
+  ],
+  "mean": [
+   1.50790056,
+   5.97569525,
+   4.89049436,
+   0.71351057,
+   2.07275256,
+   83.13333333,
+   142.1,
+   16.70224773,
+   18.56246706,
+   0.3,
+   0.23333333
+  ],
+  "scale": [
+   1.29797314,
+   1.64799781,
+   0.92839176,
+   0.94852173,
+   1.42281965,
+   59.69323431,
+   55.47903508,
+   6.81858474,
+   10.06426801,
+   0.45825757,
+   0.42295258
+  ],
+  "segments": [
+   {
+    "name": "Grands comptes",
+    "action": "Fidéliser : suivi personnalisé",
+    "center": [
+     3.25506314,
+     2.76917252,
+     -0.07157815,
+     3.29172219,
+     2.87980566,
+     -0.7393356,
+     1.24641678,
+     -1.54794858,
+     -0.57897434,
+     -0.65465367,
+     -0.55167728
+    ]
+   },
+   {
+    "name": "Achat isolé ancien",
+    "action": "Relancer une dernière fois",
+    "center": [
+     -0.5652354,
+     -0.71206834,
+     -0.2425209,
+     -0.54129885,
+     -0.74339555,
+     1.23743784,
+     0.39474371,
+     -0.88516276,
+     1.87070562,
+     -0.65465367,
+     0.3940552
+    ]
+   },
+   {
+    "name": "Particuliers occasionnels",
+    "action": "Proposer une offre de réachat",
+    "center": [
+     0.18174043,
+     0.17174675,
+     -0.16504711,
+     -0.14172143,
+     0.07008526,
+     -0.17862569,
+     0.90792113,
+     0.16490732,
+     -0.02627262,
+     -0.65465367,
+     -0.55167728
+    ]
+   },
+   {
+    "name": "Petits laboratoires",
+    "action": "Proposer un réassort régulier",
+    "center": [
+     -0.28471966,
+     -0.44326211,
+     -0.34221593,
+     -0.1737345,
+     -0.45997472,
+     -0.12997006,
+     -0.54480039,
+     0.20539557,
+     0.11687248,
+     1.39113905,
+     -0.55167728
+    ]
+   },
+   {
+    "name": "Ponctuels, type inconnu",
+    "action": "Compléter la fiche, puis relancer",
+    "center": [
+     -0.57564817,
+     -0.57079722,
+     0.03326847,
+     -0.46838019,
+     -0.4174052,
+     0.63435441,
+     -0.33526178,
+     0.684332,
+     -0.58719873,
+     -0.65465367,
+     1.81265393
+    ]
+   },
+   {
+    "name": "Gros paniers récents",
+    "action": "Transformer en client régulier",
+    "center": [
+     -0.30339504,
+     0.5842862,
+     1.56349187,
+     0.05819736,
+     0.56246061,
+     -0.95432367,
+     -1.60901621,
+     -0.61402156,
+     -0.23576186,
+     0.43643578,
+     -0.55167728
+    ]
+   }
+  ]
+ }
+}

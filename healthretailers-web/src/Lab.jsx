@@ -1,0 +1,337 @@
+import { useEffect, useRef, useState } from 'react';
+import { PAGES } from '../shared/pages.js';
+import { Link } from './App.jsx';
+import { reducedMotion } from './scenes.js';
+import { ModelFacts } from './Goal.jsx';
+import { MODELS } from './goals.js';
+import ModelMotion from './ModelMotion.jsx';
+import MONTHS from './months.json';
+
+const NAMES = { 10: 'Octobre', 11: 'Novembre', 12: 'Décembre', 1: 'Janvier', 2: 'Février', 3: 'Mars', 4: 'Avril' };
+const FAMILIES = {
+  TOILETTE: 'Toilette',
+  'COMPLEMENTS ALIMENTAIRES': 'Compléments alimentaires',
+  ACCESSOIRE: 'Accessoire',
+  ANIMALERIE: 'Animalerie',
+  AUTRES: 'Autres',
+  'NON CLASSE': 'Non classé',
+  'NON RENSEIGNE': 'Non renseigné',
+};
+const WEEKS = [
+  ['s3', 'Il y a 3 semaines'],
+  ['s2', 'Il y a 2 semaines'],
+  ['s1', 'Semaine dernière'],
+  ['s0', 'Cette semaine'],
+];
+const TOP = 1000;
+const EFFECTS = [
+  ['sales', 'Ventes récentes'],
+  ['calendar', 'Calendrier'],
+  ['weather', 'Météo'],
+  ['epidemics', 'Épidémies'],
+  ['discount', 'Remise'],
+];
+const whole = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
+const percent = new Intl.NumberFormat('fr-FR', { style: 'percent', maximumFractionDigits: 1, signDisplay: 'exceptZero' });
+
+const weatherOf = (month) => {
+  const m = MONTHS.find((entry) => entry.month === month);
+  return { month, temperature: m.w_temp_mean, rain: m.w_rain_mm, sun: m.w_sunshine_h, flu: m.e_flu, gastro: m.e_diarrhoea };
+};
+
+/** Asks the server again after each change, and drops the answers that arrive too late. */
+function usePrediction(model, input, beat) {
+  const [state, setState] = useState({});
+  const body = JSON.stringify(input);
+  useEffect(() => {
+    const stop = new AbortController();
+    const wait = setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/predictions/${model}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body, signal: stop.signal });
+        if (!res.ok) throw new Error(res.status);
+        setState({ result: await res.json() });
+        beat.current += 1;
+      } catch {
+        if (!stop.signal.aborted) setState({ failed: true });
+      }
+    }, 60);
+    return () => {
+      clearTimeout(wait);
+      stop.abort();
+    };
+  }, [model, body, beat]);
+  return state;
+}
+
+/** The number runs to its new value. */
+function useRunning(target) {
+  const [shown, setShown] = useState(target);
+  const from = useRef(target);
+  useEffect(() => {
+    if (reducedMotion()) return setShown((from.current = target));
+    const [start, origin] = [performance.now(), from.current];
+    let frame = requestAnimationFrame(function step(now) {
+      const t = Math.min(1, Math.max(0, now - start) / 450);
+      setShown((from.current = origin + (target - origin) * (1 - (1 - t) ** 3)));
+      if (t < 1) frame = requestAnimationFrame(step);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [target]);
+  return shown;
+}
+
+/** `steps`: the values to stop on, for a scale that runs from 1 to 1 000. */
+function Slider({ label, unit = '', value, onChange, steps, min = 0, max = steps && steps.length - 1, step = 1 }) {
+  const position = steps ? steps.indexOf(value) : value;
+  const text = `${whole.format(value)}${unit && ` ${unit}`}`;
+  return (
+    <label className="slider">
+      <span>{label}</span>
+      <output>{text}</output>
+      <input
+        type="range"
+        {...{ min, max, step }}
+        value={position}
+        aria-valuetext={text}
+        style={{ '--at': (position - min) / (max - min) }}
+        onChange={(e) => onChange(steps ? steps[e.target.value] : Number(e.target.value))}
+      />
+    </label>
+  );
+}
+
+const Choices = ({ legend, options, isOn, onPick }) => (
+  <fieldset className="choices">
+    <legend>{legend}</legend>
+    {options.map(([value, label]) => (
+      <button key={label} type="button" aria-pressed={isOn(value)} onClick={() => onPick(value)}>
+        {label}
+      </button>
+    ))}
+  </fieldset>
+);
+
+const Failed = () => <p className="lab-wait" role="alert">La prédiction n’a pas pu être calculée. Rechargez la page pour réessayer.</p>;
+
+function Demand({ beat }) {
+  const [input, setInput] = useState({ group: 'TOILETTE', holiday: 0, discount: 10, s3: 420, s2: 460, s1: 510, s0: 640, ...weatherOf(1) });
+  const set = (name) => (value) => setInput((now) => ({ ...now, [name]: value }));
+  const { result, failed } = usePrediction('demande', input, beat);
+  const units = useRunning(result?.units ?? 0);
+  const change = result && input.s0 > 0 ? result.units / input.s0 - 1 : null;
+  const widest = result ? Math.max(0.1, ...Object.values(result.effects).map(Math.abs)) : 1;
+
+  return (
+    <div className="lab-grid">
+      <div className="lab-inputs">
+        <label className="pick">
+          <span>Famille de produits</span>
+          <select value={input.group} onChange={(e) => set('group')(e.target.value)}>
+            {Object.entries(FAMILIES).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+          </select>
+        </label>
+        <Choices
+          legend="Période (remplit la météo et les épidémies du mois)"
+          options={MONTHS.map(({ month }) => [month, NAMES[month]])}
+          isOn={(month) => month === input.month}
+          onPick={(month) => setInput((now) => ({ ...now, ...weatherOf(month) }))}
+        />
+        <div className="sliders">
+          <Slider label="Température moyenne" unit="°C" min={1} max={13} value={input.temperature} onChange={set('temperature')} />
+          <Slider label="Pluie dans la semaine" unit="mm" max={41} value={input.rain} onChange={set('rain')} />
+          <Slider label="Soleil dans la semaine" unit="h" min={4} max={84} value={input.sun} onChange={set('sun')} />
+          <Slider label="Remise moyenne" unit="%" max={30} value={input.discount} onChange={set('discount')} />
+          <Slider label="Grippe, cas pour 100 000 habitants" min={53} max={522} value={input.flu} onChange={set('flu')} />
+          <Slider label="Gastro, cas pour 100 000 habitants" min={45} max={117} value={input.gastro} onChange={set('gastro')} />
+        </div>
+        <Choices
+          legend="Jour férié la semaine prochaine"
+          options={[[0, 'Non'], [1, 'Oui']]}
+          isOn={(value) => value === input.holiday}
+          onPick={set('holiday')}
+        />
+      </div>
+
+      <div className="lab-result">
+        {failed ? <Failed /> : (
+          <div className="lab-answer">
+            <p>Ventes prévues la semaine prochaine</p>
+            <p className="lab-number">{whole.format(units)} <small>unités</small></p>
+            <p>{change === null ? ' ' : `${percent.format(change)} par rapport à cette semaine`}</p>
+          </div>
+        )}
+        <div className="weeks" role="group" aria-label="Quantités vendues par semaine">
+          {WEEKS.map(([name, label]) => (
+            <label key={name}>
+              <output>{whole.format(input[name])}</output>
+              <input
+                type="range"
+                max={TOP}
+                step="10"
+                value={input[name]}
+                style={{ '--at': input[name] / TOP }}
+                onChange={(e) => set(name)(Number(e.target.value))}
+              />
+              <span>{label}</span>
+            </label>
+          ))}
+          <div className="next">
+            <output>{result ? whole.format(units) : ''}</output>
+            <i style={{ '--at': Math.min(1, units / TOP) }} />
+            <span>Semaine prochaine</span>
+          </div>
+        </div>
+        <p className="lab-hint">Glissez les quatre barres pour saisir vos ventes. Les valeurs de départ sont un exemple.</p>
+        {result && (
+          <>
+            <h4>Ce qui joue sur cette prévision</h4>
+            <dl className="effects">
+              {EFFECTS.map(([name, label]) => (
+                <div key={name} style={{ '--by': result.effects[name] / widest }}>
+                  <dt>{label}</dt>
+                  <dd>{percent.format(result.effects[name])}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="lab-hint">
+              Effet comparé à une semaine moyenne. Sur {result.testWeeks} semaines de test, le modèle prévoit correctement{' '}
+              {whole.format(result.accuracy * 100)} % du volume vendu, contre {whole.format(result.naive * 100)} % en
+              reprenant la semaine en cours. La météo et les épidémies sont encore à l’essai : leur effet est faible.
+            </p>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+const COUNTS = [1, 2, 3, 5, 10, 20, 50, 100, 200, 500, 1000];
+const BASKETS = [30, 50, 70, 100, 130, 200, 300, 500, 800, 1500, 3000];
+const PROFILES = {
+  Laboratoire: { type: 'laboratoire', recency: 60, tenure: 110, orders: 2, basket: 70, products: 3, discount: 20, margin: 16 },
+  'Particulier fidèle': { type: 'particulier', recency: 65, tenure: 195, orders: 5, basket: 130, products: 10, discount: 19, margin: 16 },
+  'Nouveau, gros panier': { type: 'particulier', recency: 15, tenure: 50, orders: 1, basket: 500, products: 10, discount: 13, margin: 13 },
+  'Un seul achat ancien': { type: 'particulier', recency: 170, tenure: 170, orders: 1, basket: 130, products: 2, discount: 17, margin: 33 },
+};
+
+function Customer({ beat }) {
+  const [input, setInput] = useState(PROFILES.Laboratoire);
+  const set = (name) => (value) => setInput((now) => ({ ...now, [name]: value }));
+  const { result, failed } = usePrediction('segments', input, beat);
+  const best = result?.segments[0];
+
+  return (
+    <div className="lab-grid">
+      <div className="lab-inputs">
+        <Choices
+          legend="Partir d’un exemple"
+          options={Object.keys(PROFILES).map((name) => [name, name])}
+          isOn={(name) => PROFILES[name] === input}
+          onPick={(name) => setInput(PROFILES[name])}
+        />
+        <Choices
+          legend="Type de client"
+          options={[['particulier', 'Particulier'], ['laboratoire', 'Laboratoire'], ['inconnu', 'Non renseigné']]}
+          isOn={(type) => type === input.type}
+          onPick={set('type')}
+        />
+        <div className="sliders">
+          <Slider label="Dernier achat il y a" unit="jours" max={180} value={input.recency}
+            onChange={(recency) => setInput((now) => ({ ...now, recency, tenure: Math.max(now.tenure, recency) }))} />
+          <Slider label="Premier achat il y a" unit="jours" min={1} max={210} value={input.tenure}
+            onChange={(tenure) => setInput((now) => ({ ...now, tenure, recency: Math.min(now.recency, tenure) }))} />
+          <Slider label="Nombre d’achats" steps={COUNTS} value={input.orders} onChange={set('orders')} />
+          <Slider label="Panier moyen HT" unit="€" steps={BASKETS} value={input.basket} onChange={set('basket')} />
+          <Slider label="Produits différents" steps={COUNTS} value={input.products} onChange={set('products')} />
+          <Slider label="Remise moyenne" unit="%" max={25} value={input.discount} onChange={set('discount')} />
+          <Slider label="Taux de marge" unit="%" min={4} max={55} value={input.margin} onChange={set('margin')} />
+        </div>
+      </div>
+
+      <div className="lab-result">
+        {failed && <Failed />}
+        {best && (
+          <>
+            <div className="lab-answer" key={best.name}>
+              <p>Ce client ressemble au segment</p>
+              <p className="lab-number lab-name">{best.name}</p>
+              <p>{best.action}</p>
+            </div>
+            <h4>Proximité avec chaque segment</h4>
+            <ol className="near">
+              {[...result.segments].sort((a, b) => a.name.localeCompare(b.name)).map(({ name, closeness }) => (
+                <li key={name} className={name === best.name ? 'on' : undefined} style={{ '--at': closeness }}>{name}</li>
+              ))}
+            </ol>
+            <p className="lab-hint">
+              Plus la barre est longue, plus le client est proche du centre du segment. Deux barres voisines : le client est
+              entre deux segments.
+            </p>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// Placeholders: the future controls are shown switched off and nothing is predicted.
+const WAITING = {
+  commercial: ['Remise', 'Écart entre prix et coût', 'Quantité', 'Heure de la vente'],
+  'tresorerie-detail': ['Montant', 'Heure de l’opération', 'Annulations dans la journée'],
+};
+const Waiting = ({ controls }) => (
+  <div className="lab-grid">
+    <fieldset className="lab-inputs" disabled>
+      <legend className="hidden">Réglages à venir</legend>
+      {controls.map((label) => (
+        <label key={label} className="slider">
+          <span>{label}</span>
+          <input type="range" defaultValue="50" style={{ '--at': 0.5 }} />
+        </label>
+      ))}
+    </fieldset>
+    <div className="lab-result lab-empty">
+      <p className="lab-number lab-name">Bientôt interactif</p>
+      <p>Ce modèle n’est pas encore relié au site. Aucune prédiction n’est affichée en attendant.</p>
+    </div>
+  </div>
+);
+
+const LIVE = { 'stock-previsions': Demand, 'clients-detail': Customer };
+const TABS = [...MODELS].sort((a, b) => (b.page in LIVE) - (a.page in LIVE));
+
+export default function Lab({ navigate, paused }) {
+  const [model, setModel] = useState(TABS[0]);
+  const beat = useRef(0);
+  const Live = LIVE[model.page];
+  return (
+    <div className="lab">
+      <div className="models-intro">
+        <div>
+          <h2>Ce que le machine learning ajoute</h2>
+          <p>
+            Les tableaux de bord décrivent ce qui s’est passé. Quatre modèles les complètent. Choisissez une situation :
+            le modèle répond aussitôt. Ses résultats aident à décider, la vérification reste humaine.
+          </p>
+        </div>
+        <ModelMotion page={model.page} beat={beat} paused={paused} />
+      </div>
+      <div className="lab-tabs" role="group" aria-label="Choisir un modèle">
+        {TABS.map((tab) => (
+          <button key={tab.page} type="button" aria-pressed={tab === model} onClick={() => setModel(tab)}>
+            {tab.title}
+            {!(tab.page in LIVE) && <small>à venir</small>}
+          </button>
+        ))}
+      </div>
+      <p className="lab-aim">{model.aim}</p>
+      {Live ? <Live beat={beat} /> : <Waiting key={model.page} controls={WAITING[model.page]} />}
+      <article>
+        <ModelFacts model={model} />
+        <Link to={`/rapport/${model.page}`} navigate={navigate}>
+          Voir les résultats dans le rapport, page {PAGES.find((p) => p.slug === model.page).title}
+        </Link>
+      </article>
+    </div>
+  );
+}
