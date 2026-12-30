@@ -23,11 +23,11 @@
                       "Entity": "_Mesures"
                     }
                   },
-                  "Property": "Titre histoire"
+                  "Property": "Vue phrase"
                 }
               },
-              "queryRef": "_Mesures.Titre histoire",
-              "nativeQueryRef": "Titre histoire"
+              "queryRef": "_Mesures.Vue phrase",
+              "nativeQueryRef": "Vue phrase"
             }
           ]
         }
@@ -61,63 +61,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Conditional": {
-                      "Cases": [
-                        {
-                          "Condition": {
-                            "Comparison": {
-                              "ComparisonKind": 3,
-                              "Left": {
-                                "Measure": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "_Mesures"
-                                    }
-                                  },
-                                  "Property": "Évolution 30j"
-                                }
-                              },
-                              "Right": {
-                                "Literal": {
-                                  "Value": "0D"
-                                }
-                              }
-                            }
-                          },
-                          "Value": {
-                            "Literal": {
-                              "Value": "'#C62828'"
-                            }
-                          }
-                        },
-                        {
-                          "Condition": {
-                            "Comparison": {
-                              "ComparisonKind": 2,
-                              "Left": {
-                                "Measure": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "_Mesures"
-                                    }
-                                  },
-                                  "Property": "Évolution 30j"
-                                }
-                              },
-                              "Right": {
-                                "Literal": {
-                                  "Value": "0D"
-                                }
-                              }
-                            }
-                          },
-                          "Value": {
-                            "Literal": {
-                              "Value": "'#0B1F18'"
-                            }
-                          }
-                        }
-                      ]
+                    "Literal": {
+                      "Value": "'#0B1F18'"
                     }
                   }
                 }

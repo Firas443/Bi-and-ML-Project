@@ -23,11 +23,11 @@
                       "Entity": "_Mesures"
                     }
                   },
-                  "Property": "Action clients"
+                  "Property": "Vue action 2"
                 }
               },
-              "queryRef": "_Mesures.Action clients",
-              "nativeQueryRef": "Action clients"
+              "queryRef": "_Mesures.Vue action 2",
+              "nativeQueryRef": "Vue action 2"
             }
           ]
         }

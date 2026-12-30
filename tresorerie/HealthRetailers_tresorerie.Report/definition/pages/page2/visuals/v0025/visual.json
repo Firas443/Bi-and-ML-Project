@@ -23,11 +23,11 @@
                       "Entity": "_Mesures"
                     }
                   },
-                  "Property": "Info ruptures"
+                  "Property": "Vue note 1"
                 }
               },
-              "queryRef": "_Mesures.Info ruptures",
-              "nativeQueryRef": "Info ruptures"
+              "queryRef": "_Mesures.Vue note 1",
+              "nativeQueryRef": "Vue note 1"
             }
           ]
         }

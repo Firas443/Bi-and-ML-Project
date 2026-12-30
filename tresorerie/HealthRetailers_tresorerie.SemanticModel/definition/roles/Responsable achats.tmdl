@@ -1,0 +1,29 @@
+role 'Responsable achats'
+	modelPermission: read
+
+	tablePermission Securite = [Role] = "Achats"
+
+	tablePermission fait_ventes = FALSE()
+
+	tablePermission dim_client = FALSE()
+
+	tablePermission segment_client = FALSE()
+
+	tablePermission anomalie_vente = FALSE()
+
+	tablePermission fait_stock_actuel = FALSE()
+
+	tablePermission risque_rupture = FALSE()
+
+	tablePermission prevision_demande = FALSE()
+
+	tablePermission previsions_demande = FALSE()
+
+	tablePermission fait_encaissements = FALSE()
+
+	tablePermission fait_decaissements = FALSE()
+
+	tablePermission anomalie_caisse = FALSE()
+
+
+	tablePermission 'Vue rôles' = [Role] = "Achats"

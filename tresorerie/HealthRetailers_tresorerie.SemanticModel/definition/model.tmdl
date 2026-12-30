@@ -32,7 +32,12 @@ ref table previsions_demande
 ref table risque_rupture
 ref table 'Pièces achats'
 ref table 'Comparatif achats'
+ref table 'Vue rôles'
 
-ref role RLS_Complet
-ref role RLS_SansCout
+ref role 'Direction générale'
+ref role 'Responsable commercial'
+ref role 'Responsable relation client'
+ref role 'Responsable approvisionnement / stock'
+ref role 'Responsable financier / caisse'
+ref role 'Responsable achats'
 

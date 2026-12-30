@@ -23,11 +23,11 @@
                       "Entity": "_Mesures"
                     }
                   },
-                  "Property": "Action trésorerie"
+                  "Property": "Vue action 3"
                 }
               },
-              "queryRef": "_Mesures.Action trésorerie",
-              "nativeQueryRef": "Action trésorerie"
+              "queryRef": "_Mesures.Vue action 3",
+              "nativeQueryRef": "Vue action 3"
             }
           ]
         }

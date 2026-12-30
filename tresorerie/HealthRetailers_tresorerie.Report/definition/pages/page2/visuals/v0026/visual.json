@@ -23,11 +23,11 @@
                       "Entity": "_Mesures"
                     }
                   },
-                  "Property": "Produits en stock faible"
+                  "Property": "Vue chiffre 2"
                 }
               },
-              "queryRef": "_Mesures.Produits en stock faible",
-              "nativeQueryRef": "Produits en stock faible"
+              "queryRef": "_Mesures.Vue chiffre 2",
+              "nativeQueryRef": "Vue chiffre 2"
             }
           ]
         }
@@ -62,8 +62,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#D96C00'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Vue couleur 2"
                     }
                   }
                 }

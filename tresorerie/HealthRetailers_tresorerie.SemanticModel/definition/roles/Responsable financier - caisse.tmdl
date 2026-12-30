@@ -1,0 +1,27 @@
+role 'Responsable financier / caisse'
+	modelPermission: read
+
+	tablePermission Securite = [Role] = "Finance"
+
+	tablePermission fait_ventes = FALSE()
+
+	tablePermission dim_client = FALSE()
+
+	tablePermission segment_client = FALSE()
+
+	tablePermission anomalie_vente = FALSE()
+
+	tablePermission fait_stock_actuel = FALSE()
+
+	tablePermission risque_rupture = FALSE()
+
+	tablePermission prevision_demande = FALSE()
+
+	tablePermission previsions_demande = FALSE()
+
+	tablePermission fait_achats = FALSE()
+
+	tablePermission 'Pièces achats' = FALSE()
+
+
+	tablePermission 'Vue rôles' = [Role] = "Finance"

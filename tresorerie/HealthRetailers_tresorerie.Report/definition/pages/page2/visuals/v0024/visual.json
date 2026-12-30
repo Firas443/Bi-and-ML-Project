@@ -23,11 +23,11 @@
                       "Entity": "_Mesures"
                     }
                   },
-                  "Property": "Produits en rupture"
+                  "Property": "Vue chiffre 1"
                 }
               },
-              "queryRef": "_Mesures.Produits en rupture",
-              "nativeQueryRef": "Produits en rupture"
+              "queryRef": "_Mesures.Vue chiffre 1",
+              "nativeQueryRef": "Vue chiffre 1"
             }
           ]
         }
@@ -62,8 +62,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#C62828'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Vue couleur 1"
                     }
                   }
                 }

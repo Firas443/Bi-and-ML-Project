@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_produit"
+                      "Entity": "Vue rôles"
                     }
                   },
-                  "Property": "Marque"
+                  "Property": "Libelle"
                 }
               },
-              "queryRef": "dim_produit.Marque",
-              "nativeQueryRef": "Marque",
+              "queryRef": "Vue rôles.Libelle",
+              "nativeQueryRef": "Libellé",
+              "displayName": "Libellé",
               "active": true
             }
           ]
@@ -42,11 +43,12 @@
                       "Entity": "_Mesures"
                     }
                   },
-                  "Property": "CA Top 5 marques"
+                  "Property": "Vue classement"
                 }
               },
-              "queryRef": "_Mesures.CA Top 5 marques",
-              "nativeQueryRef": "CA Top 5 marques"
+              "queryRef": "_Mesures.Vue classement",
+              "nativeQueryRef": "Valeur",
+              "displayName": "Valeur"
             }
           ]
         }
@@ -61,7 +63,7 @@
                     "Entity": "_Mesures"
                   }
                 },
-                "Property": "CA Top 5 marques"
+                "Property": "Vue classement"
               }
             },
             "direction": "Descending"
@@ -119,6 +121,13 @@
                       "Value": "'#4F635A'"
                     }
                   }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }

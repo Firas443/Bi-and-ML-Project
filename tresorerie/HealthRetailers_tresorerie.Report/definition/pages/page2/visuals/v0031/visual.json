@@ -23,11 +23,11 @@
                       "Entity": "_Mesures"
                     }
                   },
-                  "Property": "Info clients"
+                  "Property": "Vue note 4"
                 }
               },
-              "queryRef": "_Mesures.Info clients",
-              "nativeQueryRef": "Info clients"
+              "queryRef": "_Mesures.Vue note 4",
+              "nativeQueryRef": "Vue note 4"
             }
           ]
         }

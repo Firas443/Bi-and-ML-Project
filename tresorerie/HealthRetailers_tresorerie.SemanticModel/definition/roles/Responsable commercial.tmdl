@@ -1,0 +1,29 @@
+role 'Responsable commercial'
+	modelPermission: read
+
+	tablePermission Securite = [Role] = "Commercial"
+
+	tablePermission segment_client = FALSE()
+
+	tablePermission fait_stock_actuel = FALSE()
+
+	tablePermission risque_rupture = FALSE()
+
+	tablePermission prevision_demande = FALSE()
+
+	tablePermission previsions_demande = FALSE()
+
+	tablePermission fait_achats = FALSE()
+
+	tablePermission 'Pièces achats' = FALSE()
+
+	tablePermission dim_fournisseur = FALSE()
+
+	tablePermission fait_encaissements = FALSE()
+
+	tablePermission fait_decaissements = FALSE()
+
+	tablePermission anomalie_caisse = FALSE()
+
+
+	tablePermission 'Vue rôles' = [Role] = "Commercial"

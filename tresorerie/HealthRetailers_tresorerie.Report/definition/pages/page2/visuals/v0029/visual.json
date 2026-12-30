@@ -23,11 +23,11 @@
                       "Entity": "_Mesures"
                     }
                   },
-                  "Property": "Info flux"
+                  "Property": "Vue note 3"
                 }
               },
-              "queryRef": "_Mesures.Info flux",
-              "nativeQueryRef": "Info flux"
+              "queryRef": "_Mesures.Vue note 3",
+              "nativeQueryRef": "Vue note 3"
             }
           ]
         }

@@ -1,0 +1,21 @@
+role 'Responsable approvisionnement / stock'
+	modelPermission: read
+
+	tablePermission Securite = [Role] = "Stock"
+
+	tablePermission fait_ventes = FALSE()
+
+	tablePermission dim_client = FALSE()
+
+	tablePermission segment_client = FALSE()
+
+	tablePermission anomalie_vente = FALSE()
+
+	tablePermission fait_encaissements = FALSE()
+
+	tablePermission fait_decaissements = FALSE()
+
+	tablePermission anomalie_caisse = FALSE()
+
+
+	tablePermission 'Vue rôles' = [Role] = "Stock"

@@ -23,11 +23,11 @@
                       "Entity": "_Mesures"
                     }
                   },
-                  "Property": "Action stock"
+                  "Property": "Vue action 1"
                 }
               },
-              "queryRef": "_Mesures.Action stock",
-              "nativeQueryRef": "Action stock"
+              "queryRef": "_Mesures.Vue action 1",
+              "nativeQueryRef": "Vue action 1"
             }
           ]
         }

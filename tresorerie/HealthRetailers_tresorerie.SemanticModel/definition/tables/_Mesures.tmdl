@@ -86,10 +86,10 @@ table _Mesures
 	measure 'Statut stock' = VAR q = SELECTEDVALUE(fait_stock_actuel[QuantiteActuelle]) VAR s = SELECTEDVALUE(fait_stock_actuel[QuantiteAlerte]) RETURN SWITCH(TRUE(), ISBLANK(q), BLANK(), q == 0, "Rupture", q <= s, "Faible", "Disponible")
 		lineageTag: e9ca2f0d-efe2-488e-b9e8-2c55073447a8
 
-	measure 'Utilisateur connecté' = LOOKUPVALUE(Securite[NomComplet], Securite[Email], USERPRINCIPALNAME())
+	measure 'Utilisateur connecté' = IF(COUNTROWS(Securite) = 6, "Tous les décideurs", CONCATENATEX(Securite, Securite[NomComplet], ", "))
 		lineageTag: f35af708-8aee-45a2-ba3c-ba686647bd6f
 
-	measure 'Rôle connecté' = LOOKUPVALUE(Securite[Role], Securite[Email], USERPRINCIPALNAME())
+	measure 'Rôle connecté' = IF(COUNTROWS(Securite) = 6, "Admin", MAX(Securite[Role]))
 		lineageTag: 4d969214-3435-4c9e-9f4b-c87ec6193cc9
 
 	measure 'Dernière date trésorerie' = VAR k = MAX(CALCULATE(MAX(fait_encaissements[DateKey]), REMOVEFILTERS()), CALCULATE(MAX(fait_decaissements[DateKey]), REMOVEFILTERS())) RETURN CALCULATE(MAX(dim_temps[Date]), REMOVEFILTERS(dim_temps), dim_temps[DateKey] = k)
@@ -489,7 +489,103 @@ table _Mesures
 	measure 'Fond 7 8' = IF([Menu 8] = "Trésorerie", "#FFFFFF00", "#FFFFFF00")
 		lineageTag: dad1ffe1-0cdc-4715-be5e-0dbdb806e87e
 
-	measure 'Rôle affiché' = SWITCH([Rôle connecté], "Finance", "Trésorier", [Rôle connecté])
+	measure 'Vue libellé 1' = VAR r = [Rôle connecté] RETURN CALCULATE(MAX('Vue rôles'[Libelle]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "K"), KEEPFILTERS('Vue rôles'[Ordre] = 1))
+		displayFolder: Vue d’ensemble
+
+	measure 'Vue chiffre 1' = VAR r = [Rôle connecté] RETURN CALCULATE(SUM('Vue rôles'[Valeur]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "K"), KEEPFILTERS('Vue rôles'[Ordre] = 1))
+		displayFolder: Vue d’ensemble
+
+		formatStringDefinition = VAR r = [Rôle connecté] RETURN CALCULATE(MAX('Vue rôles'[Format]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "K"), KEEPFILTERS('Vue rôles'[Ordre] = 1))
+
+	measure 'Vue note 1' = VAR r = [Rôle connecté] RETURN CALCULATE(MAX('Vue rôles'[Note]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "K"), KEEPFILTERS('Vue rôles'[Ordre] = 1))
+		displayFolder: Vue d’ensemble
+
+	measure 'Vue couleur 1' = VAR t = (VAR r = [Rôle connecté] RETURN CALCULATE(MAX('Vue rôles'[Ton]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "K"), KEEPFILTERS('Vue rôles'[Ordre] = 1))) RETURN SWITCH(TRUE(), t = "rouge" || [Vue chiffre 1] < 0, "#C62828", t = "orange", "#D96C00", "#0B1F18")
+		displayFolder: Vue d’ensemble
+
+	measure 'Vue libellé 2' = VAR r = [Rôle connecté] RETURN CALCULATE(MAX('Vue rôles'[Libelle]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "K"), KEEPFILTERS('Vue rôles'[Ordre] = 2))
+		displayFolder: Vue d’ensemble
+
+	measure 'Vue chiffre 2' = VAR r = [Rôle connecté] RETURN CALCULATE(SUM('Vue rôles'[Valeur]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "K"), KEEPFILTERS('Vue rôles'[Ordre] = 2))
+		displayFolder: Vue d’ensemble
+
+		formatStringDefinition = VAR r = [Rôle connecté] RETURN CALCULATE(MAX('Vue rôles'[Format]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "K"), KEEPFILTERS('Vue rôles'[Ordre] = 2))
+
+	measure 'Vue note 2' = VAR r = [Rôle connecté] RETURN CALCULATE(MAX('Vue rôles'[Note]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "K"), KEEPFILTERS('Vue rôles'[Ordre] = 2))
+		displayFolder: Vue d’ensemble
+
+	measure 'Vue couleur 2' = VAR t = (VAR r = [Rôle connecté] RETURN CALCULATE(MAX('Vue rôles'[Ton]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "K"), KEEPFILTERS('Vue rôles'[Ordre] = 2))) RETURN SWITCH(TRUE(), t = "rouge" || [Vue chiffre 2] < 0, "#C62828", t = "orange", "#D96C00", "#0B1F18")
+		displayFolder: Vue d’ensemble
+
+	measure 'Vue libellé 3' = VAR r = [Rôle connecté] RETURN CALCULATE(MAX('Vue rôles'[Libelle]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "K"), KEEPFILTERS('Vue rôles'[Ordre] = 3))
+		displayFolder: Vue d’ensemble
+
+	measure 'Vue chiffre 3' = VAR r = [Rôle connecté] RETURN CALCULATE(SUM('Vue rôles'[Valeur]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "K"), KEEPFILTERS('Vue rôles'[Ordre] = 3))
+		displayFolder: Vue d’ensemble
+
+		formatStringDefinition = VAR r = [Rôle connecté] RETURN CALCULATE(MAX('Vue rôles'[Format]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "K"), KEEPFILTERS('Vue rôles'[Ordre] = 3))
+
+	measure 'Vue note 3' = VAR r = [Rôle connecté] RETURN CALCULATE(MAX('Vue rôles'[Note]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "K"), KEEPFILTERS('Vue rôles'[Ordre] = 3))
+		displayFolder: Vue d’ensemble
+
+	measure 'Vue couleur 3' = VAR t = (VAR r = [Rôle connecté] RETURN CALCULATE(MAX('Vue rôles'[Ton]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "K"), KEEPFILTERS('Vue rôles'[Ordre] = 3))) RETURN SWITCH(TRUE(), t = "rouge" || [Vue chiffre 3] < 0, "#C62828", t = "orange", "#D96C00", "#0B1F18")
+		displayFolder: Vue d’ensemble
+
+	measure 'Vue libellé 4' = VAR r = [Rôle connecté] RETURN CALCULATE(MAX('Vue rôles'[Libelle]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "K"), KEEPFILTERS('Vue rôles'[Ordre] = 4))
+		displayFolder: Vue d’ensemble
+
+	measure 'Vue chiffre 4' = VAR r = [Rôle connecté] RETURN CALCULATE(SUM('Vue rôles'[Valeur]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "K"), KEEPFILTERS('Vue rôles'[Ordre] = 4))
+		displayFolder: Vue d’ensemble
+
+		formatStringDefinition = VAR r = [Rôle connecté] RETURN CALCULATE(MAX('Vue rôles'[Format]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "K"), KEEPFILTERS('Vue rôles'[Ordre] = 4))
+
+	measure 'Vue note 4' = VAR r = [Rôle connecté] RETURN CALCULATE(MAX('Vue rôles'[Note]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "K"), KEEPFILTERS('Vue rôles'[Ordre] = 4))
+		displayFolder: Vue d’ensemble
+
+	measure 'Vue couleur 4' = VAR t = (VAR r = [Rôle connecté] RETURN CALCULATE(MAX('Vue rôles'[Ton]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "K"), KEEPFILTERS('Vue rôles'[Ordre] = 4))) RETURN SWITCH(TRUE(), t = "rouge" || [Vue chiffre 4] < 0, "#C62828", t = "orange", "#D96C00", "#0B1F18")
+		displayFolder: Vue d’ensemble
+
+	measure 'Vue titre 1' = VAR r = [Rôle connecté] RETURN CALCULATE(MAX('Vue rôles'[Libelle]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "T"), KEEPFILTERS('Vue rôles'[Ordre] = 1))
+		displayFolder: Vue d’ensemble
+
+	measure 'Vue action 1' = VAR r = [Rôle connecté] RETURN CALCULATE(MAX('Vue rôles'[Libelle]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "A"), KEEPFILTERS('Vue rôles'[Ordre] = 1))
+		displayFolder: Vue d’ensemble
+
+	measure 'Vue titre 2' = VAR r = [Rôle connecté] RETURN CALCULATE(MAX('Vue rôles'[Libelle]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "T"), KEEPFILTERS('Vue rôles'[Ordre] = 2))
+		displayFolder: Vue d’ensemble
+
+	measure 'Vue action 2' = VAR r = [Rôle connecté] RETURN CALCULATE(MAX('Vue rôles'[Libelle]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "A"), KEEPFILTERS('Vue rôles'[Ordre] = 2))
+		displayFolder: Vue d’ensemble
+
+	measure 'Vue titre 3' = VAR r = [Rôle connecté] RETURN CALCULATE(MAX('Vue rôles'[Libelle]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "T"), KEEPFILTERS('Vue rôles'[Ordre] = 3))
+		displayFolder: Vue d’ensemble
+
+	measure 'Vue action 3' = VAR r = [Rôle connecté] RETURN CALCULATE(MAX('Vue rôles'[Libelle]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "A"), KEEPFILTERS('Vue rôles'[Ordre] = 3))
+		displayFolder: Vue d’ensemble
+
+	measure 'Vue phrase' = VAR r = [Rôle connecté] RETURN CALCULATE(MAX('Vue rôles'[Libelle]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "P"))
+		displayFolder: Vue d’ensemble
+
+	measure 'Vue courbe' = VAR r = [Rôle connecté] RETURN CALCULATE(SUM('Vue rôles'[Valeur]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "C"))
+		displayFolder: Vue d’ensemble
+
+		formatStringDefinition = VAR r = [Rôle connecté] RETURN CALCULATE(MAX('Vue rôles'[Format]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "T"), KEEPFILTERS('Vue rôles'[Ordre] = 1))
+
+	measure 'Vue répartition' = VAR r = [Rôle connecté] RETURN CALCULATE(SUM('Vue rôles'[Valeur]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "D"))
+		displayFolder: Vue d’ensemble
+
+		formatStringDefinition = VAR r = [Rôle connecté] RETURN CALCULATE(MAX('Vue rôles'[Format]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "T"), KEEPFILTERS('Vue rôles'[Ordre] = 2))
+
+	measure 'Vue classement' = VAR r = [Rôle connecté] RETURN CALCULATE(SUM('Vue rôles'[Valeur]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "B"))
+		displayFolder: Vue d’ensemble
+
+		formatStringDefinition = VAR r = [Rôle connecté] RETURN CALCULATE(MAX('Vue rôles'[Format]), KEEPFILTERS('Vue rôles'[Role] = r), KEEPFILTERS('Vue rôles'[Zone] = "T"), KEEPFILTERS('Vue rôles'[Ordre] = 3))
+
+	measure 'Vue icônes' = VAR r = [Rôle connecté] RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1090' height='97' viewBox='0 0 1090 97'>" & CONCATENATEX(FILTER('Vue rôles', 'Vue rôles'[Role] = r && 'Vue rôles'[Zone] = "K"), VAR x = ('Vue rôles'[Ordre] - 1) * 275.5 + 38 VAR t = 'Vue rôles'[Ton] VAR un = 'Vue rôles'[Ordre] = 1 && t = "" RETURN "<circle cx='" & FORMAT(x, "0.0", "en-US") & "' cy='48' r='27' fill='" & SWITCH(TRUE(), t = "rouge", "%23FBDAD6", t = "orange", "%23FCE7C2", un, "%230B6B42", "%23CDF3DF") & "'/><g transform='translate(" & FORMAT(x - 14, "0.0", "en-US") & " 34) scale(1.167)' fill='none' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' stroke='" & SWITCH(TRUE(), t = "rouge", "%23C62828", t = "orange", "%23C77700", un, "%23FFFFFF", "%2307482F") & "'>" & SWITCH('Vue rôles'[Icone], "box", "<path d='M21 8 12 3 3 8v8l9 5 9-5z'/><path d='M3 8l9 5 9-5M12 13v8'/>", "warn", "<path d='M12 4 2.8 20h18.4z'/><path d='M12 10v4.5M12 17.3v.2'/>", "people", "<circle cx='9' cy='8' r='3.6'/><path d='M2.5 20c0-3.8 2.9-6 6.5-6s6.5 2.2 6.5 6M16 4.8a3.4 3.4 0 0 1 0 6.4M18 14.4c2.200.800 3.500 2.800 3.500 5.600'/>", "euro", "<path d='M18 6.500a7 7 0 1 0 0 11M3.500 10.300h9M3.500 13.700h9'/>", "cart", "<path d='M3 4h2.500l2.200 11h10.600L20.500 7.500H6.300'/><circle cx='9' cy='19' r='1.400'/><circle cx='17' cy='19' r='1.400'/>", "bars", "<path d='M5 20v-6M12 20V9M19 20V4'/>", "loop", "<path d='M4 11a8 8 0 0 1 14-4.500L20.500 9M20 13a8 8 0 0 1-14 4.500L3.500 15'/><path d='M20.500 4v5h-5M3.500 20v-5h5'/>") & "</g>", "", 'Vue rôles'[Ordre]) & "</svg>"
+		displayFolder: Vue d’ensemble
+		dataCategory: ImageUrl
+
+	measure 'Rôle affiché' = [Utilisateur connecté]
 		lineageTag: 972f9739-9be7-46a2-95ed-eaa05816a8d2
 
 	measure 'Flux net (mois)' = IF(MIN(dim_temps[Date]) >= DATE(2024, 10, 1), [Flux net])

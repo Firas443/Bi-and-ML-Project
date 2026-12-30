@@ -23,11 +23,11 @@
                       "Entity": "_Mesures"
                     }
                   },
-                  "Property": "Flux net 30 jours"
+                  "Property": "Vue chiffre 3"
                 }
               },
-              "queryRef": "_Mesures.Flux net 30 jours",
-              "nativeQueryRef": "Flux net 30 jours"
+              "queryRef": "_Mesures.Vue chiffre 3",
+              "nativeQueryRef": "Vue chiffre 3"
             }
           ]
         }
@@ -62,63 +62,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Conditional": {
-                      "Cases": [
-                        {
-                          "Condition": {
-                            "Comparison": {
-                              "ComparisonKind": 3,
-                              "Left": {
-                                "Measure": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "_Mesures"
-                                    }
-                                  },
-                                  "Property": "Flux net 30 jours"
-                                }
-                              },
-                              "Right": {
-                                "Literal": {
-                                  "Value": "0D"
-                                }
-                              }
-                            }
-                          },
-                          "Value": {
-                            "Literal": {
-                              "Value": "'#C62828'"
-                            }
-                          }
-                        },
-                        {
-                          "Condition": {
-                            "Comparison": {
-                              "ComparisonKind": 2,
-                              "Left": {
-                                "Measure": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "_Mesures"
-                                    }
-                                  },
-                                  "Property": "Flux net 30 jours"
-                                }
-                              },
-                              "Right": {
-                                "Literal": {
-                                  "Value": "0D"
-                                }
-                              }
-                            }
-                          },
-                          "Value": {
-                            "Literal": {
-                              "Value": "'#0B1F18'"
-                            }
-                          }
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
                         }
-                      ]
+                      },
+                      "Property": "Vue couleur 3"
                     }
                   }
                 }

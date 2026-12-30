@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_temps"
+                      "Entity": "Vue rôles"
                     }
                   },
-                  "Property": "MoisAnnee"
+                  "Property": "Mois"
                 }
               },
-              "queryRef": "dim_temps.MoisAnnee",
-              "nativeQueryRef": "MoisAnnee",
+              "queryRef": "Vue rôles.Mois",
+              "nativeQueryRef": "Mois",
+              "displayName": "Mois",
               "active": true
             }
           ]
@@ -42,14 +43,32 @@
                       "Entity": "_Mesures"
                     }
                   },
-                  "Property": "CA HT (mois)"
+                  "Property": "Vue courbe"
                 }
               },
-              "queryRef": "_Mesures.CA HT (mois)",
-              "nativeQueryRef": "CA HT (mois)"
+              "queryRef": "_Mesures.Vue courbe",
+              "nativeQueryRef": "Valeur",
+              "displayName": "Valeur"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Vue rôles"
+                  }
+                },
+                "Property": "Mois"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "objects": {
@@ -69,7 +88,7 @@
             }
           },
           "selector": {
-            "metadata": "_Mesures.CA HT (mois)"
+            "metadata": "_Mesures.Vue courbe"
           }
         }
       ],
@@ -145,7 +164,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000D"
+                  "Value": "1D"
                 }
               }
             },
@@ -188,6 +207,13 @@
                       "Value": "'#4F635A'"
                     }
                   }
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
                 }
               }
             }

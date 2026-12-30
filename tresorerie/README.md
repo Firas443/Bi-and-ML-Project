@@ -1,10 +1,10 @@
-# Trésorerie et rôle Trésorier
+# Rapport final HealthRetailers
 
 `HealthRetailers_tresorerie.pbip` est le rapport final du groupe : Stock, Achats, Clients et Trésorerie, avec un design commun à toutes les pages.
 
 L'ancien `.pbix` n'est pas dans cette branche : il reste sur les branches du groupe. Le projet ne contient pas les données en cache : après un clonage, il faut l'actualiser depuis SQL Server.
 
-Les adresses de la table `Securite` sont des exemples : remettre les vraies en local avant de publier le rapport, sans les pousser sur GitHub.
+**Rôles** : les 6 décideurs du cahier de spécification. Aucune adresse e-mail n'est enregistrée dans le fichier.
 
 ## Stock
 
@@ -12,7 +12,7 @@ Les adresses de la table `Securite` sont des exemples : remettre les vraies en l
 
 ## Achats
 
-- **Rôle Achats** (table `Securite`) : accès à Vue d’ensemble et Achats, avec `RLS_Complet` ou `RLS_SansCout`.
+- **Rôle `Responsable achats`** : Vue d’ensemble et Achats.
 - **Détail des achats** (nouvelle page) : surcoûts par produit et par fournisseur, comparaison des prix.
 
 ## Clients
@@ -27,12 +27,12 @@ Les adresses de la table `Securite` sont des exemples : remettre les vraies en l
 - **Trésorerie** : vue d'ensemble avec 4 KPI, la courbe mensuelle et un bouton « Vue détaillée ».
 - **Trésorerie détail** (nouvelle page) : 4 KPI, flux net par mois, moyens de paiement, top 5 des fournisseurs et 35 opérations de caisse à vérifier, issues du notebook d'anomalies de caisse.
 - **Filtres** Année et Mois communs aux deux pages, avec les mois en lettres.
-- **Rôle Trésorier** (rôle `Finance` dans la table `Securite`) : accès à Vue d’ensemble et Trésorerie seulement.
-- **Modèle** : relation `fait_encaissements` → `dim_client` désactivée, car la sécurité sur les clients masquait une partie des encaissements au rôle Finance.
+- **Rôle `Responsable financier / caisse`** : Vue d’ensemble et Trésorerie.
+- **Modèle** : relation `fait_encaissements` → `dim_client` désactivée, car la sécurité sur les clients masquait une partie des encaissements au responsable financier.
 
 ## Tester le rôle
 
-Dans Power BI Desktop : **Modélisation → Voir comme**, cocher `RLS_Complet` et **Autre utilisateur**, puis saisir un e-mail présent dans la table `Securite` avec le rôle `Finance`. Utiliser Ctrl + clic pour les boutons.
+Dans Power BI Desktop : **Modélisation → Voir comme**, cocher un seul décideur, puis OK. Aucun e-mail à saisir. Sans rôle coché, tout est visible. Utiliser Ctrl + clic pour les boutons. Après publication, ajouter chaque personne à son rôle dans Power BI Service (modèle sémantique → Sécurité).
 
 ## À savoir
 

@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_produit"
+                      "Entity": "Vue rôles"
                     }
                   },
-                  "Property": "GroupeFamille"
+                  "Property": "Libelle"
                 }
               },
-              "queryRef": "dim_produit.GroupeFamille",
-              "nativeQueryRef": "GroupeFamille",
+              "queryRef": "Vue rôles.Libelle",
+              "nativeQueryRef": "Libellé",
+              "displayName": "Libellé",
               "active": true
             }
           ]
@@ -42,14 +43,32 @@
                       "Entity": "_Mesures"
                     }
                   },
-                  "Property": "CA HT"
+                  "Property": "Vue répartition"
                 }
               },
-              "queryRef": "_Mesures.CA HT",
-              "nativeQueryRef": "CA HT"
+              "queryRef": "_Mesures.Vue répartition",
+              "nativeQueryRef": "Valeur",
+              "displayName": "Valeur"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Mesures"
+                  }
+                },
+                "Property": "Vue répartition"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
       }
     },
     "objects": {
@@ -129,10 +148,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_produit"
+                            "Entity": "Vue rôles"
                           }
                         },
-                        "Property": "GroupeFamille"
+                        "Property": "Libelle"
                       }
                     },
                     "Right": {
@@ -170,10 +189,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_produit"
+                            "Entity": "Vue rôles"
                           }
                         },
-                        "Property": "GroupeFamille"
+                        "Property": "Libelle"
                       }
                     },
                     "Right": {
@@ -211,10 +230,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_produit"
+                            "Entity": "Vue rôles"
                           }
                         },
-                        "Property": "GroupeFamille"
+                        "Property": "Libelle"
                       }
                     },
                     "Right": {
@@ -252,15 +271,425 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_produit"
+                            "Entity": "Vue rôles"
                           }
                         },
-                        "Property": "GroupeFamille"
+                        "Property": "Libelle"
                       }
                     },
                     "Right": {
                       "Literal": {
                         "Value": "'Non renseigné'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0E7A4B'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Vue rôles"
+                          }
+                        },
+                        "Property": "Libelle"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Chèque'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0B1F18'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Vue rôles"
+                          }
+                        },
+                        "Property": "Libelle"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Carte bancaire'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#C9973F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Vue rôles"
+                          }
+                        },
+                        "Property": "Libelle"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Crédit (paiement différé)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2FB67C'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Vue rôles"
+                          }
+                        },
+                        "Property": "Libelle"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Espèces'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#8B7BAA'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Vue rôles"
+                          }
+                        },
+                        "Property": "Libelle"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Jetons'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0E7A4B'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Vue rôles"
+                          }
+                        },
+                        "Property": "Libelle"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Particulier'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0B1F18'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Vue rôles"
+                          }
+                        },
+                        "Property": "Libelle"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Laboratoire'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#C62828'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Vue rôles"
+                          }
+                        },
+                        "Property": "Libelle"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Rupture'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F08C00'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Vue rôles"
+                          }
+                        },
+                        "Property": "Libelle"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Stock faible'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2E7D32'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Vue rôles"
+                          }
+                        },
+                        "Property": "Libelle"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Disponible'"
                       }
                     }
                   }

@@ -23,11 +23,11 @@
                       "Entity": "_Mesures"
                     }
                   },
-                  "Property": "Clients inactifs 30j"
+                  "Property": "Vue chiffre 4"
                 }
               },
-              "queryRef": "_Mesures.Clients inactifs 30j",
-              "nativeQueryRef": "Clients inactifs 30j"
+              "queryRef": "_Mesures.Vue chiffre 4",
+              "nativeQueryRef": "Vue chiffre 4"
             }
           ]
         }
@@ -62,8 +62,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#0B1F18'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Vue couleur 4"
                     }
                   }
                 }

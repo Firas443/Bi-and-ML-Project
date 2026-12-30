@@ -23,11 +23,11 @@
                       "Entity": "_Mesures"
                     }
                   },
-                  "Property": "Info faibles"
+                  "Property": "Vue note 2"
                 }
               },
-              "queryRef": "_Mesures.Info faibles",
-              "nativeQueryRef": "Info faibles"
+              "queryRef": "_Mesures.Vue note 2",
+              "nativeQueryRef": "Vue note 2"
             }
           ]
         }

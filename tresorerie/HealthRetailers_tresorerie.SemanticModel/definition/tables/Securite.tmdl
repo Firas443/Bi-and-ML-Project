@@ -2,12 +2,6 @@ table Securite
 	isHidden
 	lineageTag: a769623f-0c6d-44b8-a983-9a8a7ccc948b
 
-	column Email
-		dataType: string
-		lineageTag: d6b731ea-459b-453d-ac06-7f87f2fd1abf
-		summarizeBy: none
-		sourceColumn: Email
-
 	column NomComplet
 		dataType: string
 		lineageTag: a2626253-53c3-4b6d-bdbd-e71f2da83320
@@ -24,16 +18,14 @@ table Securite
 		mode: import
 		source =
 				let
-				    // Copie de travail : liste integree au fichier (remplace la vue SQL pbi.Securite)
-				    T = #table(type table [Email = text, NomComplet = text, Role = text], {
-				        {"admin@example.com", "Amal Mahsni", "Admin"},
-				        {"client@example.com", "Responsable clients", "Client"},
-				        {"commercial@example.com", "Responsable commercial", "Commercial"},
-				        {"direction@example.com", "Direction générale", "Direction"},
-				        {"finance@example.com", "Responsable financier", "Finance"},
-				        {"stock@example.com", "Responsable stock", "Stock"},
-				        {"finance2@example.com", "Rabii Youssef Benali", "Finance"},
-				        {"achats@example.com", "Firas Ben Abdallah", "Achats"}
+				    // Les 6 decideurs du cahier de specification (section 3) ; chaque role garde sa ligne
+				    T = #table(type table [NomComplet = text, Role = text], {
+				        {"Direction générale", "Direction"},
+				        {"Responsable commercial", "Commercial"},
+				        {"Responsable relation client", "Client"},
+				        {"Responsable approvisionnement / stock", "Stock"},
+				        {"Responsable financier / caisse", "Finance"},
+				        {"Responsable achats", "Achats"}
 				    })
 				in
 				    T

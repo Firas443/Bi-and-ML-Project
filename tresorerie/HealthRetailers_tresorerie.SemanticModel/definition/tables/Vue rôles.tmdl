@@ -1,0 +1,173 @@
+/// Contenu de la page Vue d’ensemble pour chaque decideur, calcule a l’actualisation. Chaque role ne lit que ses lignes.
+table 'Vue rôles'
+	isHidden
+
+	column Role
+		dataType: string
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Role]
+
+	column Zone
+		dataType: string
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Zone]
+
+	column Ordre
+		dataType: int64
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ordre]
+
+	column Libelle
+		dataType: string
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Libelle]
+
+	column Valeur
+		dataType: double
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Valeur]
+
+	column Format
+		dataType: string
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Format]
+
+	column Note
+		dataType: string
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Note]
+
+	column Ton
+		dataType: string
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ton]
+
+	column Icone
+		dataType: string
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Icone]
+
+	column Mois
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mois]
+
+	partition 'Vue rôles' = calculated
+		mode: import
+		source =
+				UNION(
+				    SELECTCOLUMNS({
+				        ("Admin", "K", 1, "Ruptures de stock", CONVERT([Produits en rupture], DOUBLE), "#,0", [Info ruptures], "rouge", "box", DATE(2000, 1, 1)),
+				        ("Admin", "K", 2, "Stocks faibles", CONVERT([Produits en stock faible], DOUBLE), "#,0", [Info faibles], "orange", "warn", DATE(2000, 1, 1)),
+				        ("Admin", "K", 3, "Flux net (30 j)", CONVERT([Flux net 30 jours], DOUBLE), "#,0 €", [Info flux], "", "euro", DATE(2000, 1, 1)),
+				        ("Admin", "K", 4, "Clients inactifs", CONVERT([Clients inactifs 30j], DOUBLE), "#,0", [Info clients], "", "people", DATE(2000, 1, 1)),
+				        ("Admin", "T", 1, "Évolution du chiffre d’affaires", CONVERT(0, DOUBLE), "#,0 €", "", "", "", DATE(2000, 1, 1)),
+				        ("Admin", "T", 2, "CA par famille", CONVERT(0, DOUBLE), "#,0 €", "", "", "", DATE(2000, 1, 1)),
+				        ("Admin", "T", 3, "Top 5 des marques (hors non renseigné)", CONVERT(0, DOUBLE), "#,0 €", "", "", "", DATE(2000, 1, 1)),
+				        ("Admin", "P", 1, [Titre histoire], CONVERT(0, DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Admin", "A", 1, [Action stock], CONVERT(0, DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Admin", "A", 2, [Action clients], CONVERT(0, DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Admin", "A", 3, [Action trésorerie], CONVERT(0, DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Direction", "K", 1, "CA HT", CONVERT([CA HT], DOUBLE), "#,0 €", "Sur la période", "", "euro", DATE(2000, 1, 1)),
+				        ("Direction", "K", 2, "Marge HT", CONVERT([Marge HT], DOUBLE), "#,0 €", "Ventes avec coût connu", "", "bars", DATE(2000, 1, 1)),
+				        ("Direction", "K", 3, "Évolution 30 j", CONVERT([Évolution 30j], DOUBLE), "0.0 %", "CA vs 30 jours précédents", "", "bars", DATE(2000, 1, 1)),
+				        ("Direction", "K", 4, "Clients actifs", CONVERT([Clients actifs], DOUBLE), "#,0", [Note clients actifs], "", "people", DATE(2000, 1, 1)),
+				        ("Direction", "T", 1, "Évolution du chiffre d’affaires", CONVERT(0, DOUBLE), "#,0 €", "", "", "", DATE(2000, 1, 1)),
+				        ("Direction", "T", 2, "CA par famille", CONVERT(0, DOUBLE), "#,0 €", "", "", "", DATE(2000, 1, 1)),
+				        ("Direction", "T", 3, "Top 5 des marques (hors non renseigné)", CONVERT(0, DOUBLE), "#,0 €", "", "", "", DATE(2000, 1, 1)),
+				        ("Direction", "P", 1, [Titre histoire], CONVERT(0, DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Direction", "A", 1, "Suivre " & MAXX(TOPN(1, FILTER(VALUES(dim_produit[Marque]), dim_produit[Marque] <> "NON RENSEIGNE"), [CA HT]), dim_produit[Marque]) & ", première marque en CA", CONVERT(0, DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Direction", "A", 2, [Action clients], CONVERT(0, DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Direction", "A", 3, "Compléter les familles manquantes", CONVERT(0, DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Commercial", "K", 1, "CA HT", CONVERT([CA HT], DOUBLE), "#,0 €", "Sur la période", "", "euro", DATE(2000, 1, 1)),
+				        ("Commercial", "K", 2, "Quantité vendue", CONVERT([Quantité vendue], DOUBLE), "#,0", "Unités vendues", "", "box", DATE(2000, 1, 1)),
+				        ("Commercial", "K", 3, "Panier moyen", CONVERT([Panier moyen], DOUBLE), "#,0.00 €", "Par vente", "", "cart", DATE(2000, 1, 1)),
+				        ("Commercial", "K", 4, "Ventes à contrôler", CONVERT(COUNTROWS(anomalie_vente) + 0, DOUBLE), "#,0", "Signalées par l’IA", "orange", "warn", DATE(2000, 1, 1)),
+				        ("Commercial", "T", 1, "Quantité vendue par mois", CONVERT(0, DOUBLE), "#,0", "", "", "", DATE(2000, 1, 1)),
+				        ("Commercial", "T", 2, "CA par famille", CONVERT(0, DOUBLE), "#,0 €", "", "", "", DATE(2000, 1, 1)),
+				        ("Commercial", "T", 3, "Top 5 des marques par marge", CONVERT(0, DOUBLE), "#,0 €", "", "", "", DATE(2000, 1, 1)),
+				        ("Commercial", "P", 1, MAXX(TOPN(1, FILTER(VALUES(dim_produit[Marque]), dim_produit[Marque] <> "NON RENSEIGNE"), [Marge HT]), dim_produit[Marque]) & " est la marque la plus rentable, avec " & SUBSTITUTE(FORMAT(MAXX(FILTER(VALUES(dim_produit[Marque]), dim_produit[Marque] <> "NON RENSEIGNE"), [Marge HT]), "#,0", "fr-FR"), UNICHAR(8239), UNICHAR(160)) & " € de marge", CONVERT(0, DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Commercial", "A", 1, "Contrôler " & COUNTROWS(anomalie_vente) & " ventes inhabituelles", CONVERT(0, DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Commercial", "A", 2, "Mettre en avant " & MAXX(TOPN(1, FILTER(VALUES(dim_produit[Marque]), dim_produit[Marque] <> "NON RENSEIGNE"), [CA HT]), dim_produit[Marque]) & ", première marque en CA", CONVERT(0, DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Commercial", "A", 3, [Action clients], CONVERT(0, DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Client", "K", 1, "Clients actifs", CONVERT([Clients actifs], DOUBLE), "#,0", [Note clients actifs], "", "people", DATE(2000, 1, 1)),
+				        ("Client", "K", 2, "CA identifié", CONVERT([CA identifié], DOUBLE), "#,0 €", SUBSTITUTE(FORMAT([Part du CA total], "0 %", "fr-FR"), UNICHAR(8239), UNICHAR(160)) & " du CA total", "", "euro", DATE(2000, 1, 1)),
+				        ("Client", "K", 3, "Clients récurrents", CONVERT([Clients récurrents], DOUBLE), "#,0", [Note récurrents], "", "loop", DATE(2000, 1, 1)),
+				        ("Client", "K", 4, "Clients inactifs", CONVERT([Clients inactifs 30j], DOUBLE), "#,0", [Info clients], "orange", "warn", DATE(2000, 1, 1)),
+				        ("Client", "T", 1, "Évolution des clients actifs", CONVERT(0, DOUBLE), "#,0", "", "", "", DATE(2000, 1, 1)),
+				        ("Client", "T", 2, "CA identifié par type", CONVERT(0, DOUBLE), "#,0 €", "", "", "", DATE(2000, 1, 1)),
+				        ("Client", "T", 3, "Top 5 des clients par CA", CONVERT(0, DOUBLE), "#,0 €", "", "", "", DATE(2000, 1, 1)),
+				        ("Client", "P", 1, "Les 3 premiers clients font " & SUBSTITUTE(FORMAT(DIVIDE(SUMX(TOPN(3, VALUES(dim_client[Client]), [CA identifié]), [CA identifié]), [CA identifié]), "0 %", "fr-FR"), UNICHAR(8239), UNICHAR(160)) & " du CA identifié", CONVERT(0, DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Client", "A", 1, [Action clients], CONVERT(0, DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Client", "A", 2, IF(CONCATENATEX(TOPN(1, FILTER(VALUES(dim_client[Client]), CALCULATE(MAX(segment_client[Ordre])) = 1 && [Jours sans achat] > 30), [CA identifié]), dim_client[Client]) = "", "Fidéliser les grands comptes", "Appeler en priorité " & CONCATENATEX(TOPN(1, FILTER(VALUES(dim_client[Client]), CALCULATE(MAX(segment_client[Ordre])) = 1 && [Jours sans achat] > 30), [CA identifié]), dim_client[Client])), CONVERT(0, DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Client", "A", 3, "Compléter la fiche de " & CALCULATE([Clients actifs], segment_client[Segment] = "Non segmenté") & " clients", CONVERT(0, DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Stock", "K", 1, "Ruptures de stock", CONVERT([Produits en rupture], DOUBLE), "#,0", [Info ruptures], "rouge", "box", DATE(2000, 1, 1)),
+				        ("Stock", "K", 2, "Stocks faibles", CONVERT([Produits en stock faible], DOUBLE), "#,0", [Info faibles], "orange", "warn", DATE(2000, 1, 1)),
+				        ("Stock", "K", 3, "Risque élevé", CONVERT(COUNTROWS(FILTER(risque_rupture, risque_rupture[Niveau] = "Élevé")) + 0, DOUBLE), "#,0", "Produits, prévision IA", "rouge", "warn", DATE(2000, 1, 1)),
+				        ("Stock", "K", 4, "Stock disponible", CONVERT([Stock disponible], DOUBLE), "#,0", "Unités en stock", "", "box", DATE(2000, 1, 1)),
+				        ("Stock", "T", 1, "Quantités achetées par mois", CONVERT(0, DOUBLE), "#,0", "", "", "", DATE(2000, 1, 1)),
+				        ("Stock", "T", 2, "État du stock", CONVERT(0, DOUBLE), "#,0", "", "", "", DATE(2000, 1, 1)),
+				        ("Stock", "T", 3, "Top 5 des ruptures les plus achetées", CONVERT(0, DOUBLE), "#,0", "", "", "", DATE(2000, 1, 1)),
+				        ("Stock", "P", 1, [Info ruptures] & " sont en rupture de stock", CONVERT(0, DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Stock", "A", 1, [Action stock], CONVERT(0, DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Stock", "A", 2, "Surveiller " & SUBSTITUTE(FORMAT([Produits en stock faible], "#,0", "fr-FR"), UNICHAR(8239), UNICHAR(160)) & " produits en stock faible", CONVERT(0, DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Stock", "A", 3, "Commander " & MAXX(TOPN(1, FILTER(VALUES(dim_produit[Libelle]), [Produits en rupture] > 0), [Quantité achetée]), dim_produit[Libelle]), CONVERT(0, DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Finance", "K", 1, "Encaissé", CONVERT([Montant encaissé], DOUBLE), "#,0 €", "Sur la période", "", "euro", DATE(2000, 1, 1)),
+				        ("Finance", "K", 2, "Décaissé", CONVERT([Montant décaissé], DOUBLE), "#,0 €", "Sur la période", "", "euro", DATE(2000, 1, 1)),
+				        ("Finance", "K", 3, "Flux net (30 j)", CONVERT([Flux net 30 jours], DOUBLE), "#,0 €", [Info flux], "", "bars", DATE(2000, 1, 1)),
+				        ("Finance", "K", 4, "Opérations à vérifier", CONVERT([Opérations à vérifier], DOUBLE), "#,0", "Signalées par l’IA", "orange", "warn", DATE(2000, 1, 1)),
+				        ("Finance", "T", 1, "Encaissements par mois", CONVERT(0, DOUBLE), "#,0 €", "", "", "", DATE(2000, 1, 1)),
+				        ("Finance", "T", 2, "Encaissements par moyen de paiement", CONVERT(0, DOUBLE), "#,0 €", "", "", "", DATE(2000, 1, 1)),
+				        ("Finance", "T", 3, "Top 5 des fournisseurs payés", CONVERT(0, DOUBLE), "#,0 €", "", "", "", DATE(2000, 1, 1)),
+				        ("Finance", "P", 1, "Sur 30 jours, les " & IF([Flux net 30 jours] < 0, "décaissements dépassent les encaissements", "encaissements dépassent les décaissements") & " de " & SUBSTITUTE(FORMAT(ABS([Flux net 30 jours]), "#,0", "fr-FR"), UNICHAR(8239), UNICHAR(160)) & " €", CONVERT(0, DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Finance", "A", 1, [Action trésorerie], CONVERT(0, DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Finance", "A", 2, "Vérifier " & [Opérations à vérifier] & " opérations de caisse", CONVERT(0, DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Finance", "A", 3, "Compléter les moyens de paiement", CONVERT(0, DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Achats", "K", 1, "Achats nets HT", CONVERT([Montant achats HT], DOUBLE), "#,0 €", "Brut moins les déductions", "", "cart", DATE(2000, 1, 1)),
+				        ("Achats", "K", 2, "Produits en hausse", CONVERT([Produits en hausse de prix], DOUBLE), "#,0", "Dernier achat par fournisseur", "rouge", "warn", DATE(2000, 1, 1)),
+				        ("Achats", "K", 3, "Surcoût des hausses", CONVERT([Surcoût lié aux hausses], DOUBLE), "#,0 €", "Écart de prix × quantité", "rouge", "euro", DATE(2000, 1, 1)),
+				        ("Achats", "K", 4, "Fournisseurs actifs", CONVERT([Fournisseurs actifs], DOUBLE), "#,0", "Sur la période", "", "people", DATE(2000, 1, 1)),
+				        ("Achats", "T", 1, "Achats nets HT par mois", CONVERT(0, DOUBLE), "#,0 €", "", "", "", DATE(2000, 1, 1)),
+				        ("Achats", "T", 2, "Achats par famille", CONVERT(0, DOUBLE), "#,0 €", "", "", "", DATE(2000, 1, 1)),
+				        ("Achats", "T", 3, "Top 5 des fournisseurs", CONVERT(0, DOUBLE), "#,0 €", "", "", "", DATE(2000, 1, 1)),
+				        ("Achats", "P", 1, SUBSTITUTE(FORMAT([Surcoût lié aux hausses], "#,0", "fr-FR"), UNICHAR(8239), UNICHAR(160)) & " € de surcoût, dus aux hausses de prix", CONVERT(0, DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Achats", "A", 1, "Négocier avec " & MAXX(TOPN(1, FILTER(VALUES(dim_fournisseur[Nom]), NOT ISBLANK([Surcoût par fournisseur])), [Surcoût par fournisseur]), dim_fournisseur[Nom]), CONVERT(0, DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Achats", "A", 2, "Revoir " & [Produits en hausse de prix] & " produits en hausse de prix", CONVERT(0, DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Achats", "A", 3, "Suivre " & MAXX(TOPN(1, FILTER(VALUES(dim_fournisseur[Nom]), NOT ISBLANK(dim_fournisseur[Nom])), [Montant achats HT]), dim_fournisseur[Nom]) & ", premier fournisseur", CONVERT(0, DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Stock", "D", 1, "Rupture", CONVERT([Produits en rupture], DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Stock", "D", 2, "Stock faible", CONVERT([Produits en stock faible], DOUBLE), "", "", "", "", DATE(2000, 1, 1)),
+				        ("Stock", "D", 3, "Disponible", CONVERT([Produits disponibles], DOUBLE), "", "", "", "", DATE(2000, 1, 1))
+				    }, "Role", [Value1], "Zone", [Value2], "Ordre", [Value3], "Libelle", [Value4], "Valeur", [Value5], "Format", [Value6], "Note", [Value7], "Ton", [Value8], "Icone", [Value9], "Mois", [Value10]),
+				    SELECTCOLUMNS(FILTER(ADDCOLUMNS(VALUES(dim_temps[MoisAnnee]), "@v", [CA HT (mois)]), NOT ISBLANK([@v])), "Role", "Admin", "Zone", "C", "Ordre", 1, "Libelle", "", "Valeur", CONVERT([@v], DOUBLE), "Format", "", "Note", "", "Ton", "", "Icone", "", "Mois", dim_temps[MoisAnnee]),
+				    SELECTCOLUMNS(FILTER(ADDCOLUMNS(VALUES(dim_temps[MoisAnnee]), "@v", [CA HT (mois)]), NOT ISBLANK([@v])), "Role", "Direction", "Zone", "C", "Ordre", 1, "Libelle", "", "Valeur", CONVERT([@v], DOUBLE), "Format", "", "Note", "", "Ton", "", "Icone", "", "Mois", dim_temps[MoisAnnee]),
+				    SELECTCOLUMNS(FILTER(ADDCOLUMNS(VALUES(dim_temps[MoisAnnee]), "@v", [Quantité vendue (mois)]), NOT ISBLANK([@v])), "Role", "Commercial", "Zone", "C", "Ordre", 1, "Libelle", "", "Valeur", CONVERT([@v], DOUBLE), "Format", "", "Note", "", "Ton", "", "Icone", "", "Mois", dim_temps[MoisAnnee]),
+				    SELECTCOLUMNS(FILTER(ADDCOLUMNS(VALUES(dim_temps[MoisAnnee]), "@v", [Clients actifs (mois)]), NOT ISBLANK([@v])), "Role", "Client", "Zone", "C", "Ordre", 1, "Libelle", "", "Valeur", CONVERT([@v], DOUBLE), "Format", "", "Note", "", "Ton", "", "Icone", "", "Mois", dim_temps[MoisAnnee]),
+				    SELECTCOLUMNS(FILTER(ADDCOLUMNS(VALUES(dim_temps[MoisAnnee]), "@v", IF(dim_temps[MoisAnnee] >= DATE(2024, 10, 1), [Quantité achetée])), NOT ISBLANK([@v])), "Role", "Stock", "Zone", "C", "Ordre", 1, "Libelle", "", "Valeur", CONVERT([@v], DOUBLE), "Format", "", "Note", "", "Ton", "", "Icone", "", "Mois", dim_temps[MoisAnnee]),
+				    SELECTCOLUMNS(FILTER(ADDCOLUMNS(VALUES(dim_temps[MoisAnnee]), "@v", [Montant encaissé (mois)]), NOT ISBLANK([@v])), "Role", "Finance", "Zone", "C", "Ordre", 1, "Libelle", "", "Valeur", CONVERT([@v], DOUBLE), "Format", "", "Note", "", "Ton", "", "Icone", "", "Mois", dim_temps[MoisAnnee]),
+				    SELECTCOLUMNS(FILTER(ADDCOLUMNS(VALUES(dim_temps[MoisAnnee]), "@v", IF(dim_temps[MoisAnnee] >= DATE(2024, 10, 1), [Montant achats HT])), NOT ISBLANK([@v])), "Role", "Achats", "Zone", "C", "Ordre", 1, "Libelle", "", "Valeur", CONVERT([@v], DOUBLE), "Format", "", "Note", "", "Ton", "", "Icone", "", "Mois", dim_temps[MoisAnnee]),
+				    SELECTCOLUMNS(FILTER(ADDCOLUMNS(VALUES(dim_produit[GroupeFamille]), "@v", [CA HT]), [@v] > 0), "Role", "Admin", "Zone", "D", "Ordre", 1, "Libelle", dim_produit[GroupeFamille], "Valeur", CONVERT([@v], DOUBLE), "Format", "", "Note", "", "Ton", "", "Icone", "", "Mois", DATE(2000, 1, 1)),
+				    SELECTCOLUMNS(FILTER(ADDCOLUMNS(VALUES(dim_produit[GroupeFamille]), "@v", [CA HT]), [@v] > 0), "Role", "Direction", "Zone", "D", "Ordre", 1, "Libelle", dim_produit[GroupeFamille], "Valeur", CONVERT([@v], DOUBLE), "Format", "", "Note", "", "Ton", "", "Icone", "", "Mois", DATE(2000, 1, 1)),
+				    SELECTCOLUMNS(FILTER(ADDCOLUMNS(VALUES(dim_produit[GroupeFamille]), "@v", [CA HT]), [@v] > 0), "Role", "Commercial", "Zone", "D", "Ordre", 1, "Libelle", dim_produit[GroupeFamille], "Valeur", CONVERT([@v], DOUBLE), "Format", "", "Note", "", "Ton", "", "Icone", "", "Mois", DATE(2000, 1, 1)),
+				    SELECTCOLUMNS(FILTER(ADDCOLUMNS(VALUES(dim_client[Type de client]), "@v", [CA identifié]), [@v] > 0), "Role", "Client", "Zone", "D", "Ordre", 1, "Libelle", dim_client[Type de client], "Valeur", CONVERT([@v], DOUBLE), "Format", "", "Note", "", "Ton", "", "Icone", "", "Mois", DATE(2000, 1, 1)),
+				    SELECTCOLUMNS(FILTER(ADDCOLUMNS(VALUES(dim_paiement[PaymentModeName]), "@v", [Montant encaissé]), [@v] > 0), "Role", "Finance", "Zone", "D", "Ordre", 1, "Libelle", dim_paiement[PaymentModeName], "Valeur", CONVERT([@v], DOUBLE), "Format", "", "Note", "", "Ton", "", "Icone", "", "Mois", DATE(2000, 1, 1)),
+				    SELECTCOLUMNS(FILTER(ADDCOLUMNS(VALUES(dim_produit[GroupeFamille]), "@v", [Montant achats HT]), [@v] > 0), "Role", "Achats", "Zone", "D", "Ordre", 1, "Libelle", dim_produit[GroupeFamille], "Valeur", CONVERT([@v], DOUBLE), "Format", "", "Note", "", "Ton", "", "Icone", "", "Mois", DATE(2000, 1, 1)),
+				    SELECTCOLUMNS(TOPN(5, FILTER(ADDCOLUMNS(FILTER(VALUES(dim_produit[Marque]), dim_produit[Marque] <> "NON RENSEIGNE"), "@v", [CA HT]), [@v] > 0), [@v]), "Role", "Admin", "Zone", "B", "Ordre", 1, "Libelle", dim_produit[Marque], "Valeur", CONVERT([@v], DOUBLE), "Format", "", "Note", "", "Ton", "", "Icone", "", "Mois", DATE(2000, 1, 1)),
+				    SELECTCOLUMNS(TOPN(5, FILTER(ADDCOLUMNS(FILTER(VALUES(dim_produit[Marque]), dim_produit[Marque] <> "NON RENSEIGNE"), "@v", [CA HT]), [@v] > 0), [@v]), "Role", "Direction", "Zone", "B", "Ordre", 1, "Libelle", dim_produit[Marque], "Valeur", CONVERT([@v], DOUBLE), "Format", "", "Note", "", "Ton", "", "Icone", "", "Mois", DATE(2000, 1, 1)),
+				    SELECTCOLUMNS(TOPN(5, FILTER(ADDCOLUMNS(FILTER(VALUES(dim_produit[Marque]), dim_produit[Marque] <> "NON RENSEIGNE"), "@v", [Marge HT]), [@v] > 0), [@v]), "Role", "Commercial", "Zone", "B", "Ordre", 1, "Libelle", dim_produit[Marque], "Valeur", CONVERT([@v], DOUBLE), "Format", "", "Note", "", "Ton", "", "Icone", "", "Mois", DATE(2000, 1, 1)),
+				    SELECTCOLUMNS(TOPN(5, FILTER(ADDCOLUMNS(VALUES(dim_client[Client]), "@v", [CA identifié]), [@v] > 0), [@v]), "Role", "Client", "Zone", "B", "Ordre", 1, "Libelle", dim_client[Client], "Valeur", CONVERT([@v], DOUBLE), "Format", "", "Note", "", "Ton", "", "Icone", "", "Mois", DATE(2000, 1, 1)),
+				    SELECTCOLUMNS(TOPN(5, FILTER(ADDCOLUMNS(FILTER(VALUES(dim_produit[Libelle]), [Produits en rupture] > 0), "@v", [Quantité achetée]), [@v] > 0), [@v]), "Role", "Stock", "Zone", "B", "Ordre", 1, "Libelle", dim_produit[Libelle], "Valeur", CONVERT([@v], DOUBLE), "Format", "", "Note", "", "Ton", "", "Icone", "", "Mois", DATE(2000, 1, 1)),
+				    SELECTCOLUMNS(TOPN(5, FILTER(ADDCOLUMNS(FILTER(VALUES(dim_fournisseur[Nom]), NOT ISBLANK(dim_fournisseur[Nom])), "@v", [Montant décaissé]), [@v] > 0), [@v]), "Role", "Finance", "Zone", "B", "Ordre", 1, "Libelle", dim_fournisseur[Nom], "Valeur", CONVERT([@v], DOUBLE), "Format", "", "Note", "", "Ton", "", "Icone", "", "Mois", DATE(2000, 1, 1)),
+				    SELECTCOLUMNS(TOPN(5, FILTER(ADDCOLUMNS(FILTER(VALUES(dim_fournisseur[Nom]), NOT ISBLANK(dim_fournisseur[Nom])), "@v", [Montant achats HT]), [@v] > 0), [@v]), "Role", "Achats", "Zone", "B", "Ordre", 1, "Libelle", dim_fournisseur[Nom], "Valeur", CONVERT([@v], DOUBLE), "Format", "", "Note", "", "Ton", "", "Icone", "", "Mois", DATE(2000, 1, 1))
+				)
+
