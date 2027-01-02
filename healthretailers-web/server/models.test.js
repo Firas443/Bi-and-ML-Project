@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { predict, scoreCash, scoreDemand, scoreSegments } from './models.js';
+import { MODELS, predict, scoreDemand, scoreSegments, scoreUnusual } from './models.js';
 
 const samples = JSON.parse(readFileSync(new URL('./models.samples.json', import.meta.url)));
 
@@ -16,7 +16,9 @@ test('the site predicts the same as the notebook models', () => {
     assert.ok(Math.abs(scoreDemand(features, group).units - units) < 1e-3 * (1 + units), group);
   }
   for (const { features, segment } of samples.segments) assert.equal(scoreSegments(features)[0].name, segment);
-  for (const { features, till, score } of samples.cash) assert.ok(Math.abs(scoreCash(features, till) - score) < 1e-5, `${score}`);
+  for (const name of ['cash', 'sales']) {
+    for (const { features, on, score } of samples[name]) assert.ok(Math.abs(scoreUnusual(name, features, on) - score) < 1e-5, `${name} ${score}`);
+  }
 });
 
 test('a sales peak is expected to come back down, and a small laboratory is recognised', () => {
@@ -35,6 +37,19 @@ test('an ordinary cash operation passes, a large one at night is to be checked',
   assert.ok(odd.check && odd.place > odd.limit && odd.rank >= 97 && odd.effects.amount > 0 && odd.effects.moment > 0);
   assert.equal(predict('caisse', { ...usual, till: '3' }), null);
   assert.ok(Number.isFinite(predict('caisse', { ...usual, amount: -1e9 }).place));
+});
+
+test('an ordinary sale passes, an accumulation is to be checked, and the business rules answer on their own', () => {
+  const usual = { seller: '1', channel: 'counter', family: 'TOILETTE', price: 30, usualPrice: 30, cost: 20, discount: 20, quantity: 1, lines: 3, hour: 11, weekday: 1 };
+  const plain = predict('ventes', usual);
+  assert.ok(!plain.check);
+  assert.deepEqual(plain.rules, { discount: false, cost: false, quantity: false });
+  const odd = predict('ventes', { ...usual, channel: 'delivery_note', discount: 60, quantity: 50 });
+  assert.ok(odd.check && odd.effects.quantity > 0 && odd.effects.document > 0);
+  assert.deepEqual(odd.rules, { discount: true, cost: true, quantity: true });
+  for (const family of Object.keys(MODELS.demand.groups)) assert.ok(predict('ventes', { ...usual, family }), family);
+  assert.equal(predict('ventes', { ...usual, family: 'X' }), null);
+  assert.ok(Number.isFinite(predict('ventes', { ...usual, cost: 0, price: 1e9 }).place));
 });
 
 test('wrong input gets no prediction, extreme input a finite one', () => {

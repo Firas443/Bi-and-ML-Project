@@ -84,7 +84,7 @@ export const MODELS = [
     title: 'Ventes à contrôler',
     aim: 'Repérer les lignes de vente inhabituelles et les classer pour une vérification humaine.',
     method: 'Détection d’anomalies non supervisée (Isolation Forest).',
-    reads: 'Remise, écart entre prix et coût, quantité, vendeur et heure.',
+    reads: 'Remise, écart entre prix et coût, quantité, type de document, famille, vendeur et heure.',
     limit: 'Une vente signalée est à vérifier. Ce n’est ni une erreur ni une fraude prouvée.',
   },
   {

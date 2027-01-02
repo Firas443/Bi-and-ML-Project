@@ -751,7 +751,9 @@
     "user_past_cancel_rate": 0.00745825,
     "is_walk_in_customer": 0.82622335
    },
-   "till": "1",
+   "on": [
+    15
+   ],
    "score": -0.057943
   },
   {
@@ -769,7 +771,9 @@
     "user_past_cancel_rate": 0.02275037,
     "is_walk_in_customer": 0.06184694
    },
-   "till": "2",
+   "on": [
+    17
+   ],
    "score": -0.129316
   },
   {
@@ -787,7 +791,9 @@
     "user_past_cancel_rate": 0.00590993,
     "is_walk_in_customer": 0.09299199
    },
-   "till": "1",
+   "on": [
+    15
+   ],
    "score": -0.111928
   },
   {
@@ -805,7 +811,9 @@
     "user_past_cancel_rate": 0.03785949,
     "is_walk_in_customer": 0.96318172
    },
-   "till": "2",
+   "on": [
+    17
+   ],
    "score": -0.119637
   },
   {
@@ -823,7 +831,9 @@
     "user_past_cancel_rate": 0.01644179,
     "is_walk_in_customer": 0.75336542
    },
-   "till": "1",
+   "on": [
+    15
+   ],
    "score": -0.053894
   },
   {
@@ -841,7 +851,9 @@
     "user_past_cancel_rate": 0.01669284,
     "is_walk_in_customer": 0.3378542
    },
-   "till": "2",
+   "on": [
+    17
+   ],
    "score": -0.108219
   },
   {
@@ -859,7 +871,9 @@
     "user_past_cancel_rate": 0.01820768,
     "is_walk_in_customer": 0.13217884
    },
-   "till": "1",
+   "on": [
+    15
+   ],
    "score": -0.076603
   },
   {
@@ -877,7 +891,9 @@
     "user_past_cancel_rate": 0.00617066,
     "is_walk_in_customer": 0.38673057
    },
-   "till": "2",
+   "on": [
+    17
+   ],
    "score": -0.060707
   },
   {
@@ -895,7 +911,9 @@
     "user_past_cancel_rate": 0.04679004,
     "is_walk_in_customer": 0.33919489
    },
-   "till": "1",
+   "on": [
+    15
+   ],
    "score": -0.069199
   },
   {
@@ -913,7 +931,9 @@
     "user_past_cancel_rate": 0.04108944,
     "is_walk_in_customer": 0.8744412
    },
-   "till": "2",
+   "on": [
+    17
+   ],
    "score": -0.143368
   },
   {
@@ -931,7 +951,9 @@
     "user_past_cancel_rate": 0.0383005,
     "is_walk_in_customer": 0.41875302
    },
-   "till": "1",
+   "on": [
+    15
+   ],
    "score": -0.099749
   },
   {
@@ -949,7 +971,9 @@
     "user_past_cancel_rate": 0.00214995,
     "is_walk_in_customer": 0.08204501
    },
-   "till": "2",
+   "on": [
+    17
+   ],
    "score": -0.117018
   },
   {
@@ -967,7 +991,9 @@
     "user_past_cancel_rate": 0.02712031,
     "is_walk_in_customer": 0.9268052
    },
-   "till": "1",
+   "on": [
+    15
+   ],
    "score": -0.058755
   },
   {
@@ -985,7 +1011,9 @@
     "user_past_cancel_rate": 0.04327005,
     "is_walk_in_customer": 0.62231336
    },
-   "till": "2",
+   "on": [
+    17
+   ],
    "score": -0.073078
   },
   {
@@ -1003,7 +1031,9 @@
     "user_past_cancel_rate": 0.00987316,
     "is_walk_in_customer": 0.11670986
    },
-   "till": "1",
+   "on": [
+    15
+   ],
    "score": -0.068518
   },
   {
@@ -1021,7 +1051,9 @@
     "user_past_cancel_rate": 0.02435398,
     "is_walk_in_customer": 0.11317416
    },
-   "till": "2",
+   "on": [
+    17
+   ],
    "score": -0.122351
   },
   {
@@ -1039,7 +1071,9 @@
     "user_past_cancel_rate": 0.00125251,
     "is_walk_in_customer": 0.46593324
    },
-   "till": "1",
+   "on": [
+    15
+   ],
    "score": -0.094953
   },
   {
@@ -1057,7 +1091,9 @@
     "user_past_cancel_rate": 0.00516927,
     "is_walk_in_customer": 0.09208897
    },
-   "till": "2",
+   "on": [
+    17
+   ],
    "score": -0.114639
   },
   {
@@ -1075,7 +1111,9 @@
     "user_past_cancel_rate": 0.01366887,
     "is_walk_in_customer": 0.63175219
    },
-   "till": "1",
+   "on": [
+    15
+   ],
    "score": -0.099218
   },
   {
@@ -1093,7 +1131,9 @@
     "user_past_cancel_rate": 0.02618482,
     "is_walk_in_customer": 0.61638379
    },
-   "till": "2",
+   "on": [
+    17
+   ],
    "score": -0.132412
   },
   {
@@ -1111,7 +1151,9 @@
     "user_past_cancel_rate": 0.02925323,
     "is_walk_in_customer": 0.03208135
    },
-   "till": "1",
+   "on": [
+    15
+   ],
    "score": -0.138008
   },
   {
@@ -1129,7 +1171,9 @@
     "user_past_cancel_rate": 0.05585682,
     "is_walk_in_customer": 0.80742278
    },
-   "till": "2",
+   "on": [
+    17
+   ],
    "score": -0.13842
   },
   {
@@ -1147,7 +1191,9 @@
     "user_past_cancel_rate": 0.01999673,
     "is_walk_in_customer": 0.78679476
    },
-   "till": "1",
+   "on": [
+    15
+   ],
    "score": -0.104013
   },
   {
@@ -1165,8 +1211,516 @@
     "user_past_cancel_rate": 0.00135543,
     "is_walk_in_customer": 0.91530827
    },
-   "till": "2",
+   "on": [
+    17
+   ],
    "score": -0.105028
+  }
+ ],
+ "sales": [
+  {
+   "features": {
+    "discount_pct": 51.18216247,
+    "unit_price_ht": 273.65767943,
+    "quantity": 5.06480347,
+    "margin_gap_pct": 147.43363706,
+    "price_gap_vs_product_pct": -28.50640391,
+    "qty_z_vs_product": 8.18985292,
+    "lines_in_document": 41.99125872,
+    "seller_past_avg_discount": 3.87573063,
+    "hour": 8.34202771,
+    "weekday": 0.16946125,
+    "is_saturday": 0.11810523
+   },
+   "on": [
+    11,
+    17,
+    20
+   ],
+   "score": -0.098499
+  },
+  {
+   "features": {
+    "discount_pct": 95.04636963,
+    "unit_price_ht": 206.31470873,
+    "quantity": 32.60469548,
+    "margin_gap_pct": 16.90234425,
+    "price_gap_vs_product_pct": 26.80382503,
+    "qty_z_vs_product": 14.4357282,
+    "lines_in_document": 64.5919087,
+    "seller_past_avg_discount": 19.0358317,
+    "hour": 17.49814205,
+    "weekday": 0.9339684,
+    "is_saturday": 0.36026388
+   },
+   "on": [
+    12,
+    19,
+    21
+   ],
+   "score": -0.112649
+  },
+  {
+   "features": {
+    "discount_pct": 14.41596127,
+    "unit_price_ht": 154.12647537,
+    "quantity": 27.01476315,
+    "margin_gap_pct": 63.02677245,
+    "price_gap_vs_product_pct": 0.29046806,
+    "qty_z_vs_product": 11.64269529,
+    "lines_in_document": 24.89552187,
+    "seller_past_avg_discount": 14.6070701,
+    "hour": 0.60914462,
+    "weekday": 3.37344698,
+    "is_saturday": 0.09358685
+   },
+   "on": [
+    13,
+    18,
+    22
+   ],
+   "score": -0.102145
+  },
+  {
+   "features": {
+    "discount_pct": 94.86494471,
+    "unit_price_ht": 78.97405217,
+    "quantity": 31.2709746,
+    "margin_gap_pct": -93.22710409,
+    "price_gap_vs_product_pct": 36.46918553,
+    "qty_z_vs_product": 2.72494467,
+    "lines_in_document": 63.27051255,
+    "seller_past_avg_discount": 6.93049219,
+    "hour": 10.27669789,
+    "weekday": 2.85282299,
+    "is_saturday": 0.59952447
+   },
+   "on": [
+    11,
+    17,
+    23
+   ],
+   "score": -0.11166
+  },
+  {
+   "features": {
+    "discount_pct": 31.1831452,
+    "unit_price_ht": 45.92645853,
+    "quantity": 6.85626662,
+    "margin_gap_pct": 86.24530573,
+    "price_gap_vs_product_pct": 28.97600468,
+    "qty_z_vs_product": 4.78223914,
+    "lines_in_document": 43.57599138,
+    "seller_past_avg_discount": 12.35732762,
+    "hour": 8.55265511,
+    "weekday": 0.79277517,
+    "is_saturday": 0.26036422
+   },
+   "on": [
+    12,
+    19,
+    24
+   ],
+   "score": -0.070295
+  },
+  {
+   "features": {
+    "discount_pct": 42.3326449,
+    "unit_price_ht": 276.00839047,
+    "quantity": 31.89693061,
+    "margin_gap_pct": 154.17392219,
+    "price_gap_vs_product_pct": 5.6199264,
+    "qty_z_vs_product": 2.79136667,
+    "lines_in_document": 13.07288989,
+    "seller_past_avg_discount": 7.33875911,
+    "hour": 10.97270213,
+    "weekday": 4.76014634,
+    "is_saturday": 0.26433973
+   },
+   "on": [
+    13,
+    18,
+    25
+   ],
+   "score": -0.116239
+  },
+  {
+   "features": {
+    "discount_pct": 82.77025938,
+    "unit_price_ht": 146.97380814,
+    "quantity": 6.84428097,
+    "margin_gap_pct": 128.65851289,
+    "price_gap_vs_product_pct": 51.36855052,
+    "qty_z_vs_product": -3.57289578,
+    "lines_in_document": 79.16238726,
+    "seller_past_avg_discount": 7.34860996,
+    "hour": 2.93527579,
+    "weekday": 0.77176816,
+    "is_saturday": 0.28832799
+   },
+   "on": [
+    11,
+    17,
+    26
+   ],
+   "score": -0.069196
+  },
+  {
+   "features": {
+    "discount_pct": 40.91991364,
+    "unit_price_ht": 33.19338151,
+    "quantity": 2.34365731,
+    "margin_gap_pct": 144.89059548,
+    "price_gap_vs_product_pct": 26.6963149,
+    "qty_z_vs_product": -1.26598382,
+    "lines_in_document": 33.53253413,
+    "seller_past_avg_discount": 9.70463949,
+    "hour": 5.11765792,
+    "weekday": 2.55151625,
+    "is_saturday": 0.09771566
+   },
+   "on": [
+    12,
+    19,
+    20
+   ],
+   "score": -0.036922
+  },
+  {
+   "features": {
+    "discount_pct": 54.95936877,
+    "unit_price_ht": 177.51437723,
+    "quantity": 34.06430595,
+    "margin_gap_pct": 82.62125492,
+    "price_gap_vs_product_pct": 45.3840965,
+    "qty_z_vs_product": 0.72163713,
+    "lines_in_document": 24.91397471,
+    "seller_past_avg_discount": 0.32212784,
+    "hour": 12.92718657,
+    "weekday": 0.72001438,
+    "is_saturday": 0.74094445
+   },
+   "on": [
+    13,
+    18,
+    21
+   ],
+   "score": -0.10286
+  },
+  {
+   "features": {
+    "discount_pct": 2.75591132,
+    "unit_price_ht": 221.06829085,
+    "quantity": 34.31262334,
+    "margin_gap_pct": -32.09253,
+    "price_gap_vs_product_pct": -3.76198293,
+    "qty_z_vs_product": 1.46984579,
+    "lines_in_document": 69.60686802,
+    "seller_past_avg_discount": 9.50755459,
+    "hour": 8.91868966,
+    "weekday": 3.58685863,
+    "is_saturday": 0.65067243
+   },
+   "on": [
+    11,
+    17,
+    22
+   ],
+   "score": -0.089936
+  },
+  {
+   "features": {
+    "discount_pct": 75.35131087,
+    "unit_price_ht": 174.53300691,
+    "quantity": 34.93802095,
+    "margin_gap_pct": 112.5333463,
+    "price_gap_vs_product_pct": 17.41576493,
+    "qty_z_vs_product": 1.44305213,
+    "lines_in_document": 11.08128693,
+    "seller_past_avg_discount": 18.71567509,
+    "hour": 18.20809273,
+    "weekday": 1.38156507,
+    "is_saturday": 0.60650809
+   },
+   "on": [
+    12,
+    19,
+    23
+   ],
+   "score": -0.110589
+  },
+  {
+   "features": {
+    "discount_pct": 53.81433132,
+    "unit_price_ht": 261.0459751,
+    "quantity": 18.34829849,
+    "margin_gap_pct": -41.46135812,
+    "price_gap_vs_product_pct": -19.02550329,
+    "qty_z_vs_product": 7.94761759,
+    "lines_in_document": 60.42082735,
+    "seller_past_avg_discount": 5.49885055,
+    "hour": 13.91814155,
+    "weekday": 0.67066988,
+    "is_saturday": 0.03404558
+   },
+   "on": [
+    13,
+    18,
+    24
+   ],
+   "score": -0.141688
+  },
+  {
+   "features": {
+    "discount_pct": 32.97317165,
+    "unit_price_ht": 11.50852407,
+    "quantity": 10.23598393,
+    "margin_gap_pct": 129.88902335,
+    "price_gap_vs_product_pct": 64.88254603,
+    "qty_z_vs_product": 17.69243798,
+    "lines_in_document": 16.21380415,
+    "seller_past_avg_discount": 14.41274916,
+    "hour": 19.80913375,
+    "weekday": 0.2299359,
+    "is_saturday": 0.42946414
+   },
+   "on": [
+    11,
+    17,
+    25
+   ],
+   "score": -0.094667
+  },
+  {
+   "features": {
+    "discount_pct": 78.84287034,
+    "unit_price_ht": 150.53352195,
+    "quantity": -0.70923503,
+    "margin_gap_pct": -82.65536094,
+    "price_gap_vs_product_pct": -14.1034873,
+    "qty_z_vs_product": 12.83160563,
+    "lines_in_document": 32.79183386,
+    "seller_past_avg_discount": 8.52933978,
+    "hour": 16.84429926,
+    "weekday": 0.87417769,
+    "is_saturday": 0.68520359
+   },
+   "on": [
+    12,
+    19,
+    26
+   ],
+   "score": -0.061305
+  },
+  {
+   "features": {
+    "discount_pct": 30.31948293,
+    "unit_price_ht": 130.84431499,
+    "quantity": 25.47455672,
+    "margin_gap_pct": 128.28862284,
+    "price_gap_vs_product_pct": -12.67131741,
+    "qty_z_vs_product": 13.23793305,
+    "lines_in_document": 19.78389016,
+    "seller_past_avg_discount": 4.03133223,
+    "hour": 13.8419393,
+    "weekday": 0.95899358,
+    "is_saturday": 0.15634665
+   },
+   "on": [
+    13,
+    18,
+    20
+   ],
+   "score": -0.099716
+  },
+  {
+   "features": {
+    "discount_pct": 45.34978895,
+    "unit_price_ht": 17.97840933,
+    "quantity": 28.51628472,
+    "margin_gap_pct": -54.50552182,
+    "price_gap_vs_product_pct": -31.94008235,
+    "qty_z_vs_product": 12.45177933,
+    "lines_in_document": 69.13946741,
+    "seller_past_avg_discount": 17.43285481,
+    "hour": 6.61515885,
+    "weekday": 2.6848604,
+    "is_saturday": 0.38565784
+   },
+   "on": [
+    11,
+    17,
+    21
+   ],
+   "score": -0.059222
+  },
+  {
+   "features": {
+    "discount_pct": 13.40416972,
+    "unit_price_ht": 182.58595952,
+    "quantity": 33.25833788,
+    "margin_gap_pct": 3.74688736,
+    "price_gap_vs_product_pct": -12.57316241,
+    "qty_z_vs_product": 8.448144,
+    "lines_in_document": 32.59603871,
+    "seller_past_avg_discount": 0.32414009,
+    "hour": 18.00349076,
+    "weekday": 2.25519443,
+    "is_saturday": 0.01983415
+   },
+   "on": [
+    12,
+    19,
+    22
+   ],
+   "score": -0.079213
+  },
+  {
+   "features": {
+    "discount_pct": 40.31129864,
+    "unit_price_ht": 242.66131388,
+    "quantity": 10.55699092,
+    "margin_gap_pct": -12.4060723,
+    "price_gap_vs_product_pct": 40.43824175,
+    "qty_z_vs_product": 16.36025812,
+    "lines_in_document": 79.95011784,
+    "seller_past_avg_discount": 5.84642212,
+    "hour": 5.7791543,
+    "weekday": 4.78647184,
+    "is_saturday": 0.081858
+   },
+   "on": [
+    13,
+    18,
+    23
+   ],
+   "score": -0.143393
+  },
+  {
+   "features": {
+    "discount_pct": 20.34552407,
+    "unit_price_ht": 168.82916345,
+    "quantity": 7.82394485,
+    "margin_gap_pct": 91.18923035,
+    "price_gap_vs_product_pct": 33.59473688,
+    "qty_z_vs_product": 10.73372895,
+    "lines_in_document": 51.64618024,
+    "seller_past_avg_discount": 19.24400407,
+    "hour": 1.72985557,
+    "weekday": 4.77075668,
+    "is_saturday": 0.21645358
+   },
+   "on": [
+    11,
+    17,
+    24
+   ],
+   "score": -0.106712
+  },
+  {
+   "features": {
+    "discount_pct": 26.23133404,
+    "unit_price_ht": 74.19947305,
+    "quantity": 25.21258658,
+    "margin_gap_pct": -50.615954,
+    "price_gap_vs_product_pct": -26.11959703,
+    "qty_z_vs_product": 6.06414936,
+    "lines_in_document": 57.18344961,
+    "seller_past_avg_discount": 5.04967299,
+    "hour": 22.1458853,
+    "weekday": 3.98273055,
+    "is_saturday": 0.41465016
+   },
+   "on": [
+    12,
+    19,
+    25
+   ],
+   "score": -0.102614
+  },
+  {
+   "features": {
+    "discount_pct": 75.03646726,
+    "unit_price_ht": 239.03602762,
+    "quantity": 32.00724816,
+    "margin_gap_pct": 9.58462632,
+    "price_gap_vs_product_pct": -0.14864198,
+    "qty_z_vs_product": -4.37842633,
+    "lines_in_document": 43.24353489,
+    "seller_past_avg_discount": 16.35494788,
+    "hour": 12.42025772,
+    "weekday": 3.35793817,
+    "is_saturday": 0.46324004
+   },
+   "on": [
+    13,
+    18,
+    26
+   ],
+   "score": -0.092923
+  },
+  {
+   "features": {
+    "discount_pct": 28.0408758,
+    "unit_price_ht": 145.10514369,
+    "quantity": 38.51050579,
+    "margin_gap_pct": -98.38920845,
+    "price_gap_vs_product_pct": 4.5388383,
+    "qty_z_vs_product": 5.77038626,
+    "lines_in_document": 26.02642413,
+    "seller_past_avg_discount": 11.66713414,
+    "hour": 17.79956884,
+    "weekday": 4.22511546,
+    "is_saturday": 0.88452153
+   },
+   "on": [
+    11,
+    17,
+    20
+   ],
+   "score": -0.083103
+  },
+  {
+   "features": {
+    "discount_pct": 48.51909744,
+    "unit_price_ht": 145.5011839,
+    "quantity": 5.17151805,
+    "margin_gap_pct": -27.40709735,
+    "price_gap_vs_product_pct": 30.14236848,
+    "qty_z_vs_product": -1.02940209,
+    "lines_in_document": 33.04007011,
+    "seller_past_avg_discount": 15.52647906,
+    "hour": 12.17212458,
+    "weekday": 4.69375914,
+    "is_saturday": 0.31665844
+   },
+   "on": [
+    12,
+    19,
+    21
+   ],
+   "score": -0.044375
+  },
+  {
+   "features": {
+    "discount_pct": 98.07371998,
+    "unit_price_ht": 214.34360866,
+    "quantity": 18.77070792,
+    "margin_gap_pct": 16.47975027,
+    "price_gap_vs_product_pct": 8.211324,
+    "qty_z_vs_product": -3.00640841,
+    "lines_in_document": 77.2156692,
+    "seller_past_avg_discount": 12.14166486,
+    "hour": 14.0663338,
+    "weekday": 0.11308864,
+    "is_saturday": 0.02146388
+   },
+   "on": [
+    13,
+    18,
+    22
+   ],
+   "score": -0.120923
   }
  ]
 }

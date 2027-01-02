@@ -45,12 +45,11 @@ Mode « app owns data » avec `powerbi-client` : les visiteurs se connectent ave
 
 Le visiteur choisit une situation, `POST /api/predictions/:model` répond avec la prédiction.
 
-- **Reliés** : prévision de la demande (Ridge), segmentation des clients (K-Means) et opérations de caisse à vérifier (Isolation Forest).
-- **En attente** : ventes à contrôler. Les réglages sont affichés désactivés, sans prédiction.
+Prévision de la demande (Ridge), segmentation des clients (K-Means), opérations de caisse à vérifier et ventes à contrôler (Isolation Forest).
 
-`python ml/export_models.py` relance les cellules des notebooks (`1_KMeans_clients`, `2_Prevision_demande`, `4_Anomalies_caisse`), vérifie leurs scores,
-puis écrit `server/models.json`, `server/cash-forest.json`, `server/models.samples.json` et `src/months.json`. `npm test` contrôle que le site calcule comme Python.
-Ces fichiers contiennent des paramètres et des moyennes par segment et par caisse, aucune vente ni aucun client. Les caisses portent le prénom des caissiers : elles sont numérotées.
+`python ml/export_models.py` relance les cellules des notebooks (`1_KMeans_clients`, `2_Prevision_demande`, `4_Anomalies_caisse`, `5_Ventes_a_controler`), vérifie leurs scores,
+puis écrit `server/models.json`, `server/cash-forest.json`, `server/sales-forest.json`, `server/models.samples.json` et `src/months.json`. `npm test` contrôle que le site calcule comme Python.
+Ces fichiers contiennent des paramètres et des moyennes par segment et par caisse ou vendeur, aucune vente ni aucun client. Caisses et vendeurs sont numérotés, jamais nommés.
 
 Pour relier un modèle : l'exporter dans ce script, l'ajouter à `PREDICTORS` (`server/models.js`), puis à `LIVE` (`src/Lab.jsx`).
 

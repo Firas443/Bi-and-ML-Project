@@ -111,6 +111,15 @@ const Choices = ({ legend, options, isOn, onPick }) => (
   </fieldset>
 );
 
+const Families = ({ value, onChange }) => (
+  <label className="pick">
+    <span>Famille de produits</span>
+    <select value={value} onChange={(e) => onChange(e.target.value)}>
+      {Object.entries(FAMILIES).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+    </select>
+  </label>
+);
+
 const Failed = () => <p className="lab-wait" role="alert">La prédiction n’a pas pu être calculée. Rechargez la page pour réessayer.</p>;
 
 function Demand({ beat }) {
@@ -124,12 +133,7 @@ function Demand({ beat }) {
   return (
     <div className="lab-grid">
       <div className="lab-inputs">
-        <label className="pick">
-          <span>Famille de produits</span>
-          <select value={input.group} onChange={(e) => set('group')(e.target.value)}>
-            {Object.entries(FAMILIES).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
-          </select>
-        </label>
+        <Families value={input.group} onChange={set('group')} />
         <Choices
           legend="Période (remplit la météo et les épidémies du mois)"
           options={MONTHS.map(({ month }) => [month, NAMES[month]])}
@@ -293,11 +297,44 @@ const REASONS = [
 ];
 const sway = (by) => (Math.abs(by) < 0.005 ? 'sans effet' : by > 0 ? 'plus inhabituel' : 'plus ordinaire');
 
+/** Answer of an anomaly model; `what` and `many` name the thing judged. */
+function Verdict({ result, what, many, reasons, children }) {
+  const widest = Math.max(0.03, ...Object.values(result.effects).map(Math.abs));
+  return (
+    <>
+      <div className="lab-answer" key={String(result.check)}>
+        <p>{what} est</p>
+        <p className="lab-number lab-name">{result.check ? 'À vérifier' : 'Ordinaire'}</p>
+        <p>Plus inhabituelle que {result.rank} % des {many} passées</p>
+      </div>
+      <div className={result.check ? 'gauge on' : 'gauge'} style={{ '--at': result.place, '--limit': result.limit }} aria-hidden="true">
+        <i />
+        <span>Ordinaire</span>
+        <span>À vérifier</span>
+      </div>
+      {children}
+      <h4>Ce qui joue sur ce résultat</h4>
+      <dl className="effects sway">
+        {reasons.map(([name, label]) => (
+          <div key={name} style={{ '--by': result.effects[name] / widest }}>
+            <dt>{label}</dt>
+            <dd>{sway(result.effects[name])}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="lab-hint">
+        Effet comparé à une situation habituelle. Sur la période de test, le modèle signale{' '}
+        {percent.format(result.alerts).replace('+', '')} des {many}. Aucune anomalie confirmée n’existe dans les données : sa
+        précision ne peut donc pas être mesurée.
+      </p>
+    </>
+  );
+}
+
 function Cash({ beat }) {
   const [input, setInput] = useState(USUAL);
   const set = (name) => (value) => setInput((now) => ({ ...now, [name]: value }));
   const { result, failed } = usePrediction('caisse', input, beat);
-  const widest = result ? Math.max(0.03, ...Object.values(result.effects).map(Math.abs)) : 1;
 
   return (
     <div className="lab-grid">
@@ -342,65 +379,97 @@ function Cash({ beat }) {
 
       <div className="lab-result">
         {failed && <Failed />}
+        {result && <Verdict result={result} what="Cette opération" many="opérations" reasons={REASONS} />}
+      </div>
+    </div>
+  );
+}
+
+const PRICES = [1, 2, 5, 10, 15, 20, 30, 50, 75, 100, 150, 200, 300, 450];
+const QUANTITIES = [1, 2, 3, 5, 10, 20, 50, 100];
+const SALE = { seller: '1', channel: 'counter', family: 'TOILETTE', price: 30, usualPrice: 30, cost: 20, discount: 20, quantity: 1, lines: 3, hour: 11, weekday: 1 };
+const SALES = {
+  'Vente courante': SALE,
+  'Forte remise': { ...SALE, discount: 60 },
+  'Grosse quantité': { ...SALE, quantity: 50 },
+  'Plusieurs écarts': { ...SALE, channel: 'delivery_note', discount: 60, quantity: 50 },
+};
+const SALE_REASONS = [
+  ['discount', 'Remise'],
+  ['price', 'Prix et coût'],
+  ['quantity', 'Quantité'],
+  ['document', 'Document'],
+  ['family', 'Famille'],
+  ['seller', 'Vendeur'],
+  ['moment', 'Moment'],
+];
+const RULES = [
+  ['discount', 'Remise de plus de 50 %'],
+  ['cost', 'Vente sous le coût d’achat'],
+  ['quantity', 'Quantité atypique'],
+];
+
+function Sale({ beat }) {
+  const [input, setInput] = useState(SALE);
+  const set = (name) => (value) => setInput((now) => ({ ...now, [name]: value }));
+  const { result, failed } = usePrediction('ventes', input, beat);
+
+  return (
+    <div className="lab-grid">
+      <div className="lab-inputs">
+        <Choices
+          legend="Partir d’un exemple"
+          options={Object.keys(SALES).map((name) => [name, name])}
+          isOn={(name) => SALES[name] === input}
+          onPick={(name) => setInput(SALES[name])}
+        />
+        <Families value={input.family} onChange={set('family')} />
+        <Choices
+          legend="Document"
+          options={[['counter', 'Vente au comptoir'], ['delivery_note', 'Bon de livraison'], ['invoice', 'Facture']]}
+          isOn={(channel) => channel === input.channel}
+          onPick={set('channel')}
+        />
+        <Choices legend="Vendeur" options={['1', '2', '3'].map((id) => [id, `Vendeur ${id}`])} isOn={(id) => id === input.seller} onPick={set('seller')} />
+        <Choices legend="Jour" options={DAYS.map((name, day) => [day, name])} isOn={(day) => day === input.weekday} onPick={set('weekday')} />
+        <div className="sliders">
+          <Slider label="Prix de vente HT" unit="€" steps={PRICES} value={input.price} onChange={set('price')} />
+          <Slider label="Prix habituel HT" unit="€" steps={PRICES} value={input.usualPrice} onChange={set('usualPrice')} />
+          <Slider label="Coût d’achat HT" unit="€" steps={PRICES} value={input.cost} onChange={set('cost')} />
+          <Slider label="Remise" unit="%" max={100} value={input.discount} onChange={set('discount')} />
+          <Slider label="Quantité" steps={QUANTITIES} value={input.quantity} onChange={set('quantity')} />
+          <Slider label="Lignes du document" min={1} max={80} value={input.lines} onChange={set('lines')} />
+          <Slider label="Heure" unit="h" max={23} value={input.hour} onChange={set('hour')} />
+        </div>
+      </div>
+
+      <div className="lab-result">
+        {failed && <Failed />}
         {result && (
-          <>
-            <div className="lab-answer" key={String(result.check)}>
-              <p>Cette opération est</p>
-              <p className="lab-number lab-name">{result.check ? 'À vérifier' : 'Ordinaire'}</p>
-              <p>Plus inhabituelle que {result.rank} % des opérations passées</p>
-            </div>
-            <div className={result.check ? 'gauge on' : 'gauge'} style={{ '--at': result.place, '--limit': result.limit }} aria-hidden="true">
-              <i />
-              <span>Ordinaire</span>
-              <span>À vérifier</span>
-            </div>
-            <h4>Ce qui joue sur ce résultat</h4>
-            <dl className="effects sway">
-              {REASONS.map(([name, label]) => (
-                <div key={name} style={{ '--by': result.effects[name] / widest }}>
-                  <dt>{label}</dt>
-                  <dd>{sway(result.effects[name])}</dd>
-                </div>
+          <Verdict result={result} what="Cette vente" many="ventes" reasons={SALE_REASONS}>
+            <h4>Règles métier, vérifiées à part</h4>
+            <ul className="rules">
+              {RULES.map(([name, label]) => (
+                <li key={name} className={result.rules[name] ? 'on' : undefined}>
+                  {label} : {result.rules[name] ? 'oui' : 'non'}
+                </li>
               ))}
-            </dl>
+            </ul>
             <p className="lab-hint">
-              Effet comparé à une opération habituelle. Sur la période de test, le modèle signale {percent.format(result.alerts).replace('+', '')} des
-              opérations. Aucune fraude confirmée n’existe dans les données : sa précision ne peut donc pas être mesurée.
+              Le modèle ne connaît pas ces règles. Il réagit surtout aux situations rares, comme un type de document peu
+              utilisé : une seule règle dépassée ne suffit pas toujours à l’alerter.
             </p>
-          </>
+          </Verdict>
         )}
       </div>
     </div>
   );
 }
 
-// Placeholders: the future controls are shown switched off and nothing is predicted.
-const WAITING = {
-  commercial: ['Remise', 'Écart entre prix et coût', 'Quantité', 'Heure de la vente'],
-};
-const Waiting = ({ controls }) => (
-  <div className="lab-grid">
-    <fieldset className="lab-inputs" disabled>
-      <legend className="hidden">Réglages à venir</legend>
-      {controls.map((label) => (
-        <label key={label} className="slider">
-          <span>{label}</span>
-          <input type="range" defaultValue="50" style={{ '--at': 0.5 }} />
-        </label>
-      ))}
-    </fieldset>
-    <div className="lab-result lab-empty">
-      <p className="lab-number lab-name">Bientôt interactif</p>
-      <p>Ce modèle n’est pas encore relié au site. Aucune prédiction n’est affichée en attendant.</p>
-    </div>
-  </div>
-);
-
-const LIVE = { 'stock-previsions': Demand, 'clients-detail': Customer, 'tresorerie-detail': Cash };
-const TABS = [...MODELS].sort((a, b) => (b.page in LIVE) - (a.page in LIVE));
+const LIVE = { 'stock-previsions': Demand, 'clients-detail': Customer, 'tresorerie-detail': Cash, commercial: Sale };
 
 export default function Lab({ navigate, paused }) {
-  const [model, setModel] = useState(TABS[0]);
+  const [model, setModel] = useState(MODELS[0]);
   const beat = useRef(0);
   const Live = LIVE[model.page];
   return (
@@ -416,15 +485,14 @@ export default function Lab({ navigate, paused }) {
         <ModelMotion page={model.page} beat={beat} paused={paused} />
       </div>
       <div className="lab-tabs" role="group" aria-label="Choisir un modèle">
-        {TABS.map((tab) => (
+        {MODELS.map((tab) => (
           <button key={tab.page} type="button" aria-pressed={tab === model} onClick={() => setModel(tab)}>
             {tab.title}
-            {!(tab.page in LIVE) && <small>à venir</small>}
           </button>
         ))}
       </div>
       <p className="lab-aim">{model.aim}</p>
-      {Live ? <Live beat={beat} /> : <Waiting key={model.page} controls={WAITING[model.page]} />}
+      <Live beat={beat} />
       <article>
         <ModelFacts model={model} />
         <Link to={`/rapport/${model.page}`} navigate={navigate}>

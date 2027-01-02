@@ -2,8 +2,10 @@ import { readFileSync } from 'node:fs';
 
 /** Parameters of the notebooks' fitted models, written by ml/export_models.py. */
 export const MODELS = JSON.parse(readFileSync(new URL('./models.json', import.meta.url)));
-const { demand, segments, cash } = MODELS;
-const FOREST = JSON.parse(readFileSync(new URL('./cash-forest.json', import.meta.url)));
+const { demand, segments, cash, sales } = MODELS;
+const FORESTS = Object.fromEntries(
+  ['cash', 'sales'].map((name) => [name, JSON.parse(readFileSync(new URL(`./${name}-forest.json`, import.meta.url)))]),
+);
 
 const clamp = (x, [low, high]) => Math.min(high, Math.max(low, x));
 
@@ -27,17 +29,18 @@ export function scoreSegments(features) {
     .sort((a, b) => a.distance - b.distance);
 }
 
-/** Isolation Forest: an operation isolated in few steps is unusual. Below 0, the notebook asks for a check. */
-export function scoreCash(features, till) {
-  const point = cash.features.map((name, i) => (features[name] - cash.mean[i]) / cash.scale[i]);
-  point[cash.tills[till].column] = 1;
+/** Isolation Forest: what gets isolated in few steps is unusual. Below 0, the notebook asks for a check. `on`: the category columns set to 1. */
+export function scoreUnusual(name, features, on) {
+  const [model, forest] = [MODELS[name], FORESTS[name]];
+  const point = model.features.map((column, i) => (features[column] - model.mean[i]) / model.scale[i]);
+  for (const column of on) point[column] = 1;
   let path = 0;
-  for (const [column, value, right] of FOREST) {
+  for (const [column, value, right] of forest) {
     let node = 0;
     while (column[node] >= 0) node = (point[column[node]] ?? 0) <= value[node] ? node + 1 : right[node];
     path += value[node];
   }
-  return -(2 ** (-path / (FOREST.length * cash.path))) - cash.offset;
+  return -(2 ** (-path / (forest.length * model.path))) - model.offset;
 }
 
 const FACTORS = {
@@ -93,6 +96,25 @@ function predictSegment({ type, recency, tenure, orders, basket, products, disco
   return { segments: ranked.map(({ name, action, distance }) => ({ name, action, closeness: ranked[0].distance / distance || 1 })) };
 }
 
+/** `swaps`: per factor, the same case with that factor back to usual, as [features, on]. */
+function verdict(name, features, on, swaps) {
+  const { percentiles, alerts } = MODELS[name];
+  const score = scoreUnusual(name, features, on);
+  const [low, high] = [percentiles[0], percentiles[100]];
+  const place = (value) => clamp((high - value) / (high - low), [0, 1]);
+  return {
+    check: score < 0,
+    rank: clamp(percentiles.filter((p) => p > score).length - 1, [0, 99]),
+    place: place(score),
+    limit: place(0),
+    effects: Object.fromEntries(
+      Object.entries(swaps).map(([factor, [changed, columns = on]]) => [factor, scoreUnusual(name, { ...features, ...changed }, columns) - score]),
+    ),
+    alerts,
+  };
+}
+const pick = (from, names) => Object.fromEntries(names.map((name) => [name, from[name]]));
+
 const CASH_FACTORS = {
   amount: ['amount_log_signed', 'gap_vs_register_median', 'amount_z_vs_user'],
   moment: ['hour', 'weekday', 'month', 'is_saturday'],
@@ -121,22 +143,41 @@ function predictCash({ till, amount, hour, weekday, month, minutes, recent, toda
     user_past_cancel_rate: cancels / 100,
     is_walk_in_customer: walkIn,
   };
-  const score = scoreCash(features, till);
-  // What each group adds: the score once its values are brought back to the usual ones, minus the score.
   const usual = { ...cash.usual, ...amounts(median) };
-  const effects = Object.entries(CASH_FACTORS).map(([name, columns]) => [
-    name,
-    scoreCash({ ...features, ...Object.fromEntries(columns.map((c) => [c, usual[c]])) }, till) - score,
-  ]);
-  const [low, high] = [cash.percentiles[0], cash.percentiles[100]];
-  const place = (value) => clamp((high - value) / (high - low), [0, 1]);
+  const swaps = Object.fromEntries(Object.entries(CASH_FACTORS).map(([name, columns]) => [name, [pick(usual, columns)]]));
+  return verdict('cash', features, [cash.tills[till].column], swaps);
+}
+
+function predictSale({ seller, channel, family, price, usualPrice, cost, discount, quantity, lines, hour, weekday }) {
+  const { usual, limits } = sales;
+  const margin = (100 * (price * (1 - discount / 100) - cost)) / cost;
+  const gap = (quantity - sales.quantity.mean) / sales.quantity.std;
+  const features = {
+    discount_pct: discount,
+    unit_price_ht: price,
+    quantity,
+    margin_gap_pct: margin,
+    price_gap_vs_product_pct: clamp((100 * (price - usualPrice)) / usualPrice, limits.price_gap_vs_product_pct),
+    qty_z_vs_product: clamp(gap, limits.qty_z_vs_product),
+    lines_in_document: lines,
+    seller_past_avg_discount: sales.sellers[seller].discount,
+    hour,
+    weekday,
+    is_saturday: Number(weekday === 5),
+  };
+  const on = (c, s, f) => [sales.channels[c], sales.sellers[s].column, sales.families[f]];
   return {
-    check: score < 0,
-    rank: clamp(cash.percentiles.filter((p) => p > score).length - 1, [0, 99]),
-    place: place(score),
-    limit: place(0),
-    effects: Object.fromEntries(effects),
-    alerts: cash.alerts,
+    ...verdict('sales', features, on(channel, seller, family), {
+      discount: [pick(usual, ['discount_pct'])],
+      price: [pick(usual, ['unit_price_ht', 'margin_gap_pct', 'price_gap_vs_product_pct'])],
+      quantity: [pick(usual, ['quantity', 'qty_z_vs_product'])],
+      document: [pick(usual, ['lines_in_document']), on('counter', seller, family)],
+      family: [{}, on(channel, seller, 'TOILETTE')],
+      seller: [{ seller_past_avg_discount: sales.sellers[1].discount }, on(channel, '1', family)],
+      moment: [pick(usual, ['hour', 'weekday', 'is_saturday'])],
+    }),
+    // The notebook keeps these rules out of the model and uses them to check it.
+    rules: { discount: discount > 50, cost: margin < 0, quantity: Math.abs(gap) > 3 },
   };
 }
 
@@ -169,6 +210,22 @@ const PREDICTORS = {
       products: { range: [1, 1300] },
       discount: { range: [0, 25] },
       margin: { range: [3, 56] },
+    },
+  },
+  ventes: {
+    predict: predictSale,
+    fields: {
+      seller: Object.keys(sales.sellers),
+      channel: Object.keys(sales.channels),
+      family: Object.keys(sales.families),
+      price: { range: [1, 450] },
+      usualPrice: { range: [1, 450] },
+      cost: { range: [1, 450] },
+      discount: { range: [0, 100] },
+      quantity: { range: [1, 100] },
+      lines: { range: [1, 82] },
+      hour: { range: [0, 23] },
+      weekday: [0, 1, 2, 3, 4, 5],
     },
   },
   caisse: {
