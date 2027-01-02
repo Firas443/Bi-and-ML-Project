@@ -1,6 +1,6 @@
 """Runs the team's own notebook cells, then writes what the site needs to predict:
-server/models.json (parameters), server/models.samples.json (test values) and src/months.json (typical weather per month).
-No sales row and no customer is written. Run: python ml/export_models.py"""
+server/models.json (parameters), server/cash-forest.json (trees), server/models.samples.json (test values)
+and src/months.json (typical weather per month). No sales row, no customer and no cashier name is written. Run: python ml/export_models.py"""
 import contextlib, io, json, os, tempfile
 from pathlib import Path
 
@@ -14,14 +14,17 @@ ROOT = SITE.parent
 os.environ['HEALTH_RETAILERS_DATA'] = str(ROOT / 'Bi-and-ML-Project/work/data')
 
 
-def run(notebook, cells, cwd):
+def run(notebook, cells, cwd, replace=()):
     code = json.loads((ROOT / notebook).read_text(encoding='utf8'))['cells']
     scope = {}
     os.chdir(cwd)
     with contextlib.redirect_stdout(io.StringIO()):
         for i in cells:
             if code[i]['cell_type'] == 'code':
-                exec(''.join(code[i]['source']), scope)
+                source = ''.join(code[i]['source'])
+                for old, new in replace:
+                    source = source.replace(old, new)
+                exec(source, scope)
     os.chdir(ROOT)
     return scope
 
@@ -108,16 +111,69 @@ def segments():
     }, samples
 
 
+def cash():
+    data = ROOT / 'Bi-and-ML-Project/work/data'
+    with tempfile.TemporaryDirectory() as tmp:   # the notebook writes its charts and tables next to itself
+        g = run('4_Anomalies_caisse/health_retailers_cash_anomaly_v2_executed.ipynb', (3, 5, 8, 11, 15, 18, 21, 23, 29), tmp,
+                [(r"Path(r'C:\Users\firas\Downloads\Healthcare\Healthcare')", f'Path({str(data)!r})'), ("/ 'fichiers'", "/ 'original'")])
+    train, holdout, iso, prep, num = g['train'], g['holdout'], g['iso'], g['preprocessor'], g['num_cols']
+    assert (int(holdout['flagged_for_review'].sum()), len(holdout)) == (35, 1942), 'not the alerts of the notebook'
+    scaler = prep.named_transformers_['num'].named_steps['scaler']
+    columns = list(g['names'])
+
+    # Only the two busy tills: the others have at most 40 operations. Their names are people's names, so they are numbered.
+    tills = {}
+    for number, name in enumerate(sorted(train['cashier'].value_counts().index[:2]), 1):
+        amount = train.loc[train['cashier'] == name, 'amount']
+        tills[str(number)] = (name, {'column': columns.index(f'cat__cashier_{name}'), 'median': round(float(amount.median()), 2),
+                                     'mean': round(float(amount.mean()), 2), 'std': round(float(amount.std()), 2)})
+
+    # Average path still to go in a leaf of n operations, same formula as scikit-learn.
+    def rest(n):
+        return 0 if n <= 1 else 1 if n == 2 else 2 * (np.log(n - 1) + np.euler_gamma) - 2 * (n - 1) / n
+
+    trees = []
+    for estimator in iso.estimators_:
+        t, depth = estimator.tree_, np.zeros(estimator.tree_.node_count)
+        for i in np.flatnonzero(t.feature >= 0):
+            assert t.children_left[i] == i + 1
+            depth[[t.children_left[i], t.children_right[i]]] = depth[i] + 1
+        leaf = t.feature < 0
+        # One node = column, threshold, right child; the left child is the next node. A leaf = -1, path length, 0.
+        value = np.where(leaf, depth + [rest(n) for n in t.n_node_samples], t.threshold)
+        trees.append([np.where(leaf, -1, t.feature).tolist(), [round(float(v), 6) for v in value],
+                      np.where(leaf, 0, t.children_right).tolist()])
+
+    rng = np.random.default_rng(1)
+    low, high = train[num].quantile(0.001), train[num].quantile(0.999)
+    sample = pd.DataFrame({c: rng.uniform(low[c], high[c], 24) for c in num})
+    keys = [str(1 + i % 2) for i in range(24)]
+    sample['cashier'] = [tills[k][0] for k in keys]
+    scores = iso.decision_function(prep.transform(sample))
+    samples = [{'features': dict(zip(num, floats(row))), 'till': k, 'score': round(float(s), 6)}
+               for row, k, s in zip(sample[num].to_numpy(), keys, scores)]
+    return {
+        'features': num, 'mean': floats(scaler.mean_), 'scale': floats(scaler.scale_),
+        'usual': {c: round(float(train[c].median()), 6) for c in num},
+        'tills': {k: v for k, (_, v) in tills.items()},
+        'offset': round(float(iso.offset_), 8), 'path': round(float(rest(iso.max_samples_)), 8),
+        'percentiles': floats(np.percentile(iso.decision_function(g['X_train']), range(101))),
+        'alerts': round(35 / 1942, 4),
+    }, trees, samples
+
+
 def write(path, data):
     (SITE / path).write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf8')
 
 
 d, d_samples = demand()
 s, s_samples = segments()
-write('server/models.json', {'demand': d, 'segments': s})
-write('server/models.samples.json', {'demand': d_samples, 'segments': s_samples})
+c, trees, c_samples = cash()
+write('server/models.json', {'demand': d, 'segments': s, 'cash': c})
+write('server/models.samples.json', {'demand': d_samples, 'segments': s_samples, 'cash': c_samples})
+(SITE / 'server/cash-forest.json').write_text('[\n' + ',\n'.join(json.dumps(t, separators=(',', ':')) for t in trees) + '\n]\n', encoding='utf8')
 order = (10, 11, 12, 1, 2, 3, 4)
 keep = ('w_temp_mean', 'w_rain_mm', 'w_sunshine_h', 'e_flu', 'e_diarrhoea')
 write('src/months.json', [{'month': m, **{k: d['months'][m][k] for k in keep}} for m in order])
-print('forecast accuracy', d['accuracy'], 'naive', d['naive'], '|', len(s['segments']), 'segments')
+print('forecast accuracy', d['accuracy'], 'naive', d['naive'], '|', len(s['segments']), 'segments |', len(trees), 'trees')
 print({k: v for k, v in d['limits'].items()})

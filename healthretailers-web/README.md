@@ -17,7 +17,11 @@ Sans réglages, le site fonctionne et l'espace rapport indique ce qui manque.
 
 1. Publier le rapport depuis Power BI Desktop, sur un poste où les données sont chargées.
 2. Dans app.powerbi.com, ouvrir le rapport, puis Fichier > Incorporer le rapport > Site web ou portail. Ne pas choisir « Publier sur le web ».
-3. Copier le lien, ou l'adresse de la page du rapport, dans `.env` (`POWERBI_EMBED_URL=...`) et redémarrer le serveur.
+3. Copier le lien, ou l'adresse de la page du rapport, dans `.env` (`POWERBI_EMBED_URL=...`), et y mettre un `SESSION_SECRET` (commande dans `.env.example`).
+4. Créer un compte par personne : `npm run compte -- <identifiant> <rôle>`. Le mot de passe est généré et affiché une seule fois ; seule son empreinte est gardée dans `access.json`. Relancer la commande pour changer le rôle ou le mot de passe.
+5. Redémarrer le serveur.
+
+Le compte du site choisit les pages proposées. **Il ne filtre pas les données** : c'est le compte Microsoft ouvert dans Power BI qui compte. Pour que chaque personne ne voie que ses données, l'ajouter au rôle correspondant dans Power BI (modèle sémantique > Sécurité) et lui donner un accès en lecture seule.
 
 Chaque visiteur se connecte à Power BI dans la page. Il lui faut un accès au rapport et une licence Pro ou PPU, sauf si le rapport est sur une capacité Premium ou Fabric F64. Microsoft demande un site en HTTPS. Le menu du site ouvre la bonne page, mais ne suit pas la navigation faite dans le rapport. Les rôles RLS ne s'appliquent pas au propriétaire du rapport ni aux membres qui peuvent le modifier.
 
@@ -41,22 +45,22 @@ Mode « app owns data » avec `powerbi-client` : les visiteurs se connectent ave
 
 Le visiteur choisit une situation, `POST /api/predictions/:model` répond avec la prédiction.
 
-- **Reliés** : prévision de la demande (Ridge) et segmentation des clients (K-Means).
-- **En attente** : ventes à contrôler et opérations de caisse. Les réglages sont affichés désactivés, sans prédiction.
+- **Reliés** : prévision de la demande (Ridge), segmentation des clients (K-Means) et opérations de caisse à vérifier (Isolation Forest).
+- **En attente** : ventes à contrôler. Les réglages sont affichés désactivés, sans prédiction.
 
-`python ml/export_models.py` relance les cellules des notebooks (`1_KMeans_clients`, `2_Prevision_demande`), vérifie leurs scores,
-puis écrit `server/models.json`, `server/models.samples.json` et `src/months.json`. `npm test` contrôle que le site calcule comme Python.
-Ces fichiers contiennent des paramètres et des moyennes par segment, aucune vente ni aucun client.
+`python ml/export_models.py` relance les cellules des notebooks (`1_KMeans_clients`, `2_Prevision_demande`, `4_Anomalies_caisse`), vérifie leurs scores,
+puis écrit `server/models.json`, `server/cash-forest.json`, `server/models.samples.json` et `src/months.json`. `npm test` contrôle que le site calcule comme Python.
+Ces fichiers contiennent des paramètres et des moyennes par segment et par caisse, aucune vente ni aucun client. Les caisses portent le prénom des caissiers : elles sont numérotées.
 
 Pour relier un modèle : l'exporter dans ce script, l'ajouter à `PREDICTORS` (`server/models.js`), puis à `LIVE` (`src/Lab.jsx`).
 
 ## Qui voit quoi
 
-`access.json` est la liste des personnes autorisées. Un compte absent n'obtient aucun jeton.
+`access.json` est la liste des personnes autorisées. Un compte absent n'obtient ni page, ni lien, ni jeton.
 
 - `role` : `Admin`, `Direction`, `Commercial`, `Client`, `Stock`, `Achats` ou `Finance`. Il choisit les pages proposées par le site.
 
-Le filtrage des données est fait par Power BI : chaque `role` correspond à l'un des 6 rôles décideurs du modèle (`server/powerbi.js`), et `Admin` aux six réunis. Aucune adresse n'est enregistrée dans le rapport.
+Le filtrage des données est fait par Power BI. Avec le SDK, chaque `role` correspond à l'un des 6 rôles décideurs du modèle (`server/powerbi.js`), et `Admin` aux six réunis. Aucune adresse n'est enregistrée dans le rapport.
 
 Si le menu du rapport ou ses pages changent, mettre à jour `shared/pages.js`.
 

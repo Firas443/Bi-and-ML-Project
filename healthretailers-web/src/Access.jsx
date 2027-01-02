@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { MENUS, ROLES } from '../shared/pages.js';
 import Motion from './Motion.jsx';
 
-const AUDIENCE = {
+export const AUDIENCE = {
   Direction: 'Direction générale',
   Commercial: 'Responsable commercial',
   Client: 'Responsable relation client',

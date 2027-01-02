@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { MENUS, PAGES } from '../shared/pages.js';
+import { AUDIENCE } from './Access.jsx';
 import { Link } from './App.jsx';
 import Brand from './Brand.jsx';
 import Pill from './Pill.jsx';
@@ -7,6 +8,7 @@ import { reducedMotion } from './scenes.js';
 import Goal from './Goal.jsx';
 import Report from './Report.jsx';
 import SecureReport from './SecureReport.jsx';
+import SignIn from './SignIn.jsx';
 
 export default function Workspace({ slug, navigate }) {
   const [session, setSession] = useState(null);
@@ -24,7 +26,9 @@ export default function Workspace({ slug, navigate }) {
   useEffect(load, [load]);
 
   const pages = PAGES.filter((p) => session?.pages.includes(p.slug));
-  const page = pages.find((p) => p.slug === slug) ?? pages[0];
+  // A real page outside the visitor's role is refused in words, not swapped for another one.
+  const denied = pages.length > 0 && !pages.some((p) => p.slug === slug) && PAGES.find((p) => p.slug === slug);
+  const page = denied ? undefined : (pages.find((p) => p.slug === slug) ?? pages[0]);
   const menus = [...new Set(pages.map((p) => p.menu))];
   const siblings = pages.filter((p) => p.menu === page?.menu);
   const signedIn = Boolean(session?.user) && problem !== 'signed_out';
@@ -43,7 +47,7 @@ export default function Workspace({ slug, navigate }) {
   );
 
   const pointAt = (target) => ({ onPointerEnter: () => setNext(target.name), onFocus: () => setNext(target.name) });
-  const notice = noticeFor({ session, problem, signedIn, page, slug, retry: load });
+  const notice = noticeFor({ session, problem, signedIn, page, denied, home: pages[0], navigate, slug, retry: load });
   const busy = !notice && !report;
 
   return (
@@ -58,7 +62,7 @@ export default function Workspace({ slug, navigate }) {
               key={menu}
               to={`/rapport/${pages.find((p) => p.menu === menu).slug}`}
               navigate={navigate}
-              aria-current={menu === page.menu ? 'true' : undefined}
+              aria-current={menu === page?.menu ? 'true' : undefined}
               {...pointAt(pages.find((p) => p.menu === menu))}
             >
               {menu}
@@ -67,7 +71,10 @@ export default function Workspace({ slug, navigate }) {
         </nav>
         {signedIn && (
           <form method="post" action="/auth/logout" className="account">
-            <span>{session.user.name}</span>
+            <span>
+              {session.user.name}
+              {session.user.role && <small>{AUDIENCE[session.user.role] ?? 'Administrateur'}</small>}
+            </span>
             <button type="submit">Se déconnecter</button>
           </form>
         )}
@@ -76,7 +83,7 @@ export default function Workspace({ slug, navigate }) {
       <main>
         <div className="heading">
           <div>
-            <h1>{page?.title ?? 'Rapport'}</h1>
+            <h1>{(page ?? denied)?.title ?? 'Rapport'}</h1>
             <p>{page?.question}</p>
           </div>
           {siblings.length > 1 && (
@@ -118,7 +125,7 @@ export default function Workspace({ slug, navigate }) {
   );
 }
 
-function noticeFor({ session, problem, signedIn, page, slug, retry }) {
+function noticeFor({ session, problem, signedIn, page, denied, home, navigate, slug, retry }) {
   if (problem === 'offline' || problem === 'powerbi_unavailable') {
     return (
       <>
@@ -157,7 +164,15 @@ function noticeFor({ session, problem, signedIn, page, slug, retry }) {
       </>
     );
   }
-  if (session.embedUrl) return null; // Power BI shows its own sign-in
+  if (!signedIn && session.signIn === 'password') {
+    return (
+      <>
+        <h2>Connectez-vous pour ouvrir le rapport</h2>
+        <p>Vous verrez les pages prévues pour votre rôle. Power BI peut ensuite demander votre compte Microsoft.</p>
+        <SignIn onDone={retry} />
+      </>
+    );
+  }
   if (!signedIn) {
     const failed = new URLSearchParams(location.search).has('connexion');
     return (
@@ -167,6 +182,17 @@ function noticeFor({ session, problem, signedIn, page, slug, retry }) {
         <a className="button" href={`/auth/login?page=${encodeURIComponent(slug)}`}>
           Se connecter avec Microsoft
         </a>
+      </>
+    );
+  }
+  if (denied) {
+    return (
+      <>
+        <h2>Cette page n’est pas prévue pour votre rôle</h2>
+        <p>Elle fait partie du domaine {denied.menu}. Pour y accéder, adressez-vous à l’administrateur du site.</p>
+        <Link to={`/rapport/${home.slug}`} navigate={navigate} className="button">
+          Ouvrir {home.title}
+        </Link>
       </>
     );
   }

@@ -154,7 +154,7 @@ export default function Home({ navigate, paused }) {
         </Tile>
         <Tile name="t-keys" art="waves" icon="star" title="Points clés">
           <ul>
-            {['Rapport Power BI natif', 'Machine learning intégré', 'Une vue par décideur', 'Connexion Microsoft'].map((key) => (
+            {['Rapport Power BI natif', 'Machine learning intégré', 'Une vue par décideur', 'Accès selon le rôle'].map((key) => (
               <li key={key}>
                 <Icon name="check" />
                 {key}

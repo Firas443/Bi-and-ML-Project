@@ -102,8 +102,7 @@ export default function Landing({ navigate }) {
               <div>
                 <h2>Un accès par rôle</h2>
                 <p>
-                  Vous vous connectez avec votre compte Microsoft. Power BI filtre les données selon votre rôle, et rien
-                  n’est consultable sans connexion.
+                  Connectez-vous : le site ouvre les pages de votre rôle, et rien n’est consultable sans connexion.
                 </p>
               </div>
               <Link to="/rapport" navigate={navigate} className="button">

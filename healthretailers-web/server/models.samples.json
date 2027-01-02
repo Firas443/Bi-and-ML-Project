@@ -734,5 +734,439 @@
    },
    "segment": "Particuliers occasionnels"
   }
+ ],
+ "cash": [
+  {
+   "features": {
+    "amount_log_signed": 0.58293517,
+    "gap_vs_register_median": 896.9306157,
+    "amount_z_vs_user": -2.27249447,
+    "hour": 16.99960138,
+    "weekday": 0.52960618,
+    "month": 7.4517016,
+    "is_saturday": 0.50606492,
+    "minutes_since_previous_on_register": 2065.93193028,
+    "ops_last_60min_register": 9.15301788,
+    "user_ops_today_before": 5.53243541,
+    "user_past_cancel_rate": 0.00745825,
+    "is_walk_in_customer": 0.82622335
+   },
+   "till": "1",
+   "score": -0.057943
+  },
+  {
+   "features": {
+    "amount_log_signed": 6.44672628,
+    "gap_vs_register_median": 543.05910896,
+    "amount_z_vs_user": 7.45380849,
+    "hour": 8.03162123,
+    "weekday": 3.16579973,
+    "month": 10.23653064,
+    "is_saturday": 0.78508529,
+    "minutes_since_previous_on_register": 10146.92099721,
+    "ops_last_60min_register": 19.19926577,
+    "user_ops_today_before": 30.49145304,
+    "user_past_cancel_rate": 0.02275037,
+    "is_walk_in_customer": 0.06184694
+   },
+   "till": "2",
+   "score": -0.129316
+  },
+  {
+   "features": {
+    "amount_log_signed": -4.33199063,
+    "gap_vs_register_median": 268.82219036,
+    "amount_z_vs_user": 5.47960411,
+    "hour": 11.20053918,
+    "weekday": 1.90212135,
+    "month": 8.99120971,
+    "is_saturday": 0.29500644,
+    "minutes_since_previous_on_register": 7786.1996608,
+    "ops_last_60min_register": 0.66836408,
+    "user_ops_today_before": 110.13359815,
+    "user_past_cancel_rate": 0.00590993,
+    "is_walk_in_customer": 0.09299199
+   },
+   "till": "1",
+   "score": -0.111928
+  },
+  {
+   "features": {
+    "amount_log_signed": 6.42247329,
+    "gap_vs_register_median": -126.08615658,
+    "amount_z_vs_user": 6.98277638,
+    "hour": 0.46532287,
+    "weekday": 3.62646969,
+    "month": 5.0150799,
+    "is_saturday": 0.76877176,
+    "minutes_since_previous_on_register": 3694.25186509,
+    "ops_last_60min_register": 11.27577165,
+    "user_ops_today_before": 93.13668271,
+    "user_past_cancel_rate": 0.03785949,
+    "is_walk_in_customer": 0.96318172
+   },
+   "till": "2",
+   "score": -0.119637
+  },
+  {
+   "features": {
+    "amount_log_signed": -2.09054435,
+    "gap_vs_register_median": -299.74350546,
+    "amount_z_vs_user": -1.63980087,
+    "hour": 12.79573786,
+    "weekday": 3.26933006,
+    "month": 5.9323594,
+    "is_saturday": 0.52562952,
+    "minutes_since_previous_on_register": 6586.98968752,
+    "ops_last_60min_register": 9.38412193,
+    "user_ops_today_before": 25.88188953,
+    "user_past_cancel_rate": 0.01644179,
+    "is_walk_in_customer": 0.75336542
+   },
+   "till": "1",
+   "score": -0.053894
+  },
+  {
+   "features": {
+    "amount_log_signed": -0.60007316,
+    "gap_vs_register_median": 909.28305056,
+    "amount_z_vs_user": 7.20384616,
+    "hour": 17.46268377,
+    "weekday": 2.15613374,
+    "month": 5.04469527,
+    "is_saturday": 0.14904802,
+    "minutes_since_previous_on_register": 3911.87577553,
+    "ops_last_60min_register": 12.03943961,
+    "user_ops_today_before": 155.40544971,
+    "user_past_cancel_rate": 0.01669284,
+    "is_walk_in_customer": 0.3378542
+   },
+   "till": "2",
+   "score": -0.108219
+  },
+  {
+   "features": {
+    "amount_log_signed": 4.80564917,
+    "gap_vs_register_median": 231.23660264,
+    "amount_z_vs_user": -1.64403386,
+    "hour": 15.70968126,
+    "weekday": 4.33660253,
+    "month": 2.2070813,
+    "is_saturday": 0.96496774,
+    "minutes_since_previous_on_register": 3917.12670514,
+    "ops_last_60min_register": 3.22063564,
+    "user_ops_today_before": 25.19606956,
+    "user_past_cancel_rate": 0.01820768,
+    "is_walk_in_customer": 0.13217884
+   },
+   "till": "1",
+   "score": -0.076603
+  },
+  {
+   "features": {
+    "amount_log_signed": -0.78892784,
+    "gap_vs_register_median": -366.65283694,
+    "amount_z_vs_user": -3.23352554,
+    "hour": 16.82488507,
+    "weekday": 3.16067559,
+    "month": 3.23565698,
+    "is_saturday": 0.40163622,
+    "minutes_since_previous_on_register": 5172.99226667,
+    "ops_last_60min_register": 5.61518327,
+    "user_ops_today_before": 83.29986127,
+    "user_past_cancel_rate": 0.00617066,
+    "is_walk_in_customer": 0.38673057
+   },
+   "till": "2",
+   "score": -0.060707
+  },
+  {
+   "features": {
+    "amount_log_signed": 1.08787417,
+    "gap_vs_register_median": 391.72012586,
+    "amount_z_vs_user": 7.9693012,
+    "hour": 12.54675223,
+    "weekday": 4.05137176,
+    "month": 4.12187138,
+    "is_saturday": 0.29523426,
+    "minutes_since_previous_on_register": 171.7080596,
+    "ops_last_60min_register": 14.18393393,
+    "user_ops_today_before": 23.50645331,
+    "user_past_cancel_rate": 0.04679004,
+    "is_walk_in_customer": 0.33919489
+   },
+   "till": "1",
+   "score": -0.069199
+  },
+  {
+   "features": {
+    "amount_log_signed": -5.89071246,
+    "gap_vs_register_median": 620.58572058,
+    "amount_z_vs_user": 8.05699981,
+    "hour": 4.66549308,
+    "weekday": 1.70897362,
+    "month": 4.45547285,
+    "is_saturday": 0.84699837,
+    "minutes_since_previous_on_register": 5067.93749748,
+    "ops_last_60min_register": 9.7857414,
+    "user_ops_today_before": 117.10089108,
+    "user_past_cancel_rate": 0.04108944,
+    "is_walk_in_customer": 0.8744412
+   },
+   "till": "2",
+   "score": -0.143368
+  },
+  {
+   "features": {
+    "amount_log_signed": 3.81388009,
+    "gap_vs_register_median": 376.05372452,
+    "amount_z_vs_user": 8.27787238,
+    "hour": 14.60182298,
+    "weekday": 2.71834645,
+    "month": 4.44352645,
+    "is_saturday": 0.12446033,
+    "minutes_since_previous_on_register": 9976.26369025,
+    "ops_last_60min_register": 19.978236,
+    "user_ops_today_before": 45.10423117,
+    "user_past_cancel_rate": 0.0383005,
+    "is_walk_in_customer": 0.41875302
+   },
+   "till": "1",
+   "score": -0.099749
+  },
+  {
+   "features": {
+    "amount_log_signed": 0.93480494,
+    "gap_vs_register_median": 830.65906919,
+    "amount_z_vs_user": 2.41885642,
+    "hour": 4.02182011,
+    "weekday": 0.98148443,
+    "month": 7.34369688,
+    "is_saturday": 0.73359046,
+    "minutes_since_previous_on_register": 2931.12499706,
+    "ops_last_60min_register": 15.27122697,
+    "user_ops_today_before": 21.89549356,
+    "user_past_cancel_rate": 0.00214995,
+    "is_walk_in_customer": 0.08204501
+   },
+   "till": "2",
+   "score": -0.117018
+  },
+  {
+   "features": {
+    "amount_log_signed": -1.85125264,
+    "gap_vs_register_median": -480.60167374,
+    "amount_z_vs_user": -0.44618129,
+    "hour": 15.79422186,
+    "weekday": 4.98070595,
+    "month": 11.68858973,
+    "is_saturday": 0.18782474,
+    "minutes_since_previous_on_register": 7682.61820339,
+    "ops_last_60min_register": 21.73492606,
+    "user_ops_today_before": 7.50676342,
+    "user_past_cancel_rate": 0.02712031,
+    "is_walk_in_customer": 0.9268052
+   },
+   "till": "1",
+   "score": -0.058755
+  },
+  {
+   "features": {
+    "amount_log_signed": 4.28063367,
+    "gap_vs_register_median": 249.94206332,
+    "amount_z_vs_user": -4.31171989,
+    "hour": 1.19164053,
+    "weekday": 1.21607732,
+    "month": 9.52130548,
+    "is_saturday": 0.39249178,
+    "minutes_since_previous_on_register": 4546.50673089,
+    "ops_last_60min_register": 18.48185809,
+    "user_ops_today_before": 28.53945386,
+    "user_past_cancel_rate": 0.04327005,
+    "is_walk_in_customer": 0.62231336
+   },
+   "till": "2",
+   "score": -0.073078
+  },
+  {
+   "features": {
+    "amount_log_signed": -2.20599919,
+    "gap_vs_register_median": 146.47990145,
+    "amount_z_vs_user": 4.93564721,
+    "hour": 15.68426845,
+    "weekday": 1.28433734,
+    "month": 9.70247343,
+    "is_saturday": 0.23189988,
+    "minutes_since_previous_on_register": 2148.87430612,
+    "ops_last_60min_register": 15.18761653,
+    "user_ops_today_before": 31.30845532,
+    "user_past_cancel_rate": 0.00987316,
+    "is_walk_in_customer": 0.11670986
+   },
+   "till": "1",
+   "score": -0.068518
+  },
+  {
+   "features": {
+    "amount_log_signed": -0.1967397,
+    "gap_vs_register_median": -446.60394506,
+    "amount_z_vs_user": 6.00989863,
+    "hour": 3.12563806,
+    "weekday": 0.36595036,
+    "month": 9.35195351,
+    "is_saturday": 0.84122799,
+    "minutes_since_previous_on_register": 9292.46503687,
+    "ops_last_60min_register": 7.25826734,
+    "user_ops_today_before": 87.65317438,
+    "user_past_cancel_rate": 0.02435398,
+    "is_walk_in_customer": 0.11317416
+   },
+   "till": "2",
+   "score": -0.122351
+  },
+  {
+   "features": {
+    "amount_log_signed": -4.46724747,
+    "gap_vs_register_median": 418.37010057,
+    "amount_z_vs_user": 7.68465631,
+    "hour": 7.12779293,
+    "weekday": 1.28901559,
+    "month": 7.56686504,
+    "is_saturday": 0.39007455,
+    "minutes_since_previous_on_register": 172.78067444,
+    "ops_last_60min_register": 19.75374317,
+    "user_ops_today_before": 73.62578362,
+    "user_past_cancel_rate": 0.00125251,
+    "is_walk_in_customer": 0.46593324
+   },
+   "till": "1",
+   "score": -0.094953
+  },
+  {
+   "features": {
+    "amount_log_signed": -0.87028782,
+    "gap_vs_register_median": 734.05198909,
+    "amount_z_vs_user": -0.33281079,
+    "hour": 6.01802516,
+    "weekday": 3.81564266,
+    "month": 11.09461483,
+    "is_saturday": 0.97469281,
+    "minutes_since_previous_on_register": 3116.39566532,
+    "ops_last_60min_register": 6.3409886,
+    "user_ops_today_before": 156.26490333,
+    "user_past_cancel_rate": 0.00516927,
+    "is_walk_in_customer": 0.09208897
+   },
+   "till": "2",
+   "score": -0.114639
+  },
+  {
+   "features": {
+    "amount_log_signed": -3.53932344,
+    "gap_vs_register_median": 346.0813657,
+    "amount_z_vs_user": -1.29804457,
+    "hour": 13.13540367,
+    "weekday": 3.48946785,
+    "month": 8.58593171,
+    "is_saturday": 0.62526148,
+    "minutes_since_previous_on_register": 10257.8858688,
+    "ops_last_60min_register": 1.89802762,
+    "user_ops_today_before": 155.75184762,
+    "user_past_cancel_rate": 0.01366887,
+    "is_walk_in_customer": 0.63175219
+   },
+   "till": "1",
+   "score": -0.099218
+  },
+  {
+   "features": {
+    "amount_log_signed": -2.75250516,
+    "gap_vs_register_median": -151.17544932,
+    "amount_z_vs_user": 4.84312684,
+    "hour": 3.39286569,
+    "weekday": 0.64336606,
+    "month": 6.50392074,
+    "is_saturday": 0.69362283,
+    "minutes_since_previous_on_register": 2691.69394284,
+    "ops_last_60min_register": 24.2988505,
+    "user_ops_today_before": 130.02500089,
+    "user_past_cancel_rate": 0.02618482,
+    "is_walk_in_customer": 0.61638379
+   },
+   "till": "2",
+   "score": -0.132412
+  },
+  {
+   "features": {
+    "amount_log_signed": 3.77179163,
+    "gap_vs_register_median": 715.00196059,
+    "amount_z_vs_user": 7.24280717,
+    "hour": 7.52886708,
+    "weekday": 1.88119251,
+    "month": 1.84792189,
+    "is_saturday": 0.52152512,
+    "minutes_since_previous_on_register": 8717.89405746,
+    "ops_last_60min_register": 13.62772277,
+    "user_ops_today_before": 109.62727902,
+    "user_past_cancel_rate": 0.02925323,
+    "is_walk_in_customer": 0.03208135
+   },
+   "till": "1",
+   "score": -0.138008
+  },
+  {
+   "features": {
+    "amount_log_signed": -2.51060463,
+    "gap_vs_register_median": 221.4172095,
+    "amount_z_vs_user": 9.53957194,
+    "hour": 0.11066731,
+    "weekday": 2.10460697,
+    "month": 6.3729415,
+    "is_saturday": 0.3089682,
+    "minutes_since_previous_on_register": 6219.08673388,
+    "ops_last_60min_register": 19.52999649,
+    "user_ops_today_before": 137.93818938,
+    "user_past_cancel_rate": 0.05585682,
+    "is_walk_in_customer": 0.80742278
+   },
+   "till": "2",
+   "score": -0.13842
+  },
+  {
+   "features": {
+    "amount_log_signed": 0.22693519,
+    "gap_vs_register_median": 223.49830786,
+    "amount_z_vs_user": -2.23480593,
+    "hour": 4.98739954,
+    "weekday": 3.32492123,
+    "month": 3.34114095,
+    "is_saturday": 0.39555642,
+    "minutes_since_previous_on_register": 8276.28436889,
+    "ops_last_60min_register": 13.35546677,
+    "user_ops_today_before": 153.23809347,
+    "user_past_cancel_rate": 0.01999673,
+    "is_walk_in_customer": 0.78679476
+   },
+   "till": "1",
+   "score": -0.104013
+  },
+  {
+   "features": {
+    "amount_log_signed": 6.85142412,
+    "gap_vs_register_median": 585.2490938,
+    "amount_z_vs_user": 2.56803936,
+    "hour": 8.00258747,
+    "weekday": 2.27964482,
+    "month": 2.45965927,
+    "is_saturday": 0.94093419,
+    "minutes_since_previous_on_register": 6472.03211731,
+    "ops_last_60min_register": 15.43382608,
+    "user_ops_today_before": 3.69202759,
+    "user_past_cancel_rate": 0.00135543,
+    "is_walk_in_customer": 0.91530827
+   },
+   "till": "2",
+   "score": -0.105028
+  }
  ]
 }

@@ -10,7 +10,8 @@
     "dev": "node --env-file-if-exists=.env server/index.js",
     "build": "vite build",
     "start": "node --env-file-if-exists=.env server/index.js --production",
-    "test": "node --test"
+    "test": "node --test",
+    "compte": "node server/add-account.js"
   },
   "dependencies": {
     "@azure/msal-node": "^7.2.5",

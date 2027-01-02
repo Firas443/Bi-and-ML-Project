@@ -93,7 +93,7 @@ export const MODELS = [
     title: 'Opérations de caisse à vérifier',
     aim: 'Faire ressortir les opérations de caisse et les annulations qui sortent de l’ordinaire.',
     method: 'Détection d’anomalies non supervisée (Isolation Forest).',
-    reads: 'Montant, heure, caisse, utilisateur et fréquence des annulations.',
+    reads: 'Montant, moment, rythme de la caisse, caissier, type de client et annulations passées.',
     limit: 'Une opération annulée ou atypique n’est pas forcément frauduleuse.',
   },
   {

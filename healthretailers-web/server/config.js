@@ -12,9 +12,9 @@ const REQUIRED = [
 
 export function parseAccess(json) {
   const access = new Map();
-  for (const [email, { role }] of Object.entries(JSON.parse(json))) {
-    if (!Object.hasOwn(ROLES, role)) throw new Error(`access.json: unknown role "${role}"`);
-    access.set(email.toLowerCase(), { role });
+  for (const [email, account] of Object.entries(JSON.parse(json))) {
+    if (!Object.hasOwn(ROLES, account.role)) throw new Error(`access.json: unknown role "${account.role}"`);
+    access.set(email.toLowerCase(), account);
   }
   return access;
 }
@@ -34,15 +34,15 @@ export function parseEmbedUrl(text) {
 
 export function loadConfig(env = process.env, accessFile = new URL('../access.json', import.meta.url)) {
   const baseUrl = (env.BASE_URL || 'http://localhost:3000').replace(/\/$/, '');
-  if (env.POWERBI_EMBED_URL) return { missing: [], baseUrl, embedUrl: parseEmbedUrl(env.POWERBI_EMBED_URL) };
-
-  const missing = REQUIRED.filter((key) => !env[key]);
+  const embedUrl = env.POWERBI_EMBED_URL && parseEmbedUrl(env.POWERBI_EMBED_URL);
+  const missing = (embedUrl ? ['SESSION_SECRET'] : REQUIRED).filter((key) => !env[key]);
   if (env.SESSION_SECRET && env.SESSION_SECRET.length < 32) missing.push('SESSION_SECRET (32 caractères minimum)');
   const hasAccess = existsSync(accessFile);
   if (!hasAccess) missing.push('access.json');
   return {
     missing,
     baseUrl,
+    embedUrl,
     tenantId: env.ENTRA_TENANT_ID,
     clientId: env.ENTRA_CLIENT_ID,
     clientSecret: env.ENTRA_CLIENT_SECRET,

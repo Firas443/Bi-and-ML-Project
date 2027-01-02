@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { predict, scoreDemand, scoreSegments } from './models.js';
+import { predict, scoreCash, scoreDemand, scoreSegments } from './models.js';
 
 const samples = JSON.parse(readFileSync(new URL('./models.samples.json', import.meta.url)));
 
@@ -16,6 +16,7 @@ test('the site predicts the same as the notebook models', () => {
     assert.ok(Math.abs(scoreDemand(features, group).units - units) < 1e-3 * (1 + units), group);
   }
   for (const { features, segment } of samples.segments) assert.equal(scoreSegments(features)[0].name, segment);
+  for (const { features, till, score } of samples.cash) assert.ok(Math.abs(scoreCash(features, till) - score) < 1e-5, `${score}`);
 });
 
 test('a sales peak is expected to come back down, and a small laboratory is recognised', () => {
@@ -24,6 +25,16 @@ test('a sales peak is expected to come back down, and a small laboratory is reco
   assert.ok(peak.units / 900 < flat.units / 410);
   assert.ok(peak.effects.sales < flat.effects.sales);
   assert.equal(predict('segments', customer).segments[0].name, 'Petits laboratoires');
+});
+
+test('an ordinary cash operation passes, a large one at night is to be checked', () => {
+  const usual = { till: '1', amount: 45, hour: 11, weekday: 1, month: 1, minutes: 5, recent: 6, today: 18, cancels: 1, walkIn: 1 };
+  const plain = predict('caisse', usual);
+  const odd = predict('caisse', { ...usual, amount: 2000, hour: 0, minutes: 480, recent: 0, today: 0 });
+  assert.ok(!plain.check && plain.place < plain.limit);
+  assert.ok(odd.check && odd.place > odd.limit && odd.rank >= 97 && odd.effects.amount > 0 && odd.effects.moment > 0);
+  assert.equal(predict('caisse', { ...usual, till: '3' }), null);
+  assert.ok(Number.isFinite(predict('caisse', { ...usual, amount: -1e9 }).place));
 });
 
 test('wrong input gets no prediction, extreme input a finite one', () => {

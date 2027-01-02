@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 
 /** Parameters of the notebooks' fitted models, written by ml/export_models.py. */
 export const MODELS = JSON.parse(readFileSync(new URL('./models.json', import.meta.url)));
-const { demand, segments } = MODELS;
+const { demand, segments, cash } = MODELS;
+const FOREST = JSON.parse(readFileSync(new URL('./cash-forest.json', import.meta.url)));
 
 const clamp = (x, [low, high]) => Math.min(high, Math.max(low, x));
 
@@ -24,6 +25,19 @@ export function scoreSegments(features) {
   return segments.segments
     .map(({ name, action, center }) => ({ name, action, distance: Math.hypot(...center.map((c, i) => c - point[i])) }))
     .sort((a, b) => a.distance - b.distance);
+}
+
+/** Isolation Forest: an operation isolated in few steps is unusual. Below 0, the notebook asks for a check. */
+export function scoreCash(features, till) {
+  const point = cash.features.map((name, i) => (features[name] - cash.mean[i]) / cash.scale[i]);
+  point[cash.tills[till].column] = 1;
+  let path = 0;
+  for (const [column, value, right] of FOREST) {
+    let node = 0;
+    while (column[node] >= 0) node = (point[column[node]] ?? 0) <= value[node] ? node + 1 : right[node];
+    path += value[node];
+  }
+  return -(2 ** (-path / (FOREST.length * cash.path))) - cash.offset;
 }
 
 const FACTORS = {
@@ -79,6 +93,53 @@ function predictSegment({ type, recency, tenure, orders, basket, products, disco
   return { segments: ranked.map(({ name, action, distance }) => ({ name, action, closeness: ranked[0].distance / distance || 1 })) };
 }
 
+const CASH_FACTORS = {
+  amount: ['amount_log_signed', 'gap_vs_register_median', 'amount_z_vs_user'],
+  moment: ['hour', 'weekday', 'month', 'is_saturday'],
+  pace: ['minutes_since_previous_on_register', 'ops_last_60min_register', 'user_ops_today_before'],
+  cancels: ['user_past_cancel_rate'],
+  customer: ['is_walk_in_customer'],
+};
+
+function predictCash({ till, amount, hour, weekday, month, minutes, recent, today, cancels, walkIn }) {
+  const { median, mean, std } = cash.tills[till];
+  const amounts = (value) => ({
+    amount_log_signed: Math.sign(value) * Math.log1p(Math.abs(value)),
+    gap_vs_register_median: value - median,
+    amount_z_vs_user: (value - mean) / std,
+  });
+  const lastHour = minutes > 60 ? 0 : Math.max(1, recent);
+  const features = {
+    ...amounts(amount),
+    hour,
+    weekday,
+    month,
+    is_saturday: Number(weekday === 5),
+    minutes_since_previous_on_register: minutes,
+    ops_last_60min_register: lastHour,
+    user_ops_today_before: Math.max(today, lastHour),
+    user_past_cancel_rate: cancels / 100,
+    is_walk_in_customer: walkIn,
+  };
+  const score = scoreCash(features, till);
+  // What each group adds: the score once its values are brought back to the usual ones, minus the score.
+  const usual = { ...cash.usual, ...amounts(median) };
+  const effects = Object.entries(CASH_FACTORS).map(([name, columns]) => [
+    name,
+    scoreCash({ ...features, ...Object.fromEntries(columns.map((c) => [c, usual[c]])) }, till) - score,
+  ]);
+  const [low, high] = [cash.percentiles[0], cash.percentiles[100]];
+  const place = (value) => clamp((high - value) / (high - low), [0, 1]);
+  return {
+    check: score < 0,
+    rank: clamp(cash.percentiles.filter((p) => p > score).length - 1, [0, 99]),
+    place: place(score),
+    limit: place(0),
+    effects: Object.fromEntries(effects),
+    alerts: cash.alerts,
+  };
+}
+
 // A list holds the accepted values; a number is brought back inside its range.
 const units = { range: [0, 2000] };
 const PREDICTORS = {
@@ -108,6 +169,21 @@ const PREDICTORS = {
       products: { range: [1, 1300] },
       discount: { range: [0, 25] },
       margin: { range: [3, 56] },
+    },
+  },
+  caisse: {
+    predict: predictCash,
+    fields: {
+      till: Object.keys(cash.tills),
+      amount: { range: [-5000, 5000] },
+      hour: { range: [0, 23] },
+      weekday: [0, 1, 2, 3, 4, 5],
+      month: [10, 11, 12, 1, 2, 3],
+      minutes: { range: [0, 2880] },
+      recent: { range: [0, 28] },
+      today: { range: [0, 170] },
+      cancels: { range: [0, 5] },
+      walkIn: [0, 1],
     },
   },
 };

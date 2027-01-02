@@ -226,7 +226,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .choices { display: flex; flex-wrap: wrap; gap: 0.45rem; min-width: 0; padding: 0; border: 0; }
 .choices legend { margin-bottom: 0.45rem; padding: 0; }
 .choices button { padding: 0.4rem 0.85rem; border: 1px solid #8fae9f; border-radius: 8px; background: none; transition: background 0.2s, color 0.2s; }
-.choices button:hover { background: #e4f1ea; }
+.choices button:not([aria-pressed='true']):hover { background: #e4f1ea; }
 .choices [aria-pressed='true'] { border-color: #0a5236; background: #0a5236; color: #fff; }
 .sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.3rem 2rem; align-items: end; }
 .slider { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.35rem 0.75rem; align-items: end; }
@@ -264,6 +264,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .effects > div::before, .effects > div::after { content: ''; position: absolute; top: 50%; left: calc(9rem + (100% - 13rem) / 2); }
 .effects > div::before { width: calc((100% - 13rem) / 2); height: 8px; margin-top: -4px; border-radius: 2px; background: var(--line); transform: scaleX(var(--by)); transform-origin: 0 50%; transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .effects > div::after { width: 1px; height: 100%; margin-top: -0.9rem; background: #5f8c79; }
+/* Same bars, with words instead of figures on the right */
+.sway > div { --label: 10.5rem; --value: 8rem; grid-template-columns: var(--label) minmax(0, 1fr); }
+.sway > div::before, .sway > div::after { left: calc(var(--label) + (100% - var(--label) - var(--value)) / 2); }
+.sway > div::before { width: calc((100% - var(--label) - var(--value)) / 2); }
+@media (max-width: 600px) {
+  /* No room beside the words: the bar goes under them */
+  .sway > div { --label: 0rem; --value: 0rem; grid-template-columns: minmax(0, 1fr) auto; padding-bottom: 1.1rem; }
+  .sway > div::before, .sway > div::after { top: calc(100% - 0.5rem); }
+  .sway > div::after { height: 14px; margin-top: -7px; }
+}
+.gauge { position: relative; display: flex; justify-content: space-between; margin-top: 1.6rem; padding-top: 1.5rem; font-size: 0.95rem; }
+.gauge::before { content: ''; position: absolute; top: 0.4rem; left: 0; width: 100%; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #3c6a57 calc(var(--limit) * 100% - 1px), var(--mint) 0 calc(var(--limit) * 100% + 1px), var(--line) 0); }
+.gauge i { position: absolute; top: 0.4rem; left: 0; width: 100%; height: 8px; transform: translateX(calc(var(--at) * 100%)); transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.gauge i::before { content: ''; position: absolute; top: -6px; left: -10px; box-sizing: border-box; width: 20px; height: 20px; border: 4px solid #fff; border-radius: 50%; background: var(--night); transition: background 0.3s; }
+.gauge.on i::before { background: var(--line); }
 .near { display: grid; gap: 0.75rem; padding: 0; list-style: none; }
 .near li { position: relative; padding-bottom: 0.55rem; }
 .near li::before, .near li::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 5px; border-radius: 3px; background: rgb(255 255 255 / 0.08); }
@@ -346,6 +361,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .menus a:hover { color: #fff; }
 .menus a[aria-current] { border-color: var(--line); background: linear-gradient(#148051, #0a5236); color: #fff; }
 .account { display: flex; align-items: center; gap: 1rem; margin-left: auto; white-space: nowrap; }
+.account small { display: block; font-size: 0.8rem; color: #b9cfc5; }
 .account button { padding: 0.4rem 0; border: 0; background: none; color: #b9cfc5; }
 .account button:hover { color: #fff; }
 
@@ -379,6 +395,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .notice > * { max-width: 34rem; }
 .notice h2 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); }
 .notice p { color: var(--soft); }
+.sign-in { display: grid; justify-items: start; gap: 0.9rem; width: min(100%, 24rem); }
+.sign-in label { display: grid; gap: 0.35rem; width: 100%; font-weight: 600; }
+.sign-in input { width: 100%; padding: 0.6rem 0.8rem; border: 1px solid #8fae9f; border-radius: 8px; background: #fff; font: inherit; color: inherit; }
+.sign-in [role='alert']:empty { display: none; }
+.notice .sign-in [role='alert'] { color: #a3261b; }
 .notice ul { padding-left: 1.2rem; columns: 2; column-gap: 2.5rem; }
 .notice li::marker { color: var(--line); }
 .notice code { font: inherit; font-size: 0.95rem; font-weight: 580; }

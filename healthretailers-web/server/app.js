@@ -3,6 +3,7 @@ import express from 'express';
 import helmet from 'helmet';
 import { PAGES, pagesFor } from '../shared/pages.js';
 import { predict } from './models.js';
+import { checkPassword } from './passwords.js';
 import { getEmbed } from './powerbi.js';
 
 const SESSION_MS = 8 * 60 * 60 * 1000;
@@ -52,15 +53,6 @@ export function createApp({ config, msal, pkce, production = false, embed = getE
     return app;
   }
 
-  // Secure embed: Power BI does the sign-in and the access control, this server holds no token.
-  if (config.embedUrl) {
-    app.get('/api/session', (req, res) =>
-      res.json({ configured: true, embedUrl: config.embedUrl, pages: PAGES.map((p) => p.slug) }),
-    );
-    app.use(['/api', '/auth'], (req, res) => res.status(404).json({ error: 'not_found' }));
-    return app;
-  }
-
   app.use(
     ['/api', '/auth'],
     cookieSession({ name: 'hr', keys: [config.sessionSecret], maxAge: SESSION_MS, httpOnly: true, sameSite: 'lax', secure: https }),
@@ -72,8 +64,33 @@ export function createApp({ config, msal, pkce, production = false, embed = getE
   app.get('/api/session', (req, res) => {
     const user = currentUser(req);
     const access = user && config.access.get(user.email);
-    res.json({ configured: true, user: user && { name: user.name }, pages: access ? pagesFor(access.role) : [] });
+    res.json({
+      configured: true,
+      signIn: config.embedUrl ? 'password' : 'microsoft',
+      user: user && { name: user.name, role: access?.role },
+      pages: access ? pagesFor(access.role) : [],
+      embedUrl: access && config.embedUrl,
+    });
   });
+
+  app.post('/auth/logout', (req, res) => {
+    req.session = null;
+    res.redirect(303, '/');
+  });
+
+  // Secure embed: the site account decides the pages; Power BI still asks for its own sign-in and filters the data.
+  if (config.embedUrl) {
+    app.post('/auth/login', express.json({ limit: '2kb' }), async (req, res) => {
+      const { name, password } = req.body ?? {};
+      if (typeof name !== 'string' || typeof password !== 'string') return res.status(400).json({ error: 'bad_input' });
+      const email = name.trim().toLowerCase();
+      if (!(await checkPassword(password, config.access.get(email)?.password))) return res.status(401).json({ error: 'bad_login' });
+      req.session = { user: { email, name: email, exp: Date.now() + SESSION_MS } };
+      res.status(204).end();
+    });
+    app.use(['/api', '/auth'], (req, res) => res.status(404).json({ error: 'not_found' }));
+    return app;
+  }
 
   app.get('/api/embed', async (req, res) => {
     const user = currentUser(req);
@@ -121,11 +138,6 @@ export function createApp({ config, msal, pkce, production = false, embed = getE
       console.error('Sign-in failed:', error.message);
       res.redirect('/rapport?connexion=echec');
     }
-  });
-
-  app.post('/auth/logout', (req, res) => {
-    req.session = null;
-    res.redirect(303, '/');
   });
 
   app.use(['/api', '/auth'], (req, res) => res.status(404).json({ error: 'not_found' }));

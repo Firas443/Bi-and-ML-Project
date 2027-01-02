@@ -274,10 +274,109 @@ function Customer({ beat }) {
   );
 }
 
+const AMOUNTS = [-2000, -500, -200, -100, -50, -20, 5, 10, 20, 45, 70, 100, 150, 200, 300, 500, 1000, 2000, 5000];
+const GAPS = [0, 1, 2, 5, 10, 20, 40, 60, 120, 240, 480, 900, 1440, 2880];
+const USUAL = { till: '1', amount: 45, hour: 11, weekday: 1, month: 1, minutes: 5, recent: 6, today: 18, cancels: 1, walkIn: 1 };
+const OPERATIONS = {
+  'Vente courante': USUAL,
+  'Gros montant': { ...USUAL, amount: 2000 },
+  'Remboursement': { ...USUAL, amount: -200 },
+  'En pleine nuit': { ...USUAL, amount: 500, hour: 0, minutes: 480, recent: 0, today: 0 },
+};
+const DAYS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+const REASONS = [
+  ['amount', 'Montant'],
+  ['moment', 'Moment'],
+  ['pace', 'Rythme de la caisse'],
+  ['cancels', 'Annulations passées'],
+  ['customer', 'Type de client'],
+];
+const sway = (by) => (Math.abs(by) < 0.005 ? 'sans effet' : by > 0 ? 'plus inhabituel' : 'plus ordinaire');
+
+function Cash({ beat }) {
+  const [input, setInput] = useState(USUAL);
+  const set = (name) => (value) => setInput((now) => ({ ...now, [name]: value }));
+  const { result, failed } = usePrediction('caisse', input, beat);
+  const widest = result ? Math.max(0.03, ...Object.values(result.effects).map(Math.abs)) : 1;
+
+  return (
+    <div className="lab-grid">
+      <div className="lab-inputs">
+        <Choices
+          legend="Partir d’un exemple"
+          options={Object.keys(OPERATIONS).map((name) => [name, name])}
+          isOn={(name) => OPERATIONS[name] === input}
+          onPick={(name) => setInput(OPERATIONS[name])}
+        />
+        <Choices legend="Caisse" options={[['1', 'Caisse 1'], ['2', 'Caisse 2']]} isOn={(till) => till === input.till} onPick={set('till')} />
+        <Choices legend="Jour" options={DAYS.map((name, day) => [day, name])} isOn={(day) => day === input.weekday} onPick={set('weekday')} />
+        {/* The model was fitted on operations from October to March. */}
+        <Choices
+          legend="Mois"
+          options={MONTHS.filter(({ month }) => month !== 4).map(({ month }) => [month, NAMES[month]])}
+          isOn={(month) => month === input.month}
+          onPick={set('month')}
+        />
+        <Choices legend="Client" options={[[1, 'De passage'], [0, 'Identifié']]} isOn={(walkIn) => walkIn === input.walkIn} onPick={set('walkIn')} />
+        <div className="sliders">
+          <Slider label="Montant (négatif : sortie)" unit="€" steps={AMOUNTS} value={input.amount} onChange={set('amount')} />
+          <Slider label="Heure" unit="h" max={23} value={input.hour} onChange={set('hour')} />
+          {/* The three measures of pace describe the same day, so they move together. */}
+          <Slider label="Opération précédente il y a" unit="min" steps={GAPS} value={input.minutes}
+            onChange={(minutes) => setInput((now) => {
+              const recent = minutes > 60 ? 0 : Math.max(1, now.recent);
+              return { ...now, minutes, recent, today: Math.max(now.today, recent) };
+            })} />
+          <Slider label="Opérations dans l’heure" max={28} value={input.recent}
+            onChange={(recent) => setInput((now) => ({
+              ...now, recent, today: Math.max(now.today, recent), minutes: recent ? Math.min(now.minutes, 60) : Math.max(now.minutes, 120),
+            }))} />
+          <Slider label="Opérations depuis le matin" max={170} value={input.today}
+            onChange={(today) => setInput((now) => {
+              const recent = Math.min(now.recent, today);
+              return { ...now, today, recent, minutes: recent ? now.minutes : Math.max(now.minutes, 120) };
+            })} />
+          <Slider label="Annulations passées du caissier" unit="%" max={5} value={input.cancels} onChange={set('cancels')} />
+        </div>
+      </div>
+
+      <div className="lab-result">
+        {failed && <Failed />}
+        {result && (
+          <>
+            <div className="lab-answer" key={String(result.check)}>
+              <p>Cette opération est</p>
+              <p className="lab-number lab-name">{result.check ? 'À vérifier' : 'Ordinaire'}</p>
+              <p>Plus inhabituelle que {result.rank} % des opérations passées</p>
+            </div>
+            <div className={result.check ? 'gauge on' : 'gauge'} style={{ '--at': result.place, '--limit': result.limit }} aria-hidden="true">
+              <i />
+              <span>Ordinaire</span>
+              <span>À vérifier</span>
+            </div>
+            <h4>Ce qui joue sur ce résultat</h4>
+            <dl className="effects sway">
+              {REASONS.map(([name, label]) => (
+                <div key={name} style={{ '--by': result.effects[name] / widest }}>
+                  <dt>{label}</dt>
+                  <dd>{sway(result.effects[name])}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="lab-hint">
+              Effet comparé à une opération habituelle. Sur la période de test, le modèle signale {percent.format(result.alerts).replace('+', '')} des
+              opérations. Aucune fraude confirmée n’existe dans les données : sa précision ne peut donc pas être mesurée.
+            </p>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
 // Placeholders: the future controls are shown switched off and nothing is predicted.
 const WAITING = {
   commercial: ['Remise', 'Écart entre prix et coût', 'Quantité', 'Heure de la vente'],
-  'tresorerie-detail': ['Montant', 'Heure de l’opération', 'Annulations dans la journée'],
 };
 const Waiting = ({ controls }) => (
   <div className="lab-grid">
@@ -297,7 +396,7 @@ const Waiting = ({ controls }) => (
   </div>
 );
 
-const LIVE = { 'stock-previsions': Demand, 'clients-detail': Customer };
+const LIVE = { 'stock-previsions': Demand, 'clients-detail': Customer, 'tresorerie-detail': Cash };
 const TABS = [...MODELS].sort((a, b) => (b.page in LIVE) - (a.page in LIVE));
 
 export default function Lab({ navigate, paused }) {

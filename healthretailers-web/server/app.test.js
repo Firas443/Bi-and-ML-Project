@@ -4,6 +4,7 @@ import { after, test } from 'node:test';
 import { MENUS, PAGES, ROLES, pagesFor } from '../shared/pages.js';
 import { createApp } from './app.js';
 import { loadConfig, parseAccess, parseEmbedUrl } from './config.js';
+import { hashPassword } from './passwords.js';
 import { getEmbed } from './powerbi.js';
 
 const servers = [];
@@ -126,7 +127,7 @@ test('each token carries the user and their own model role', async () => {
   assert.ok(bodies[1].identities[0].roles.every(Boolean));
 });
 
-test('the secure embed link needs no other setting and only Power BI is accepted', async () => {
+test('only a Power BI link is accepted, and it needs accounts', async () => {
   const link = 'https://app.powerbi.com/reportEmbed?reportId=r&autoAuth=true&ctid=t';
   assert.equal(parseEmbedUrl(`<iframe src="${link.replaceAll('&', '&amp;')}"></iframe>`), link);
   const id = '00000000-0000-0000-0000-000000000001';
@@ -134,11 +135,34 @@ test('the secure embed link needs no other setting and only Power BI is accepted
   for (const bad of ['https://app.powerbi.com/view?r=public', 'https://app.powerbi.com.evil.example/reportEmbed?reportId=r', 'x']) {
     assert.throws(() => parseEmbedUrl(bad), /POWERBI_EMBED_URL/);
   }
-  const { get } = await start({ config: loadConfig({ POWERBI_EMBED_URL: link }) });
-  const res = await get('/api/session');
-  assert.equal(res.headers.get('cross-origin-opener-policy'), 'same-origin-allow-popups');
-  assert.equal((await res.json()).embedUrl, link);
+  assert.deepEqual(loadConfig({ POWERBI_EMBED_URL: link }, new URL('./none.json', import.meta.url)).missing, ['SESSION_SECRET', 'access.json']);
+});
+
+test('with the secure link, a site account opens only the pages of its role', async () => {
+  const embedUrl = 'https://app.powerbi.com/reportEmbed?reportId=r';
+  const access = parseAccess(JSON.stringify({ Stock: { role: 'Stock', password: await hashPassword('right') }, nopass: { role: 'Admin' } }));
+  const { get } = await start({ config: { missing: [], baseUrl: 'http://localhost', sessionSecret: 'x'.repeat(32), embedUrl, access } });
+  const session = async () => (await get('/api/session')).json();
+  const signIn = async (body) =>
+    (await get('/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })).status;
+
+  const out = await get('/api/session');
+  assert.equal(out.headers.get('cross-origin-opener-policy'), 'same-origin-allow-popups');
+  assert.doesNotMatch(await out.text(), /reportEmbed/);
+  assert.equal(await signIn({ name: 'stock', password: 'wrong' }), 401);
+  assert.equal(await signIn({ name: 'nobody', password: 'right' }), 401);
+  assert.equal(await signIn({ name: 'nopass', password: '' }), 401);
+  assert.equal(await signIn({ name: 'stock' }), 400);
+  assert.deepEqual((await session()).pages, []);
+
+  assert.equal(await signIn({ name: ' STOCK ', password: 'right' }), 204);
+  const inside = await session();
+  assert.equal(inside.embedUrl, embedUrl);
+  assert.deepEqual(inside.user, { name: 'stock', role: 'Stock' });
+  assert.deepEqual(inside.pages, pagesFor('Stock'));
   assert.equal((await get('/api/embed')).status, 404);
+  await get('/auth/logout', { method: 'POST' });
+  assert.equal((await session()).embedUrl, null);
 });
 
 test('page and role data is consistent', () => {
